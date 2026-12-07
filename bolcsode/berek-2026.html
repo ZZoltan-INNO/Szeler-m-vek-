@@ -1,0 +1,178 @@
+<title>Bölcsődei bérek 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+/* VOICE work: bérszámfejtési tájékoztató, amit egy bölcsőde-alapító továbbküld könyvelőnek, társnak
+   IDEA bérjegyzék: a kiválasztott dolgozó bére tételesen, alatta a teljes tábla hőtérképként
+   PICTURE nagy vízszintes sáv: alapbér + összevont pótlék + kiegészítő pótlék, a végén a bruttó; a tábla cellái színskálán
+   COLOUR navy alap, ink világos; skála kék, türkiz, sárga, piros; a pótlék a türkiz, az alapbér a kék
+   TYPE Red Hat Display 800 + Red Hat Text
+   LAYOUT laptop: cím és megállapítás felül, alatta bal oldalt választók, jobb oldalt bérjegyzék; telefon: cím, bérjegyzék, választók */
+:root{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--line:#26346b;--ink:#eef1ff;--muted:#a9b3dc;--c1:#3b4fd8;--c2:#4fc1c6;--c3:#f7e463;--c4:#e8452c}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(22px,3vw,28px)}
+h3{font-size:18px}
+p{margin:0}
+a{color:var(--c2)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.lead{font-size:18px;color:var(--muted);max-width:70ch}
+.lead b{color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.slip{order:-1}}
+.ctrl{display:flex;flex-direction:column;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.ctrl label,.ctrl .lab{font-size:14px;font-weight:700;display:block;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 15px "Red Hat Text",system-ui,sans-serif;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:9px 12px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--c2);color:#0b1433;border-color:var(--c2);font-weight:700}
+.seg button:focus-visible,select:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+select{width:100%;font:16px "Red Hat Text",system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:10px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.slip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.big b{font:800 clamp(40px,7vw,68px)/1 "Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.big span{color:var(--muted)}
+.bar{display:flex;height:46px;border-radius:6px;overflow:hidden}
+.bar div{display:flex;align-items:center;padding-left:10px;font-size:13px;font-weight:700;color:#0b1433;white-space:nowrap;overflow:hidden;transition:flex-basis .3s}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lines{width:100%;border-collapse:collapse;font-size:15px}
+.lines td{padding:8px 0;border-bottom:1px solid var(--line)}
+.lines td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.lines tr.tot td{font-weight:700;border-bottom-color:var(--muted)}
+.lines tr.good td{color:var(--c2)}
+.note{font-size:14px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.scroll{overflow-x:auto}
+table.heat{border-collapse:separate;border-spacing:3px;font-size:14px;font-variant-numeric:tabular-nums;width:100%}
+.heat th{font-size:13px;font-weight:700;color:var(--muted);text-align:center;padding:4px;white-space:nowrap}
+.heat th:first-child{text-align:left}
+.heat td{text-align:center;padding:8px 4px;border-radius:4px;color:#0b1433;font-weight:700;white-space:nowrap}
+.heat td.sel{outline:3px solid var(--ink);outline-offset:-3px}
+.scale{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.scale div{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4));max-width:420px}
+table.cmp{border-collapse:collapse;width:100%;font-size:15px}
+.cmp th,.cmp td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+.cmp th{font-size:13px;color:var(--muted)}
+.cmp td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp th.n{text-align:right}
+@media(max-width:600px){table.cmp{font-size:13px}.cmp th,.cmp td{padding:6px 4px}.heat td{padding:6px 2px;font-size:13px}}
+footer{font-size:13px;color:var(--muted)}
+footer ul{margin:6px 0 0;padding-left:18px}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Bölcsődei bérek és kötelező pótlékok, 2026</h1>
+  <p class="lead">Bölcsődei szövetség nem ad ki saját bértáblát; a bért jogszabály határozza meg. <b>Állami támogatást kapó családi bölcsődében</b> a bér fölött két ágazati pótlékot kötelező fizetni, ezeket a Kincstár visszatéríti. <b>Támogatás nélkül</b> csak a minimálbér, illetve a garantált bérminimum kötelező.</p>
+
+  <div class="calc">
+    <div class="ctrl">
+      <div><span class="lab">Fizetési osztály (végzettség)</span><div class="seg" id="cls" role="group" aria-label="Fizetési osztály"></div><p class="hint" id="clsHint"></p></div>
+      <div><label for="yrs">Munkaviszonyban töltött idő</label><select id="yrs"></select><p class="hint">A korábbi munkahelyeken töltött idő is beszámít.</p></div>
+      <div><span class="lab">Kap-e a bölcsőde állami támogatást?</span><div class="seg" id="sup" role="group" aria-label="Állami támogatás"><button type="button" data-v="1">Igen, befogadott</button><button type="button" data-v="0">Nem</button></div></div>
+      <div id="formBox"><span class="lab">Fenntartó</span><div class="seg" id="form" role="group" aria-label="Fenntartó formája"><button type="button" data-v="np">Nonprofit, alapítvány, egyesület</button><button type="button" data-v="fp">Kft., egyéni vállalkozó</button></div></div>
+    </div>
+
+    <div class="slip" aria-live="polite">
+      <h2 id="slipTitle">Bérjegyzék</h2>
+      <div class="big"><b id="gross">–</b><span>bruttó havi kötelező minimum</span></div>
+      <div class="bar" id="bar"></div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>alapbér (bérminimum)</span><span><i style="background:var(--c2)"></i>szociális ágazati összevont pótlék</span><span><i style="background:var(--c3)"></i>kiegészítő szociális pótlék</span></div>
+      <table class="lines"><tbody id="lines"></tbody></table>
+      <p class="note" id="slipNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>A teljes tábla: családi és munkahelyi bölcsőde, állami támogatással</h2>
+  <p class="note">Bruttó havi kötelező minimum, ezer forintban: alapbér + összevont pótlék + kiegészítő pótlék. Kattints egy cellára, és fent megjelenik a bérjegyzéke.</p>
+  <div class="scroll"><table class="heat" id="heat"></table></div>
+  <div class="scale"><span>357 e Ft</span><div></div><span>754 e Ft</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Ugyanaz a munka, más tábla: önkormányzati bölcsőde</h2>
+  <div class="scroll"><table class="cmp">
+    <thead><tr><th>Munkakör, kezdő (bruttó Ft/hó)</th><th class="n">Önkormányzati bölcsőde</th><th class="n">Támogatott családi bölcsőde</th><th class="n">Támogatás nélkül, minimum</th></tr></thead>
+    <tbody>
+      <tr><td>Középfokú (OKJ-s) kisgyermeknevelő</td><td class="n">494 270</td><td class="n">431 020</td><td class="n">373 200</td></tr>
+      <tr><td>Ugyanő 20 év után</td><td class="n">550 070</td><td class="n">450 570</td><td class="n">373 200</td></tr>
+      <tr><td>Dajka / segítő, képesítéssel</td><td class="n">477 020</td><td class="n">431 020</td><td class="n">373 200</td></tr>
+      <tr><td>Segítő képesítés nélkül</td><td class="n">405 260</td><td class="n">357 420</td><td class="n">322 800</td></tr>
+      <tr><td>Diplomás kisgyermeknevelő</td><td class="n">813 200</td><td class="n">493 120</td><td class="n">373 200</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Az önkormányzati bölcsődében bölcsődei pótlék és 2026-tól kiegészítő bölcsődei pótlék jár, a diplomás kisgyermeknevelő pedagógusbért kap (gyakornok 707 600 Ft + bölcsődei pótlék). Családi bölcsődében pedagógus munkakör nem létesíthető, ezért ott a diplomás az „F” osztály szerint kap bért.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="cols">
+    <div class="card"><h3>15%-os délutáni bérpótlék</h3><p>Fenntartótól és támogatástól függetlenül jár a 14 és 18 óra között ledolgozott órákra (Gyvt. 15. § (10)), de csak ha mindhárom feltétel teljesül:</p><ul><li>a dolgozók napi munkakezdése rendszeresen változik,</li><li>a nyitva tartás hosszabb a napi teljes munkaidőnél,</li><li>a dolgozók egy napon belül váltják egymást.</li></ul></div>
+    <div class="card"><h3>Mit téríthet vissza a Kincstár?</h3><p>A két ágazati pótlékot és a rájuk eső 13% szochót, ha a teljes összeg valóban plusz bérként jelenik meg a dolgozónál. A bérminimum fölé adott önkéntes béremelést nem.</p><p class="note">Kft. és egyéni vállalkozó fenntartó a normatíva és a bértámogatás 30%-át kapja; hogy a pótlék-visszatérítés is 30%-os-e, nincs hivatalosan tisztázva.</p></div>
+    <div class="card"><h3>2027-ben</h3><ul><li>Minimálbér: 347 000 Ft</li><li>Garantált bérminimum: 396 000 Ft</li><li>A szociális ágazatban bejelentett emelés bruttó mértéke 10–15% körül várható, a végrehajtási rendelet még nem jelent meg.</li></ul></div>
+  </div>
+  <footer>
+    <p>Állapot: 2026. december. A nettó a kedvezmények nélküli 66,5% (15% szja, 18,5% tb-járulék). Ellenőrizendő egy bölcsődei bérszámfejtővel vagy a MACSKE-nél: a munkakörök besorolása, a segítő képesítési előírása és a visszatérítés Kft.-nél.</p>
+    <ul>
+      <li>Tábla: <a href="https://www.csaladibolcsodek.hu/wp-content/uploads/2026/01/Berezes_es-agazati-potlekok-a-csaladi-bolcsodekben-es-a-munkahelyi-bolcsodekben-2026.-januar-1-tol.pdf">csaladibolcsodek.hu, 2026. január 9.</a></li>
+      <li>Pótlékok: <a href="https://net.jogtar.hu/jogszabaly?docid=a0000257.kor">257/2000. Korm. rendelet</a> 15/A. és 15/E. §, 5. és 8. melléklet; kötelezettség: <a href="https://njt.hu/jogszabaly/1997-31-00-00">Gyvt.</a> 15. § (10) és (18)</li>
+      <li>Önkormányzati bölcsőde: <a href="https://www.mkksz.org.hu/images/kepek/2026/berek_berpotlekok_2026-01-12.pdf">MKKSZ bértábla, 2026. január 12.</a></li>
+    </ul>
+  </footer>
+</div></section>
+
+<script>
+{
+const COLS=["A","B","C","D","E","F","G","H–J"];
+const HINT={"A":"Képesítés nélküli munkakör, például segítő.","B":"Középfokú szakképesítés, például OKJ-s kisgyermeknevelő vagy dajka.","C":"Középfokú szakképesítés.","D":"Középfokú, emelt szintű szakképesítés.","E":"Felsőfokú szakképesítés (nem diploma).","F":"Főiskolai (BA) végzettség.","G":"Főiskolai végzettség, szakirányú továbbképzéssel.","H–J":"Egyetemi (MA) végzettség vagy több diploma."};
+const SPLIT={"A":[20000,14620],"B":[26000,31820],"C":[26000,31820],"D":[26000,31820],"E":[33000,32870],"F":[80000,39920],"G":[80000,39920],"H–J":[91000,41570]};
+const ROWS=[["0–1 év",[357420,431020,431020,431020,439070,493120,493120,505770]],["3–4 év",[358570,431020,432170,432170,439070,493120,493120,505770]],["4–5 év",[358570,431020,432170,432170,443670,505770,505770,529920]],["8–9 év",[358570,432170,432170,435620,448270,514970,514970,543720]],["12–13 év",[359720,433320,433320,441370,454020,525320,525320,563270]],["16–17 év",[360870,433320,434470,445970,458620,534520,534520,588570]],["20–21 év",[362020,437920,437920,450570,463220,557520,557520,601220]],["24–25 év",[365470,441370,441370,456320,468970,582820,582820,612720]],["28–29 év",[368920,448270,448270,463220,475870,596620,596620,624220]],["32–33 év",[373520,454020,454020,470120,482770,606970,606970,652970]],["36–37 év",[376970,460920,460920,478170,485070,611570,611570,670220]],["40–41 év",[380420,467820,467820,485070,487370,619620,619620,698970]],["44–45 év",[383870,474720,474720,493120,495420,641470,641470,726570]],["48 év felett",[387320,481620,481620,500020,502320,662170,662170,754237]]];
+const NET=.665,SZ=1.13;
+const S={c:1,r:0,sup:1,form:"np"};
+const $=s=>document.querySelector(s);
+const ft=n=>Math.round(n).toLocaleString("hu-HU").replace(/ |,/g," ")+" Ft";
+const base=c=>COLS[c]==="A"?322800:373200;
+const lo=357420,hi=754237;
+const stops=[[59,79,216],[79,193,198],[247,228,99],[232,69,44]];
+function col(v){let t=Math.max(0,Math.min(1,(v-lo)/(hi-lo)))*3,i=Math.min(2,Math.floor(t)),f=t-i,a=stops[i],b=stops[i+1];return "rgb("+a.map((x,k)=>Math.round(x+(b[k]-x)*f)).join(",")+")"}
+
+$("#cls").innerHTML=COLS.map((c,i)=>'<button type="button" data-v="'+i+'">'+c+'</button>').join("");
+$("#yrs").innerHTML=ROWS.map((r,i)=>'<option value="'+i+'">'+r[0]+'</option>').join("");
+$("#heat").innerHTML='<thead><tr><th>Idő</th>'+COLS.map(c=>'<th>'+c+'</th>').join("")+'</tr></thead><tbody>'+ROWS.map((r,i)=>'<tr><th>'+r[0]+'</th>'+r[1].map((v,j)=>'<td data-r="'+i+'" data-c="'+j+'" style="background:'+col(v)+'" title="'+COLS[j]+', '+r[0]+': '+ft(v)+'">'+Math.round(v/1000)+'</td>').join("")+'</tr>').join("")+'</tbody>';
+
+function seg(id,key,num){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[key]=num?+b.dataset.v:b.dataset.v;render()})}
+seg("#cls","c",1);seg("#sup","sup",1);seg("#form","form",0);
+$("#yrs").addEventListener("change",e=>{S.r=+e.target.value;render()});
+$("#heat").addEventListener("click",e=>{const td=e.target.closest("td");if(!td)return;S.c=+td.dataset.c;S.r=+td.dataset.r;S.sup=1;render();$(".slip").scrollIntoView({behavior:"smooth",block:"start"})});
+
+function render(){
+  document.querySelectorAll("#cls button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===S.c));
+  document.querySelectorAll("#sup button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===S.sup));
+  document.querySelectorAll("#form button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.form));
+  $("#yrs").value=S.r;$("#formBox").hidden=!S.sup;
+  const k=COLS[S.c];$("#clsHint").textContent=HINT[k];
+  document.querySelectorAll("#heat td").forEach(td=>td.classList.toggle("sel",S.sup&&+td.dataset.c===S.c&&+td.dataset.r===S.r));
+  const b=base(S.c),tot=S.sup?ROWS[S.r][1][S.c]:b,pot=tot-b;
+  let o=0,x=0;
+  if(S.sup){if(S.r===0){o=SPLIT[k][0];x=SPLIT[k][1]}else{o=pot}}
+  $("#slipTitle").textContent=k+" osztály, "+ROWS[S.r][0]+(S.sup?", támogatott bölcsőde":", támogatás nélkül");
+  $("#gross").textContent=ft(tot);
+  const seg2=[[b,"var(--c1)","alapbér"],[o,"var(--c2)",S.r===0?"összevont":"pótlékok"],[x,"var(--c3)","kiegészítő"]].filter(s=>s[0]>0);
+  $("#bar").innerHTML=seg2.map(s=>'<div style="flex:0 0 '+(s[0]/tot*100).toFixed(2)+'%;background:'+s[1]+'">'+(s[0]/tot>.12?s[2]:"")+'</div>').join("");
+  const rows=[[(k==="A"?"Minimálbér":"Garantált bérminimum"),b]];
+  if(S.sup){if(S.r===0){rows.push(["Szociális ágazati összevont pótlék",o],["Kiegészítő szociális pótlék",x])}else rows.push(["Összevont + kiegészítő pótlék együtt",o])}
+  rows.push(["Bruttó bér",tot,"tot"],["Nettó, kedvezmények nélkül",tot*NET],["Munkáltatói költség (+13% szocho)",tot*SZ,"tot"]);
+  if(S.sup&&pot>0){rows.push([S.form==="np"?"Visszatérít a Kincstár (pótlékok + szocho)":"Visszatérítés: 30–100%, nem tisztázott",-pot*SZ*(S.form==="np"?1:.3),"good"]);rows.push(["A fenntartó tényleges terhe"+(S.form==="np"?"":", legrosszabb esetben"),tot*SZ-pot*SZ*(S.form==="np"?1:.3),"tot"])}
+  $("#lines").innerHTML=rows.map(r=>'<tr class="'+(r[2]||"")+'"><td>'+r[0]+'</td><td>'+(r[1]<0?"−":"")+ft(Math.abs(r[1]))+'</td></tr>').join("");
+  $("#slipNote").textContent=S.sup?(S.r===0?"A két pótlék összegét a 257/2000. Korm. rendelet 5. és 8. melléklete adja meg.":"A tábla ennél a szolgálati időnél a két pótlék együttes összegét közli."):(k==="A"?"Képesítést nem igénylő munkakörben a minimálbér a kötelező minimum.":"Szakképzettséget igénylő munkakörben a garantált bérminimum a kötelező minimum. Ágazati pótlék támogatás nélkül nem kötelező.");
+}
+render();
+}
+</script>
