@@ -28,3 +28,6 @@ Gyűjtés dátuma: **2026. december 7.** Kapcsolatfelvétel, regisztráció, űr
 5 = egyszintes vagy nagy földszintű ház, ≥200 m² bekeríthető kert, 2 fürdő vagy szeparálható rész, üzleti használat valószínű – 4 egységig bővíthető; 4 = 3 egység reális; 3 = 2–3 egység, jelentős kérdőjelekkel; 2 = legfeljebb 2 egység vagy lényeges hiány; 1 = nem alkalmas.
 
 Egységszám-becslés: csoportszoba ≥3 m²/gyerek (5 gyereknél ≥15 m², gyakorlatban 18–25 m² pihenéssel), emeleten legfeljebb 1 egység (5 gyerek, 2 felnőtt), legfeljebb 3 egység közös konyhával/fürdővel, a 4. egységhez külön konyha + fürdő. Kert: 10 m²/gyerek → 2 egység 100 m², 3 egység 150 m², 4 egység 200 m².
+
+## Kiegészítés – mélykutatás (2026. dec. 7., második kör)
+A felhasználó kérésére újra átnéztük az ingatlan.com, az ingatlanbazar és a Jófogás kínálatát. A headless böngészős lekérést a munkakörnyezet engedélyezési szabálya letiltotta, ezért a portálok bot-védelmét nem kerültük meg. A módszer és az eredmény: `Mélykutatás - ingatlan.com, ingatlanbazar, Jófogás.md`.

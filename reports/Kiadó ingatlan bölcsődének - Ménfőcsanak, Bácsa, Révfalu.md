@@ -1,6 +1,6 @@
 # Kiadó ingatlan családi bölcsődének – Ménfőcsanak, Bácsa–Kisbácsa, Révfalu
 
-*Állapot: 2026. december 7. Részletes jegyzetek: `research_notes/Kiadó ingatlan bölcsődének/`.*
+*Állapot: 2026. december 7. (frissítve az ingatlan.com, ingatlanbazar és Jófogás mélykutatásával). Részletes jegyzetek: `research_notes/Kiadó ingatlan bölcsődének/`.*
 
 **Röviden.** A három körzetben most nagyon kevés kiadó ház van: a teljes győri piacon az elmúlt 30 napban mindössze kb. 11 db 80 m² fölötti kiadó ház jelent meg. 4 egységre (20 gyerek) **egyetlen kész, egyszintes ház sincs** a 410–760 ezer forintos sávban. A célnak a legjobban egy révfalui, 350 m²-es földszintes ház felel meg (3 egységre szeparálható, 2 fürdő, 1170 m² telek), de havi 1,5 M Ft. A reális, megfizethető lehetőségek a következők. A **ménfőcsanaki 808 m²-es telken álló ház** egyszintes, 116 m²-es lakótérrel; a hirdető üzleti célra is kínálja, díja 375 e Ft, 2–3 egységre alkalmas. A **nagybácsai különálló, 224 m²-es földszinti üzletépület** 1131 m²-es telken van, 380 e Ft-ért; teljes átalakítással akár 4 egység is lehet benne. Ezen kívül két szitásdombi ikerház jön szóba, 2 fürdővel és 300–350 m² kerttel. Az ingatlan.com nagytelkes révfalui hirdetéseit (234 és 280 m², 2400–2500 m² telek, ~700 e Ft) le kellett tiltás miatt kihagyni a részletes vizsgálatból. **Ezeket érdemes elsőként kézzel megnézni.**
 
@@ -57,6 +57,24 @@ Sáráson és Pinnyéden nincs aktuális kiadó ház. A waa2 „Sárás” talá
 
 **Értékelés.** *NB1* az egyetlen olyan ingatlan, ahol egy szinten 224 m² áll rendelkezésre. Ebben elfér 4 csoportszoba, 2 konyha és 2 fürdő, a telek nagy, a parkolás megoldott. Hátrányai: teljes belső átalakítás kell, rendeltetésmódosítás és új használatbavétel szükséges, utcafronti a saroktelken, és jelenleg bolt működik benne. Csak hosszú (5+ éves) szerződéssel és a beruházás bérleti díjba számításával éri meg. Ménfőcsanakon és Révfaluban udvaros iroda vagy rendelő nem volt aktuális kínálatban.
 
+## 4/A. Mélykutatás: ingatlan.com, ingatlanbazar, Jófogás
+
+**Hozzáférés.** Mindhárom portál letiltja az automatikus lekérést (403/429). A headless böngészős megnyitást a munkakörnyezet engedélyezési szabálya letiltotta, ezért a védelmet nem kerültük meg. Négy legitim módon dolgoztunk:
+1. Az **Albifigyelő** mindhárom portált gyűjti. Győr utolsó ~32 napjának 278 kiadó hirdetéséből 151 ingatlan.com-os, 47 ingatlanbazaros, 13 jófogásos. **A friss hirdetések tehát le vannak fedve**, és köztük nincs új ház a célkörzetekben.
+2. Kb. 20 domainre szűrt **keresőmotoros lekérdezés** a 30 napnál régebbi, még élő hirdetésekre.
+3. Az **ingatlanbazar** hirdetés-URL-jeiben lévő UUID-ból kiolvasható a feladás dátuma.
+4. A **Jófogás** hirdetésszámai növekvők, ezekből becsülhető a hirdetés kora.
+
+**Eredmény.** A Jófogáson és az ingatlanbazaron a célkörzetekben nincs új, aktív, bölcsődére alkalmas ház. A ménfőcsanaki 200 m²-es (330 e Ft) és 120 m²-es (350 e Ft) jófogásos ház 2024-es vagy régebbi hirdetés. Az ingatlan.com győri kiadóház-listájának (20–24 hirdetés) kivonataiból **három új, ellenőrizendő jelölt** került elő. Dátumuk nincs, és az ár párosítása a kivonatokban bizonytalan:
+
+| # | Ingatlan | Díj (kivonat) | Telek | Miért érdekes | Pont (feltételes) | Link |
+|---|---|---|---|---|---|---|
+| B3 | **Bácsa**, 300 m², 6 szoba | 280 e / 350 e / 680 e Ft (ellentmondásos) | 300 m² | Nagy lakótér, sok szoba → 3 egység; a kert szűk | 3? | [ingatlan.com győri kiadó családi házak](https://ingatlan.com/gyor/kiado+haz/csaladi-haz) |
+| P1 | **Pinnyéd**, 120–130 m², 5 szoba, földszint | 220 e vagy 300 e Ft | **1000 m²** | Olcsó, nagy kert; ha egyszintes, 2–3 egység | 3? | [ingatlan.com](https://ingatlan.com/gyor/kiado+haz/csaladi-haz), [startlak](https://www.startlak.hu/gyor+kiado+haz-hazresz) |
+| K2 | **Kisbácsa**, 140 m²-es ikerház, 5 szoba (Alpha Home) | 200 e Ft (egy kivonatban 680 e) | 600–700 m² | 2–3 egység, nagy kert | 3? | [Alpha Home](https://alphaingatlan.ingatlan.com/ingatlanaink), [m.ingatlan.com lista](https://m.ingatlan.com/gyor/kiado+haz?mobil=1) |
+
+Részletek: `research_notes/Kiadó ingatlan bölcsődének/Mélykutatás - ingatlan.com, ingatlanbazar, Jófogás.md`.
+
 ## 5. Piaci referencia (régebbi / nem elérhető hirdetések)
 A teljes lista: `research_notes/Kiadó ingatlan bölcsődének/Piaci referencia.md`. A legfontosabbak:
 
@@ -77,7 +95,7 @@ A teljes lista: `research_notes/Kiadó ingatlan bölcsődének/Piaci referencia.
 2. **R1 – Révfalu, 350 m² földszintes ház, 1170 m² telek (1 500 000 Ft, drága).** Szerkezetileg az egyetlen „kész” 3–4 egységes ház: egy szint, 2 fürdő, szeparálható részek, min. 24 hónapos bérlet. Csak jelentős árengedménnyel vagy magas díjszinttel éri meg. [Link](https://megveszlak.hu/hirdetes/kiado-csaladihaz-gyor-15893421)
 3. **NB1 – Nagybácsa, 224 m² különálló földszinti épület, 1131 m² telek (380 000 Ft).** Egy szinten 4 egységre alakítható, bekeríthető telekkel és parkolással, kedvező díjjal. Hátrány a nagy átalakítási költség és az engedélyezési kockázat. [Link](https://ingatlan.waa2.hu/detail/kiado/224-m-380000-ft-92cb509fc56b85da1c7b30acb5263099)
 4. **SZ1 (+SZ2) – Szitásdomb, új ikerház 160 m², 2 fürdő, 350 m² udvar (585 000 Ft).** Modern, energiatakarékos ház 2 egységre; ha a két szomszédos ikerházfél együtt kibérelhető, 4 egység is lehet. [Link](https://www.ingatlantajolo.hu/ingatlan/kiado+ikerhaz+gyor/9441112)
-5. **R3 / R2 – Révfalu nagytelkes házai (234–280 m², ~700 000 Ft) és a Damjanich utcai 155 m²-es ház (500 000 Ft).** Ezeket csak keresőkivonatból ismerjük. Az ingatlan.com-on böngészőben kell megnézni, mert a nagytelkes házak akár 4 egységre is alkalmasak lehetnek. [Lista](https://ingatlan.com/gyor-revfalu/kiado+haz)
+5. **Ellenőrizendő ingatlan.com-hirdetések, böngészőben, ebben a sorrendben:** a révfalui nagytelkes házak (R3: 234–280 m², 2400–2500 m² telek, ~700 e Ft), a pinnyédi 1000 m²-es telkes ház (P1: 220–300 e Ft), a kisbácsai 140 m²-es ikerház (K2: 600–700 m² telek, ~200 e Ft), a bácsai 300 m²-es, 6 szobás ház (B3) és a Damjanich utcai 155 m²-es ház (R2: 500 e Ft). Ezek közül bármelyik a 2–4. hely helyére léphet, ha él, és egyszintes vagy nagy földszintű. [Győri kiadó családi házak](https://ingatlan.com/gyor/kiado+haz/csaladi-haz), [Révfalu](https://ingatlan.com/gyor-revfalu/kiado+haz)
 
 ## 7. Jellemző árak
 - **Ménfőcsanak:** aktuális kiadó házak 280–650 e Ft/hó. A 110–165 m²-es, bölcsődére szóba jöhető házak **375–650 e Ft** (≈3200–4000 Ft/m²). A 2023–2024-es referenciák 320–450 e Ft-ot mutattak 140–220 m²-re, tehát az árszint emelkedett.
