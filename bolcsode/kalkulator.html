@@ -64,6 +64,12 @@ details.grp[open]>summary::after{content:"−"}
 .f input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
 .f.check{grid-template-columns:auto minmax(0,1fr)}
 .f.check input{width:18px;height:18px;accent-color:var(--accent)}
+.netrow{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;background:var(--sunk);border-radius:7px;padding:6px 8px}
+.netrow label{font-size:.82rem;font-weight:600}
+.f .netrow input[type=number]{width:120px;flex:none;background:var(--surface)}
+.netrow span{font-size:.78rem;color:var(--muted)}
+.netrow .emp{flex-basis:100%;font-variant-numeric:tabular-nums}
+.gnote{font-size:.78rem;color:var(--muted)}
 .sum{font-size:.85rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
 
 .results{display:flex;flex-direction:column;gap:18px;min-width:0}
@@ -211,9 +217,9 @@ var GROUPS=[
   {k:"feeCap",l:"Díjplafon támogatott nonprofitnál",u:"Ft/hó",min:0,max:200000,step:500,h:"Csak figyelmeztetésre szolgál."},
   {k:"vatOn",l:"A díj áfát tartalmaz",t:"check"},
   {k:"vatRate",l:"Áfakulcs",u:"%",min:0,max:27,step:1,h:"Forprofit fenntartónál 20 millió Ft éves bevétel felett a díj a törvény szövege szerint áfás; ellenőrizd adótanácsadóval."}]},
- {g:"Bérek",f:[
-  {k:"wageCarer",l:"Nevelő bruttó bére",u:"Ft/hó",min:0,max:1200000,step:1000,r:1,h:"Garantált bérminimum 2026: 373 200 Ft, 2027: 396 000 Ft. Támogatott fenntartónál legalább kb. 431 000 Ft."},
-  {k:"wageHelper",l:"Segítő bruttó bére",u:"Ft/hó",min:0,max:900000,step:1000,h:"Minimálbér 2026: 322 800 Ft."},
+ {g:"Bérek",note:"A nettó mezőbe is írhatsz, ilyenkor a bruttót számolja vissza. A nettó kedvezmények nélküli: bruttó − 15% szja − 18,5% tb-járulék. Családi kedvezménnyel, 25 év alatt vagy szja-mentes anyaként a dolgozó ennél többet visz haza, a bölcsőde költsége ugyanannyi.",f:[
+  {k:"wageCarer",l:"Nevelő bruttó bére",u:"Ft/hó",min:0,max:1200000,step:1000,r:1,net:1,h:"Garantált bérminimum 2026: bruttó 373 200 Ft (nettó 248 178 Ft), 2027: bruttó 396 000 Ft (nettó 263 340 Ft). Támogatott fenntartónál legalább kb. bruttó 431 000 Ft (nettó kb. 286 600 Ft)."},
+  {k:"wageHelper",l:"Segítő bruttó bére",u:"Ft/hó",min:0,max:900000,step:1000,net:1,h:"Minimálbér 2026: bruttó 322 800 Ft (nettó 214 662 Ft); 2027: bruttó 347 000 Ft (nettó 230 755 Ft)."},
   {k:"szocho",l:"Szociális hozzájárulási adó",u:"%",min:0,max:30,step:0.5},
   {k:"wageGrowth",l:"Éves béremelés",u:"%",min:0,max:30,step:0.5}]},
  {g:"Havi működési költségek",f:[
@@ -243,6 +249,7 @@ var GROUPS=[
   {k:"stagger",l:"Új egység nyitása",u:"havonta",min:0,max:36,step:1,h:"0: minden egység egyszerre nyit. 6: félévente nyílik egy új egység; a nevelő bére is csak a nyitástól fut."},
   {k:"horizon",l:"Számított időszak",t:"select",o:[["36","3 év"],["60","5 év"],["120","10 év"]]}]}
 ];
+var NETR=1-0.15-0.185;
 var STARTKEYS=["renov","furniture","garden","fire","equip","admin","launch"];
 function mk(o){var p={};for(var k in DEF)p[k]=DEF[k];for(var j in o)p[j]=o[j];return p}
 var PRESETS=[
@@ -318,6 +325,7 @@ function buildInputs(){
   GROUPS.forEach(function(g,gi){
     var d=el("details",{"class":"grp"});if(g.open)d.open=true;
     d.appendChild(el("summary",null,g.g));var body=el("div",{"class":"grp-body"});
+    if(g.note)body.appendChild(el("p",{"class":"gnote"},g.note));
     g.f.forEach(function(f){
       var row,inp,id="i-"+f.k;
       if(f.t==="check"){row=el("div",{"class":"f check"});inp=el("input",{type:"checkbox",id:id});row.appendChild(inp);row.appendChild(el("label",{"for":id},f.l));
@@ -330,7 +338,12 @@ function buildInputs(){
         inp.addEventListener("input",function(){var v=parseFloat(inp.value);if(isNaN(v))return;P[f.k]=Math.min(f.max,Math.max(f.min,v));changed(f.k,true)});
         inp.addEventListener("blur",function(){inp.value=P[f.k]});
         if(f.r){var rg=el("input",{type:"range",id:"r-"+f.k,min:f.min,max:f.max,step:f.step,"aria-label":f.l});row.appendChild(rg);
-          rg.addEventListener("input",function(){P[f.k]=+rg.value;inp.value=P[f.k];changed(f.k,true)})}}
+          rg.addEventListener("input",function(){P[f.k]=+rg.value;inp.value=P[f.k];changed(f.k,true)})}
+        if(f.net){var nr=el("div",{"class":"netrow"}),nid="net-"+f.k;nr.appendChild(el("label",{"for":nid},"Nettó"));
+          var ni=el("input",{type:"number",id:nid,min:0,step:1000,inputmode:"decimal"});nr.appendChild(ni);nr.appendChild(el("span",null,"Ft/hó"));
+          nr.appendChild(el("span",{"class":"emp",id:"emp-"+f.k}));row.appendChild(nr);
+          ni.addEventListener("input",function(){var v=parseFloat(ni.value);if(isNaN(v))return;P[f.k]=Math.min(f.max,Math.max(f.min,Math.round(v/NETR)));changed(f.k,true,"net")});
+          ni.addEventListener("blur",function(){ni.value=Math.round(P[f.k]*NETR)})}}
       if(f.h)row.appendChild(el("div",{"class":"hint"},f.h));
       body.appendChild(row);
     });
@@ -341,9 +354,11 @@ function buildInputs(){
 function fill(skip){
   GROUPS.forEach(function(g){g.f.forEach(function(f){var inp=$("#i-"+f.k);
     if(f.t==="check")inp.checked=!!P[f.k];else if(f.k!==skip)inp.value=P[f.k];
-    var rg=$("#r-"+f.k);if(rg)rg.value=P[f.k]})});
+    var rg=$("#r-"+f.k);if(rg)rg.value=P[f.k];
+    if(f.net){if(skip!=="net-"+f.k)$("#net-"+f.k).value=Math.round(P[f.k]*NETR);
+      $("#emp-"+f.k).textContent="Munkáltatói költség szochóval: "+ft(P[f.k]*(1+P.szocho/100))+" / hó"}})});
 }
-function changed(k,typing){if(k==="kids"&&P.kids>5&&P.helpers<1){P.helpers=1}active="";fill(typing?k:null);persist();render()}
+function changed(k,typing,src){if(k==="kids"&&P.kids>5&&P.helpers<1){P.helpers=1}active="";fill(typing?(src==="net"?"net-"+k:k):null);persist();render()}
 
 /* ---------- Megjelenítés ---------- */
 function kpi(l,v,s,c){var d=el("div",{"class":"kpi"});d.appendChild(el("small",null,l));d.appendChild(el("b",c?{"class":c}:null,v));if(s)d.appendChild(el("span",null,s));return d}
