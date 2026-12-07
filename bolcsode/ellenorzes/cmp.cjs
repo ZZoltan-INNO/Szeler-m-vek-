@@ -6,7 +6,7 @@ const {DEF,GROUPS,run,mk,PRESETS}=ctx;
 let rnd=s=>{let x=s;return()=>(x=(x*1103515245+12345)%2147483648)/2147483648};const r=rnd(42);
 const cases=PRESETS.map(p=>mk(p.p));
 for(let i=0;i<400;i++){const p=mk({});GROUPS.forEach(g=>g.f.forEach(f=>{
-  if(f.t==='check')p[f.k]=r()<.5?1:0;else if(f.k==='form')p.form=r()<.5?'nonprofit':'forprofit';else if(f.k==='horizon')p.horizon=[36,60,120][Math.floor(r()*3)];
+  if(f.t==='check')p[f.k]=r()<.5?1:0;else if(f.k==='form')p.form=r()<.5?'nonprofit':'forprofit';else if(f.k==='carerClass'||f.k==='helperClass')p[f.k]='ABCDEFGH'[Math.floor(r()*8)].replace('H','HJ');else if(f.k==='staffYears')p[f.k]=Math.floor(r()*14);else if(f.t==='button'){}else if(f.k==='horizon')p.horizon=[36,60,120][Math.floor(r()*3)];
   else{const lo=f.min,hi=Math.min(f.max,f.k.match(/renov|furniture|garden/)?20e6:f.max);let v=lo+r()*(hi-lo);v=Math.round(v/f.step)*f.step;p[f.k]=+v.toFixed(4)}}));cases.push(p)}
 for(let i=0;i<400;i++){const p=mk({});for(const k in DEF){if(typeof DEF[k]==='number'&&!['horizon','units','kids','helpers','ownerWorks','funded','vatOn'].includes(k))p[k]=+(DEF[k]*(0.5+r())).toFixed(2)}p.units=1+Math.floor(r()*5);p.kids=3+Math.floor(r()*6);p.helpers=p.kids>5?1:0;p.funded=r()<.5?1:0;p.ownerWorks=r()<.5?1:0;p.form=r()<.5?'nonprofit':'forprofit';p.stagger=Math.floor(r()*8);p.occ=Math.min(100,p.occ);p.attend=Math.min(100,p.attend);p.openMonths=Math.min(12,Math.round(p.openMonths));p.feeMonths=Math.min(12,Math.round(p.feeMonths));p.ramp=Math.max(1,Math.round(p.ramp));cases.push(p)}
 fs.writeFileSync('cases.json',JSON.stringify(cases));

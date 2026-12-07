@@ -182,12 +182,19 @@ var DEF={
   units:4,kids:5,helpers:0,subFte:0.5,coord:50000,ownerWorks:0,ownerCost:0,
   form:"nonprofit",funded:0,supportFull:1992000,supGrowth:0,fpShare:30,attend:92,vatOn:0,vatRate:27,feeCap:85500,
   occ:85,fee:100000,feeMonths:12,openMonths:12,mealPrice:2200,mealDays:18,enroll:30000,turnover:50,parentSupport:50000,feeGrowth:8,
-  wageCarer:480000,wageHelper:380000,szocho:13,wageGrowth:7,
+  wageCarer:480000,wageHelper:380000,carerClass:"B",helperClass:"A",staffYears:0,potRefund:30,szocho:13,wageGrowth:7,
   rent:500000,util:130000,insurance:12500,accounting:60000,cleaning:40000,software:15000,marketing:20000,maint:25000,other:0,
   mealCost:1800,toys:20000,hipa:1.6,reserve:5,costGrowth:4,
   renov:5000000,furniture:2500000,garden:1500000,fire:800000,equip:1200000,admin:500000,launch:500000,
   ramp:9,stagger:0,horizon:60
 };
+var CLASSES=["A","B","C","D","E","F","G","HJ"];
+var CLASSOPT=[["A","A: képesítés nélkül (pl. segítő)"],["B","B: középfokú szakképesítés (OKJ)"],["C","C: középfokú"],["D","D: emelt középfokú"],["E","E: felsőfokú szakképesítés"],["F","F: főiskola (BA)"],["G","G: főiskola, továbbképzéssel"],["HJ","H–J: egyetem (MA)"]];
+var WT=[[357420,431020,431020,431020,439070,493120,493120,505770],[358570,431020,432170,432170,439070,493120,493120,505770],[358570,431020,432170,432170,443670,505770,505770,529920],[358570,432170,432170,435620,448270,514970,514970,543720],[359720,433320,433320,441370,454020,525320,525320,563270],[360870,433320,434470,445970,458620,534520,534520,588570],[362020,437920,437920,450570,463220,557520,557520,601220],[365470,441370,441370,456320,468970,582820,582820,612720],[368920,448270,448270,463220,475870,596620,596620,624220],[373520,454020,454020,470120,482770,606970,606970,652970],[376970,460920,460920,478170,485070,611570,611570,670220],[380420,467820,467820,485070,487370,619620,619620,698970],[383870,474720,474720,493120,495420,641470,641470,726570],[387320,481620,481620,500020,502320,662170,662170,754237]];
+var YEAROPT=[["0","0–3 év"],["1","3–4 év"],["2","4–8 év"],["3","8–12 év"],["4","12–16 év"],["5","16–20 év"],["6","20–24 év"],["7","24–28 év"],["8","28–32 év"],["9","32–36 év"],["10","36–40 év"],["11","40–44 év"],["12","44–48 év"],["13","48 év felett"]];
+function baseWage(c){return c==="A"?322800:373200}
+function minWage(p,c){var i=Math.max(0,CLASSES.indexOf(c));return p.funded?WT[Math.min(13,Math.max(0,p.staffYears|0))][i]:baseWage(c)}
+function potlek(p,c){return p.funded?minWage(p,c)-baseWage(c):0}
 var GROUPS=[
  {g:"Létszám és személyzet",open:true,f:[
   {k:"units",l:"Egységek száma",u:"db",min:1,max:8,step:1,h:"Egy egység = egy nevelő a saját csoportjával."},
@@ -219,8 +226,13 @@ var GROUPS=[
   {k:"vatOn",l:"A díj áfát tartalmaz",t:"check"},
   {k:"vatRate",l:"Áfakulcs",u:"%",min:0,max:27,step:1,h:"Forprofit fenntartónál 20 millió Ft éves bevétel felett a díj a törvény szövege szerint áfás; ellenőrizd adótanácsadóval."}]},
  {g:"Bérek",note:"A nettó mezőbe is írhatsz, ilyenkor a bruttót számolja vissza. A nettó kedvezmények nélküli: bruttó − 15% szja − 18,5% tb-járulék. Családi kedvezménnyel, 25 év alatt vagy szja-mentes anyaként a dolgozó ennél többet visz haza, a bölcsőde költsége ugyanannyi.",f:[
-  {k:"wageCarer",l:"Nevelő bruttó bére",u:"Ft/hó",min:0,max:1200000,step:1000,r:1,net:1,h:"Garantált bérminimum 2026: bruttó 373 200 Ft (nettó 248 178 Ft), 2027: bruttó 396 000 Ft (nettó 263 340 Ft). Támogatott fenntartónál legalább kb. bruttó 431 000 Ft (nettó kb. 286 600 Ft)."},
+  {k:"wageCarer",l:"Nevelő bruttó bére",u:"Ft/hó",min:0,max:1200000,step:1000,r:1,net:1,h:"A kötelező minimumot a fizetési osztály, a munkaviszony és az állami támogatás határozza meg (lásd alább). Garantált bérminimum 2026: 373 200 Ft, 2027: 396 000 Ft."},
+  {k:"carerClass",l:"Nevelő fizetési osztálya",t:"select",o:CLASSOPT},
+  {k:"helperClass",l:"Segítő fizetési osztálya",t:"select",o:CLASSOPT},
+  {k:"staffYears",l:"Dolgozók átlagos munkaviszonya",t:"select",o:YEAROPT},
+  {k:"setMin",l:"Bérek a kötelező minimumra",t:"button"},
   {k:"wageHelper",l:"Segítő bruttó bére",u:"Ft/hó",min:0,max:900000,step:1000,net:1,h:"Minimálbér 2026: bruttó 322 800 Ft (nettó 214 662 Ft); 2027: bruttó 347 000 Ft (nettó 230 755 Ft)."},
+  {k:"potRefund",l:"Pótlék-visszatérítés Kft. vagy egyéni vállalkozó fenntartónál",u:"%",min:0,max:100,step:5,h:"Nonprofit fenntartónál a Kincstár a két ágazati pótlékot szochóval együtt teljesen visszatéríti. Kft.-nél és egyéni vállalkozónál nem tisztázott; a normatívából 30% jár, ezért óvatosan 30%."},
   {k:"szocho",l:"Szociális hozzájárulási adó",u:"%",min:0,max:30,step:0.5},
   {k:"wageGrowth",l:"Éves béremelés",u:"%",min:0,max:30,step:0.5}]},
  {g:"Havi működési költségek",f:[
@@ -280,7 +292,9 @@ function state(p,m,steady){
   r.revSup=p.funded?r.supKids*p.supportFull*gS*share/12:0;
   var newKids=(steady?0:Math.max(0,n-nPrev))+n*p.turnover/100/12;
   r.revEnroll=newKids*p.enroll*gF/div;
-  r.rev=r.revFee+r.revMeal+r.revSup+r.revEnroll;
+  var potShare=p.form==="nonprofit"?1:p.potRefund/100;
+  r.revPot=p.funded?(paidCarersN(p,open)*potlek(p,p.carerClass)+(open>0?p.subFte*potlek(p,p.carerClass):0)+open*p.helpers*potlek(p,p.helperClass))*(1+p.szocho/100)*potShare:0;
+  r.rev=r.revFee+r.revMeal+r.revSup+r.revEnroll+r.revPot;
   var paidCarers=Math.max(0,open-(p.ownerWorks?1:0));
   r.wCarers=paidCarers*p.wageCarer*gW*(1+p.szocho/100);
   r.wHelpers=open*p.helpers*p.wageHelper*gW*(1+p.szocho/100);
@@ -296,6 +310,7 @@ function state(p,m,steady){
   r.res=sub*p.reserve/100;r.cost=sub+r.res;r.profit=r.rev-r.cost;
   return r;
 }
+function paidCarersN(p,open){return Math.max(0,open-(p.ownerWorks?1:0))}
 function steadyWith(p,o){var q={};for(var k in p)q[k]=p[k];for(var j in o)q[j]=o[j];return state(q,1,true)}
 function solve(f,lo,hi){if(f(lo)>=0)return 0;if(f(hi)<0)return Infinity;
   for(var i=0;i<60;i++){var m=(lo+hi)/2;if(f(m)>=0)hi=m;else lo=m}return hi}
@@ -317,7 +332,8 @@ function run(p){
 /* ---------- Állapot ---------- */
 var P=mk({}),active="a";
 var LS="bolcsode-kalkulator-v1",LSS="bolcsode-kalkulator-valtozatok-v1";
-function clean(o){var p=mk({});if(o&&typeof o==="object")for(var k in DEF){if(k in o){var v=o[k];if(typeof DEF[k]==="number"){v=+v;if(isFinite(v))p[k]=v}else if(typeof v==="string"&&(v==="nonprofit"||v==="forprofit"))p[k]=v}}
+function validOpt(k,v){var ok=false;GROUPS.forEach(function(g){g.f.forEach(function(f){if(f.k===k&&f.o)f.o.forEach(function(o){if(o[0]===v)ok=true})})});return ok}
+function clean(o){var p=mk({});if(o&&typeof o==="object")for(var k in DEF){if(k in o){var v=o[k];if(typeof DEF[k]==="number"){v=+v;if(isFinite(v))p[k]=v}else if(typeof v==="string"&&validOpt(k,v))p[k]=v}}
   GROUPS.forEach(function(g){g.f.forEach(function(f){if(f.min!=null)p[f.k]=Math.min(f.max,Math.max(f.min,p[f.k]))})});
   if([36,60,120].indexOf(+p.horizon)<0)p.horizon=60;return p}
 try{var sv=JSON.parse(localStorage.getItem(LS)||"null");if(sv&&sv.p){P=clean(sv.p);active=sv.active||""}}catch(e){}
@@ -332,11 +348,13 @@ function buildInputs(){
     if(g.note)body.appendChild(el("p",{"class":"gnote"},g.note));
     g.f.forEach(function(f){
       var row,inp,id="i-"+f.k;
-      if(f.t==="check"){row=el("div",{"class":"f check"});inp=el("input",{type:"checkbox",id:id});row.appendChild(inp);row.appendChild(el("label",{"for":id},f.l));
+      if(f.t==="button"){row=el("div",{"class":"f sel"});inp=el("button",{type:"button","class":"btn",id:id},f.l);row.appendChild(inp);row.appendChild(el("div",{"class":"hint",id:"minInfo"}));
+        inp.addEventListener("click",function(){P.wageCarer=minWage(P,P.carerClass);P.wageHelper=minWage(P,P.helperClass);changed("wageCarer")})}
+      else if(f.t==="check"){row=el("div",{"class":"f check"});inp=el("input",{type:"checkbox",id:id});row.appendChild(inp);row.appendChild(el("label",{"for":id},f.l));
         inp.addEventListener("change",function(){P[f.k]=inp.checked?1:0;changed(f.k)})}
       else if(f.t==="select"){row=el("div",{"class":"f sel"});row.appendChild(el("label",{"for":id},f.l));inp=el("select",{id:id});
         f.o.forEach(function(o){inp.appendChild(el("option",{value:o[0]},o[1]))});row.appendChild(inp);
-        inp.addEventListener("change",function(){P[f.k]=f.k==="horizon"?+inp.value:inp.value;if(f.k==="form")P.vatOn=inp.value==="forprofit"?1:0;changed(f.k)})}
+        inp.addEventListener("change",function(){P[f.k]=typeof DEF[f.k]==="number"?+inp.value:inp.value;if(f.k==="form")P.vatOn=inp.value==="forprofit"?1:0;changed(f.k)})}
       else{row=el("div",{"class":"f"});row.appendChild(el("label",{"for":id},f.l));var w=el("div",{"class":"in"});
         inp=el("input",{type:"number",id:id,min:f.min,max:f.max,step:f.step,inputmode:"decimal"});w.appendChild(inp);w.appendChild(el("span",null,f.u));row.appendChild(w);
         inp.addEventListener("input",function(){var v=parseFloat(inp.value);if(isNaN(v))return;P[f.k]=Math.min(f.max,Math.max(f.min,v));changed(f.k,true)});
@@ -357,6 +375,8 @@ function buildInputs(){
 }
 function fill(skip){
   GROUPS.forEach(function(g){g.f.forEach(function(f){var inp=$("#i-"+f.k);
+    if(f.t==="button"){var mc=minWage(P,P.carerClass),mh=minWage(P,P.helperClass);
+      $("#minInfo").textContent="Kötelező minimum most: nevelő "+ft(mc)+(P.funded?" (ebből pótlék "+ft(mc-baseWage(P.carerClass))+")":"")+", segítő "+ft(mh)+(P.funded?" (ebből pótlék "+ft(mh-baseWage(P.helperClass))+")":"")+". "+(P.funded?"Állami támogatással a bér fölött két ágazati pótlék kötelező, ezeket a Kincstár visszatéríti.":"Támogatás nélkül csak a minimálbér vagy a garantált bérminimum kötelező.");return}
     if(f.t==="check")inp.checked=!!P[f.k];else if(f.k!==skip)inp.value=P[f.k];
     var rg=$("#r-"+f.k);if(rg)rg.value=P[f.k];
     if(f.net){if(skip!=="net-"+f.k)$("#net-"+f.k).value=Math.round(P[f.k]*NETR);
@@ -394,14 +414,15 @@ function warns(R){
   if(P.units>=4)add("Négy egységnél a negyediknek saját konyha és fürdőszoba kell; a katasztrófavédelem legfeljebb három egységet ajánl egy rendeltetési egységben.");
   if(P.subFte===0&&!P.ownerWorks)add("A fenntartónak igazolnia kell, hogy a nevelőknek van helyettese.",1);
   if(P.funded&&P.form==="nonprofit"&&P.fee>P.feeCap)add("Támogatott nonprofit fenntartónál a díj legfeljebb "+ft(P.feeCap)+" lehet havonta.",1);
-  if(P.funded&&P.wageCarer<431020)add("Támogatott fenntartónál a nevelő bére legalább a közalkalmazotti bértábla szerinti, kb. 431 020 Ft.",1);
+  var mc=minWage(P,P.carerClass),mh=minWage(P,P.helperClass);
+  if(P.wageCarer<mc)add("A nevelő bére a kötelező minimum ("+ft(mc)+") alatt van"+(P.funded?": állami támogatással a garantált bérminimum fölött a két ágazati pótlék is kötelező.":"."),1);
+  if(P.helpers>0&&P.wageHelper<mh)add("A segítő bére a kötelező minimum ("+ft(mh)+") alatt van.",1);
   if(P.funded)add("Támogatás csak befogadott férőhelyre jár; 2026-ban új férőhelyre nem volt befogadható kapacitás.");
   if(P.form==="forprofit"&&!P.vatOn&&R.st.rev*12>20000000)add("Forprofit fenntartónál 20 millió Ft éves bevétel felett a díj a törvény szövege szerint áfás. Adótanácsadóval ellenőrizendő.");
-  if(P.wageCarer<373200||P.wageHelper<322800)add("A bér a 2026-os garantált bérminimum (373 200 Ft) vagy minimálbér (322 800 Ft) alatt van.",1);
   if(P.openMonths<11)add("A nyári zárás legfeljebb 5 hét lehet.");
 }
 function plTable(s){
-  var n=s.n||1,rows=[["Gondozási díj",s.revFee],["Étkezési díj",s.revMeal],["Állami támogatás"+(s.revSup?" ("+s.supKids.toFixed(1).replace(".",",")+" ellátott fő)":""),s.revSup],["Beiratkozási díj",s.revEnroll],["Bevétel összesen",s.rev,1],
+  var n=s.n||1,rows=[["Gondozási díj",s.revFee],["Étkezési díj",s.revMeal],["Állami támogatás"+(s.revSup?" ("+s.supKids.toFixed(1).replace(".",",")+" ellátott fő)":""),s.revSup],["Beiratkozási díj",s.revEnroll],["Pótlék-visszatérítés (Kincstár)",s.revPot],["Bevétel összesen",s.rev,1],
    ["Nevelők bére járulékkal",-s.wCarers],["Segítők bére járulékkal",-s.wHelpers],["Helyettes és koordinátor",-s.wSub],["Tulajdonos",-s.wOwner],["Ház és rezsi",-s.house],["Egyéb fix költség",-s.fixed],["Étkezés beszerzése",-s.meal],["Játék- és eszközpótlás",-s.toys],["Iparűzési adó",-s.hipa],["Tartalék",-s.res],["Költség összesen",-s.cost,1],["Eredmény",s.profit,2]];
   var tb=$("#pl tbody");tb.textContent="";
   rows.forEach(function(x){if(!x[2]&&Math.round(x[1])===0)return;var tr=el("tr",x[2]?{"class":"tot"}:null);tr.appendChild(el("td",null,x[0]));

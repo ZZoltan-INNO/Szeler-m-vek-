@@ -1,5 +1,6 @@
 # Független újraszámolás a szabályokból (nem a JS-ből másolva)
 import json,sys,random
+WT=[[357420,431020,431020,431020,439070,493120,493120,505770],[358570,431020,432170,432170,439070,493120,493120,505770],[358570,431020,432170,432170,443670,505770,505770,529920],[358570,432170,432170,435620,448270,514970,514970,543720],[359720,433320,433320,441370,454020,525320,525320,563270],[360870,433320,434470,445970,458620,534520,534520,588570],[362020,437920,437920,450570,463220,557520,557520,601220],[365470,441370,441370,456320,468970,582820,582820,612720],[368920,448270,448270,463220,475870,596620,596620,624220],[373520,454020,454020,470120,482770,606970,606970,652970],[376970,460920,460920,478170,485070,611570,611570,670220],[380420,467820,467820,485070,487370,619620,619620,698970],[383870,474720,474720,493120,495420,641470,641470,726570],[387320,481620,481620,500020,502320,662170,662170,754237]]
 def model(p, m=None, steady=False):
     y = 0 if steady else (m-1)//12
     gF=(1+p['feeGrowth']/100)**y; gW=(1+p['wageGrowth']/100)**y; gC=(1+p['costGrowth']/100)**y; gS=(1+p['supGrowth']/100)**y
@@ -24,7 +25,15 @@ def model(p, m=None, steady=False):
     sup=ell*p['supportFull']*gS*share/12 if p['funded'] else 0
     new=(0 if steady else max(0,n-nprev))+n*p['turnover']/100/12
     enr=new*p['enroll']*gF/vat
-    rev=fee+meal+sup+enr
+    CL=["A","B","C","D","E","F","G","HJ"]
+    def mw(c): 
+        b=322800 if c=='A' else 373200
+        return (WT[int(p['staffYears'])][CL.index(c)] if p['funded'] else b), b
+    def pot(c):
+        m,b=mw(c); return m-b
+    psh=1 if p['form']=='nonprofit' else p['potRefund']/100
+    potrev=((max(0,nopen-(1 if p['ownerWorks'] else 0))*pot(p['carerClass'])+(p['subFte']*pot(p['carerClass']) if nopen>0 else 0)+nopen*p['helpers']*pot(p['helperClass']))*(1+p['szocho']/100)*psh) if p['funded'] else 0
+    rev=fee+meal+sup+enr+potrev
     sz=1+p['szocho']/100
     staff=max(0,nopen-(1 if p['ownerWorks'] else 0))*p['wageCarer']*gW*sz
     staff+=nopen*p['helpers']*p['wageHelper']*gW*sz
