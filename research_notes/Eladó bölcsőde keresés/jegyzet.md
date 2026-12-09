@@ -129,7 +129,7 @@ Megjegyzés: a „Szolgáltatás kezdete” sok egységnél 2017.01.01. Ez a 201
 ## C) Javaslatok
 
 1. **Győr helyben, azonnal: Kommunió Alapítvány, 24 befogadott fh, vége 2026.12.31.** Meg kell kérdezni, meghosszabbítják-e a működést. Ha nem, fenntartóváltásos átvételt kell javasolni a saját nonprofit kft.-nk javára (145. § (2c) c) ce), 369/2013. 27. § (2): közös kérelem), még a törlés előtt.
-2. **Győri nonprofit kft.-k megkeresése:** Tündérmese (16), Mesélő Jelek (13), Gyerkőc Udvar (7). Üzletrész-vásárlással nem kell férőhelyet áthozni.
+2. **Győri nonprofit kft.-k megkeresése:** Tündérmese (16), Mesélő Jelek (13). ~~Gyerkőc Udvar (7)~~ – a felhasználó személyes ismerete szerint (2026-12-09) a Labdarózsa biztosan nem eladó, kizárva. Üzletrész-vásárlással nem kell férőhelyet áthozni.
 3. **Országos közvetlen megkeresés** a `celpontlista_…csv` alapján. Elsőként a 76 nonprofit társaság a 16–30 fh-s sávban, illetve az 1–3 egységes, régóta működő fenntartók. Ide tartozik a határozott idejű, 2027-ben lejáró szolgáltatók köre is, pl. Ökolurkó Alapítvány (2027.01.15.), Katica Gyerekek Nonprofit Kft. (2027.05.31.), Vállai Német Nemzetiségi Óvoda Nonprofit Kft. (2027.03.31.).
 4. **Az érdi assisto-hirdetés** (Habos Kakaó Családi Bölcsőde Alapítvány?) eladója valószínűleg még elérhető. A cél fenntartóváltás vagy az alapítói jogok átvétele, utána átcsoportosítás Győrbe. Az alapítvány jogi formája miatt jogászt kell bevonni.
 5. **Vételi hirdetés feladása:** assisto.hu „keresünk” hirdetés; a MACSKE, a csaladibolcsodek.hu és a Magyar Bölcsődék Egyesülete hírlevele vagy kapcsolatai; a családi bölcsődés Facebook-csoportok (ezt a felhasználó saját fiókjával tegye).
