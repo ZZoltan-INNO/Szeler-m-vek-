@@ -23,5 +23,6 @@ Teljes hatályos szöveg: `research_notes/Jogszabályok/Gyvt 145 §.md` (forrás
   - 2027-es tervezet: 1 922 000 Ft/fő/év, 227-es osztóval.
 - A kapacitásközleményekben 2021 szeptemberében 1000 családi, 2022 februárjában 200 családi és munkahelyi férőhely volt, minden más évben 0. Egyik sem tartalmazott regionális kvótát.
   - Részletek: `research_notes/Kapacitásközlemények 2021-2026/jegyzet.md`.
+- **Befogadott férőhely átvihetősége (tanácsadói közlés a felhasználónak, 2026-12-09):** egy megvásárolt nonprofit fenntartó máshol befogadott férőhelyei átvihetők Győrbe. Erre épül a stratégia: országosan keresni eladó, 2022-ben vagy előtte befogadott helyekkel rendelkező nonprofit fenntartót. Jegyzet: `research_notes/Eladó bölcsőde keresés/`.
 - Győrnek nincs bölcsődei ellátási szerződése. Részletek: `research_notes/Ellátási szerződés Győr/jegyzet.md`.
 - Kapcsolódó riportok: `reports/` (piackutatás, bértábla, bértámogatás-értelmezés). Kalkulátor: `bolcsode/kalkulator.html`.
