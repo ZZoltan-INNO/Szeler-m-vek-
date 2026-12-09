@@ -159,3 +159,22 @@ Minden cégadat [MÁSODLAGOS]. Hivatalos cégjegyzéki megerősítés (e-cegjegy
 4. **Beszámolók részletei** (egyéb bevétel = normatíva, személyi jellegű ráfordítás): e-beszamolo.im.gov.hu, kézzel (reCAPTCHA).
 5. **Pulai Nikolett EV nyilvántartási száma:** csak számmal kereshető. A szolgáltatótól vagy a SZÁP-adatlapról szerezhető be.
 6. A Tündérmese/Tündérvilág szakmai vezetőjének neve nem nyilvános a honlapon.
+
+## 6. Jogosult-e a Pöttömfalva normatívára? (2026-12-09)
+
+- **[IGAZOLT – SZÁP]** A szocialisportal.hu szakmai intézménykereső fenntartólistájában (2026-12-09-i letöltés, 12 113 fenntartó, minden ellátástípus) **nincs „Pöttömfalva”**.
+  - Ez a lista azokat a fenntartókat is tartalmazza, amelyeknek ma nincs működő szolgáltatásuk (pl. a Kölyökvár Játszóház Nonprofit Kft. szerepel benne).
+  - ⇒ A cég nincs fenntartóként bejegyezve a szolgáltatói nyilvántartásba.
+- **[MÁSODLAGOS – Nemzeti Cégtár/Opten]** 2025: nettó árbevétel 0, létszám 0, telephely 0, eredmény 0 és −2 M Ft között. Normatívát tehát 2025-ben sem kaphatott.
+- **Jogi következtetés (Gyvt. 145. § (1)–(2)):** normatíva csak a szolgáltatói nyilvántartásba végleges döntéssel bejegyzett fenntartónak, befogadott férőhelyekre jár. ⇒ **A Pöttömfalva ma nem jogosult.**
+  - 2027 január 1-jétől sem: a 2027-es igényléshez legkésőbb 2026.11.15-én be kellett volna jegyezve lennie (489/2013 6. § (1)).
+- **Hogyan válhatna jogosulttá?**
+  - (a) Bejegyzés és befogadás a (2c) valamelyik kivétele alapján. A legvalószínűbb a (2c) c) ce) fenntartóváltás: átveszi a Tündérmese/Tündérvilág már befogadott 16 helyét.
+  - (b) Ellátási szerződés egy önkormányzattal.
+  - (c) Pályázat.
+  - (d) Kapacitásközlemény.
+  - Utána a jogosultság megszerzésétől számított 30 napon belül igényelhet (489/2013 6. § (2)). Nonprofitként a teljes összeget kapná.
+- **Nem nyilvános, így nem ellenőrizhető:**
+  - van-e folyamatban bejegyzési kérelme a kormányhivatalnál;
+  - kapott-e a minisztériumtól előzetes befogadási hozzájárulást (2 évig érvényes).
+  - Ezt csak a cégtől vagy közérdekű adatigényléssel (Győr-Moson-Sopron VMKH) lehet megtudni.
