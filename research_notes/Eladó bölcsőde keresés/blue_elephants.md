@@ -65,3 +65,31 @@ A felhasználó eladóként találta. A honlapon eladásra utaló szöveg nincs.
 7. Mit adnak el pontosan? A 100%-os üzletrészt? Benne vannak-e az eszközök? Mennyi az ár, és milyen a fizetési ütemezés?
 8. Miért adják el? Mi lesz a jelenleg beírt gyermekekkel az átvitelig?
 9. Saját ügyvéd kell, mert az eladó által biztosított jogi háttér az eladót védi. Az átvihetőséget (Budapest → Győr, ellátási terület módosítása) és a pályázati kötöttséget írásban meg kell erősíttetni.
+
+## Cégadatok és pénzügyek (2026-12-13, nyilvános ingyenes nézetek)
+
+**Cégadatok** [MÁSODLAGOS]. Források:
+- Cégcontrol: https://cegcontrol.hu/ceg/gyermekklub-angol-jatszohaz-nonprofit-kft-14799026/
+- Nemzeti Cégtár / Opten: https://www.nemzeticegtar.hu/gyermekklub-nonprofit-kft-e10416055.html
+
+| | |
+|---|---|
+| Név | Gyermekklub Angol Játszóház Nonprofit Kft. (röviden: Gyermekklub Nonprofit Kft.) |
+| Cégjegyzékszám / adószám | 01-09-431353 / 14799026-1-42 |
+| Alapítás | 2009.06.05. Kft.-ként; **2019.01.27-től nonprofit** (névváltozás) |
+| Székhely | 1149 Budapest, Bíbor u. 11. (2024.04.12-től) |
+| Ügyvezető | Havasi Ferenc. A hirdetés feladójával közös a családnév, így valószínű a rokoni kapcsolat [KÖVETKEZTETÉS]. |
+| Főtevékenység | 8891 Gyermekek napközbeni ellátása |
+| Jegyzett tőke (2025) | 3–5 M Ft között |
+| **Nettó árbevétel 2025** | **13 110 e Ft** |
+| Adózott eredmény 2025 | „2 millió Ft alatt” (sávos adat; az előjel nem derül ki) |
+| **Létszám (2025)** | **2 fő** |
+| Negatív információ | nincs hatályos, lezárt vagy egyszeri |
+
+**Értelmezés:**
+- A nettó árbevétel a szülői díjakból jön. A normatíva „egyéb bevétel”, ez a nettó árbevételben nincs benne.
+- 13,11 M / 12 hó / 15 hely ≈ **72 800 Ft/gyermek/hó**. Ez nagyjából teljes kihasználtságot jelez a díjplafon alatti díjjal, vagy kb. 85%-os kihasználtságot plafonközeli díjjal [KÖVETKEZTETÉS].
+- A normatíva várhatóan további kb. 25–28 M Ft/év.
+- ⚠ **A 2 fős létszám ellentmondásos.** 2 csoportban 15 gyermekhez jellemzően 2 kisgyermeknevelő és segítő(k) kellenek. Ha a többi dolgozó nem munkaviszonyban (hanem megbízással, vállalkozóként vagy tagként) dolgozik, az a Gyvt. 145. § (3a) megsértése lehet, ami **normatíva-visszafizetési kockázat**. Lehet egyszerűen statisztikai átlaglétszám vagy részmunkaidő is. **Tisztázni kell.**
+- ⚠ Az Opten üzletkötési javaslatánál ennél a cégnél csak annyi áll, hogy „nem áll felszámolási/végelszámolási/csőd-/törlési eljárás alatt”. Hiányzik az „egyéb óvatosságra intő körülmény sem áll fenn … Üzleti kapcsolat létesítése ajánlott” mondat, amely más cégeknél (pl. Pöttömfalva) szerepel. Ok nem látható, fizetős cégelemzés kellene [KÖVETKEZTETÉS a szövegeltérésből].
+- A több évre visszamenő, részletes beszámoló (egyéb bevételek, személyi jellegű ráfordítások, saját tőke, kötelezettségek) ingyen az e-beszamolo.im.gov.hu-n érhető el (reCAPTCHA, kézzel). Fizetősen az Opten pénzügyi beszámolója 759 Ft.
