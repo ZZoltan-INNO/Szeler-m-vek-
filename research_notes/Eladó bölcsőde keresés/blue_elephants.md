@@ -124,3 +124,9 @@ A felhasználó eladóként találta. A honlapon eladásra utaló szöveg nincs.
 **Teendő:** Messengeren egyenesen rá kell kérdezni:
 - a 15 befogadott hely még a kft.-nél van-e, vagy fenntartóváltás folyik vagy történt;
 - mit árulnak most pontosan.
+
+## 2026-12-13 – Messenger-információ (a felhasználótól)
+- Az eladó közlése: „Volt egy vevőjük, de állítólag lehet visszamondja a vételt.”
+- A felhasználó feltételezése: a vevő a hatvani Nagyot a Kicsikért Alapítvány. Az üzlet tehát valószínűleg még nem zárult le, és a felhasználó tartalékvevőként léphet be.
+- Kulcskérdés: beadták-e már a fenntartóváltási kérelmet a kormányhivatalhoz. Ezt a régi és az új fenntartó együtt adja be (369/2013. 27. § (2)). Amíg nincs bejegyezve, a befogadott helyek a Gyermekklub Kft.-nél vannak.
+- Tisztázni kell, miért lépne vissza a vevő. Átvilágításban talált probléma (pl. a 2 fős létszám, Kincstár-ügy) esetén az nekünk is figyelmeztető jel.
