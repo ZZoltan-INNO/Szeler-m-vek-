@@ -83,14 +83,15 @@ A felhasználó eladóként találta. A honlapon eladásra utaló szöveg nincs.
 | Jegyzett tőke (2025) | 3–5 M Ft között |
 | **Nettó árbevétel 2025** | **13 110 e Ft** |
 | Adózott eredmény 2025 | „2 millió Ft alatt” (sávos adat; az előjel nem derül ki) |
-| **Létszám (2025)** | **2 fő** |
+| **Létszám (2025)** | Cégcontrol: 2 fő. **A beszámoló szerint 5 fő** (átlagos statisztikai állományi létszám 2022–2025) |
 | Negatív információ | nincs hatályos, lezárt vagy egyszeri |
 
 **Értelmezés:**
 - A nettó árbevétel a szülői díjakból jön. A normatíva „egyéb bevétel”, ez a nettó árbevételben nincs benne.
 - 13,11 M / 12 hó / 15 hely ≈ **72 800 Ft/gyermek/hó**. Ez nagyjából teljes kihasználtságot jelez a díjplafon alatti díjjal, vagy kb. 85%-os kihasználtságot plafonközeli díjjal [KÖVETKEZTETÉS].
 - A normatíva várhatóan további kb. 25–28 M Ft/év.
-- ⚠ **A 2 fős létszám ellentmondásos.** 2 csoportban 15 gyermekhez jellemzően 2 kisgyermeknevelő és segítő(k) kellenek. Ha a többi dolgozó nem munkaviszonyban (hanem megbízással, vállalkozóként vagy tagként) dolgozik, az a Gyvt. 145. § (3a) megsértése lehet, ami **normatíva-visszafizetési kockázat**. Lehet egyszerűen statisztikai átlaglétszám vagy részmunkaidő is. **Tisztázni kell.**
+- **Helyesbítés (2026-12-13):** a 2024-es és 2025-ös beszámoló szerint a létszám 5 fő. A 2 fős Cégcontrol-adat téves. Az új kockázat az alacsony bérszint, lásd `reports/Gyermekklub Kft. beszámolóelemzés 2023-2025.md`.
+- ~~⚠ **A 2 fős létszám ellentmondásos.** 2 csoportban 15 gyermekhez jellemzően 2 kisgyermeknevelő és segítő(k) kellenek. Ha a többi dolgozó nem munkaviszonyban (hanem megbízással, vállalkozóként vagy tagként) dolgozik, az a Gyvt. 145. § (3a) megsértése lehet, ami **normatíva-visszafizetési kockázat**. Lehet egyszerűen statisztikai átlaglétszám vagy részmunkaidő is. **Tisztázni kell.**~~
 - ⚠ Az Opten üzletkötési javaslatánál ennél a cégnél csak annyi áll, hogy „nem áll felszámolási/végelszámolási/csőd-/törlési eljárás alatt”. Hiányzik az „egyéb óvatosságra intő körülmény sem áll fenn … Üzleti kapcsolat létesítése ajánlott” mondat, amely más cégeknél (pl. Pöttömfalva) szerepel. Ok nem látható, fizetős cégelemzés kellene [KÖVETKEZTETÉS a szövegeltérésből].
 - A több évre visszamenő, részletes beszámoló (egyéb bevételek, személyi jellegű ráfordítások, saját tőke, kötelezettségek) ingyen az e-beszamolo.im.gov.hu-n érhető el (reCAPTCHA, kézzel). Fizetősen az Opten pénzügyi beszámolója 759 Ft.
 
