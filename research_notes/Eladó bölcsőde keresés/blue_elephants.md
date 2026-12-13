@@ -93,3 +93,34 @@ A felhasználó eladóként találta. A honlapon eladásra utaló szöveg nincs.
 - ⚠ **A 2 fős létszám ellentmondásos.** 2 csoportban 15 gyermekhez jellemzően 2 kisgyermeknevelő és segítő(k) kellenek. Ha a többi dolgozó nem munkaviszonyban (hanem megbízással, vállalkozóként vagy tagként) dolgozik, az a Gyvt. 145. § (3a) megsértése lehet, ami **normatíva-visszafizetési kockázat**. Lehet egyszerűen statisztikai átlaglétszám vagy részmunkaidő is. **Tisztázni kell.**
 - ⚠ Az Opten üzletkötési javaslatánál ennél a cégnél csak annyi áll, hogy „nem áll felszámolási/végelszámolási/csőd-/törlési eljárás alatt”. Hiányzik az „egyéb óvatosságra intő körülmény sem áll fenn … Üzleti kapcsolat létesítése ajánlott” mondat, amely más cégeknél (pl. Pöttömfalva) szerepel. Ok nem látható, fizetős cégelemzés kellene [KÖVETKEZTETÉS a szövegeltérésből].
 - A több évre visszamenő, részletes beszámoló (egyéb bevételek, személyi jellegű ráfordítások, saját tőke, kötelezettségek) ingyen az e-beszamolo.im.gov.hu-n érhető el (reCAPTCHA, kézzel). Fizetősen az Opten pénzügyi beszámolója 759 Ft.
+
+## ⚠ Fordulat (2026-12-13): a bölcsőde üzemeltetését már átvették
+
+**A Kék Fáni Családi Bölcsőde Facebook-posztja (2026.11.17., a felhasználó képernyőképe):**
+- „A több éves szakmai múlttal és stabil intézményfenntartói háttérrel rendelkező csapatunk átvette a 11. kerületi (Bartók Béla út 86.) Kék Fáni Családi Bölcsőde üzemeltetését … JANUÁRTÓL ismét fogadjuk a kisgyermekeket!”
+- „Két, egyenként mindössze 7 fős csoport” és „összesen 14 hely”.
+- A kapcsolat a mosolyszigetbolcsi.hu domainre és telefonszámra mutat.
+
+**Ki az átvevő?**
+- A mosolyszigetbölcsi.hu a **hatvani Mosolysziget Családi Bölcsőde Hálózat**.
+- A fenntartója a SZÁP szerint a **Nagyot a Kicsikért Gyermekellátó- és támogató Alapítvány** (3000 Hatvan). Ugyanaz a telefonszám szerepel a posztban és a hatvani honlapon.
+- Hatvani egységeik (SZÁP, 2026-11-28):
+
+| Egység | Kezdet | Befogadott fh |
+|---|---|---|
+| Tündérrózsa | 2022.06.01. | 8 |
+| Bóbita | 2022.06.13. | 7 |
+| **Kalandvár** | **2026.05.14.** | **7** |
+
+  - Mind határozott idejűek, a végük 2028.08.01.
+  - ⇒ A Kalandvárnál 2026-ban, nulla kapacitás mellett is szereztek befogadott helyeket. Valószínűleg átcsoportosítással vagy fenntartóváltással. Ez egyben **gyakorlati példa arra, hogy a helyek megszerezhetők és mozgathatók** [KÖVETKEZTETÉS].
+
+**Értelmezés** [KÖVETKEZTETÉS]:
+- A 7+8 fős „normatívás” ajánlat (okt. 23.) helyét valószínűleg a hatvani alapítvány vitte el. Fenntartóváltással vagy üzemeltetési megállapodással vette át a budapesti bölcsődét, januári újraindulással.
+- A felhasználó képernyőképén a felső, újabb hirdetés valószínűleg ugyanerről a cégről szól, immár héjcégként: „Alapítás éve: 2009 … Normatíva: nincs … Az eszközöket és játékokat már megvették, ezért csak a cég átadó.” A Gyermekklub Kft. 2009-ben alakult, és az egyik hozzászólás nyugdíjba vonulásra utal.
+- A SZÁP 2026-11-28-i adatában a fenntartó még a Gyermekklub Kft. Egy folyamatban lévő fenntartóváltás ott még nem feltétlenül látszik.
+- **Ha a befogadott helyek a hatvani alapítványhoz kerülnek, a Gyermekklub Kft. számunkra értéktelen héjcég.**
+
+**Teendő:** Messengeren egyenesen rá kell kérdezni:
+- a 15 befogadott hely még a kft.-nél van-e, vagy fenntartóváltás folyik vagy történt;
+- mit árulnak most pontosan.
