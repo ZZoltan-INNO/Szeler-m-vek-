@@ -30,3 +30,38 @@ A felhasználó eladóként találta. A honlapon eladásra utaló szöveg nincs.
 - A cég 2009-es múltja: korábbi tevékenységek, tartozások, Kincstári ellenőrzések. Átvilágítás kell.
 - Él-e még a bejegyzés 2026 decemberében? Újra le kell kérdezni.
 - Csak 8 befogadott hely van, a 20-hoz további forrás kell.
+
+## Frissítés 2026-12-13: a Facebook-hirdetés és a teljes nyilvántartási kép
+
+**A hirdetés:**
+- A „Családi bölcsőde vezetők” Facebook-csoportban jelent meg, okt. 23-án. A felhasználó képernyőképe szerint még él, és Messengeren már beszéltek is.
+- Szövege: „Normatívás családi bölcsőde (7+8 fő) rendezett fenntartó nonprofit kft-vel együtt, ingatlan tovább bérlési lehetőséggel eladó. A teljes ügyintézés jogi hátterét biztosít.”
+
+**A teljes nyilvántartási kép (SZÁP országos export, nat_431.xlsx, 2026-11-28)** – ugyanaz a fenntartó két egységgel, a hirdetés „7+8 fő”-je pontosan egyezik:
+
+| Egység | Azonosító | fh / befogadott | Kezdet | Ellátási terület |
+|---|---|---|---|---|
+| Blue Elephants Családi Bölcsőde | S0533088 | 7 / 7 | 2019.12.12. | Budapest, Pest vármegye |
+| Kék Fáni Családi Bölcsőde | S0546892 | 8 / 8 | 2022.05.25. | Országos |
+
+- A fenntartó a Gyermekklub Angol Játszóház Nonprofit Kft., SZÁP-típusa „Egyéb nem állami”. Mindkét egység határozatlan idejű, mindkettő önálló családi bölcsőde, és mindkettő ugyanazon a címen van: 1115 Budapest, Bartók Béla út 86.
+- **Összesen 15 befogadott hely, mind 2022-ben vagy korábban.**
+- A CSP-HB-21 pályázati 5 éves fenntartási kötelezettség valószínűleg csak a Kék Fánira (2022) vonatkozik [KÖVETKEZTETÉS]. A Blue Elephants 2019-es, a pályázat előtti.
+- A hirdetés felső része egy másik hirdetés („Alapítás éve: 2009, Normatíva: nincs, csak a cég átadó”). Normatíva nélkül számunkra érdektelen.
+
+## Kérdéslista a tárgyaláshoz / átvilágításhoz
+1. A cég azonosítása: cégjegyzékszám, friss cégkivonat. Nonprofit-e a cégforma (a 100%-os normatíva feltétele)? Tulajdonosok, ügyvezető.
+2. Az utolsó 3 év beszámolója, NAV-igazolás a köztartozásmentességről, hitelek, kezességek, folyamatban lévő perek.
+3. A Kincstár anyagai:
+   - a normatíva-határozatok és -elszámolások 2023–2026 között;
+   - az ellenőrzési jegyzőkönyvek, a visszafizetési ügyek;
+   - beadták-e a 2027-es igénylést (határidő: 2026.11.30.).
+4. CSP-HB-21: a támogatói okirat, a fenntartási idő vége, elfogadták-e a záró beszámolót.
+5. Dolgozók:
+   - munkaviszonyban vannak-e (Gyvt. 145. § (3a));
+   - betartották-e a Kjt. bértáblát és a pótlékokat, mert ennek hiánya **visszamenőleges bérkülönbözet-kockázat**;
+   - ki a szakmai vezető, marad-e az átmenet idejére.
+6. Szerződések: bérleti, szülői megállapodások, beszállítók, biztosítás.
+7. Mit adnak el pontosan? A 100%-os üzletrészt? Benne vannak-e az eszközök? Mennyi az ár, és milyen a fizetési ütemezés?
+8. Miért adják el? Mi lesz a jelenleg beírt gyermekekkel az átvitelig?
+9. Saját ügyvéd kell, mert az eladó által biztosított jogi háttér az eladót védi. Az átvihetőséget (Budapest → Győr, ellátási terület módosítása) és a pályázati kötöttséget írásban meg kell erősíttetni.
