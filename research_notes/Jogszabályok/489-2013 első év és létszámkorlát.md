@@ -120,3 +120,28 @@ A győri telephelyen az induló hónaptól 12 hónapig **nincs +10%-os korlát**
   - Kitöltési útmutató: `.../kitoltesi-utmutato_ig_2027_2026_11_12.docx`
   - Gyermekjóléti adatlap: `.../2_B_IG_2027_Gyermekjoleti-gyermekvedelmi_2026_11_23.xlsx`
 - csaladibolcsodek.hu, 2026.11.20.: https://www.csaladibolcsodek.hu/2026/11/20/tamogatas-igenyles-2027-evre/
+
+## 6. Januári fenntartóváltás: mikor érkezik az első normatíva? (kiegészítés, 2026-12-14)
+
+**[TÉNY]** A vonatkozó szabályok:
+- 369/2013. 27. § (2), 28. § (2): a fenntartóváltást a régi és az új fenntartó közösen kéri. A kérelmet azelőtt kell beadni, hogy az új fenntartó működtetni kezdené az engedélyest. Fenntartóváltás miatti adatmódosítás naptári évenként egyszer kérhető (29. § (2)).
+- 489/2013. 10. § (2): új fenntartónak a támogatás a bejegyzés hatályának kezdetétől jár, tehát visszamenőleg.
+- 489/2013. 6. § (2): aki november 15. után válik jogosulttá, a jogosulttá válástól számított 30 napon belül nyújthatja be a kérelmét. A 6. § (3) szerint határidő-mulasztás esetén is beadható a tárgyév végéig.
+- Gyvt. 145. § (5): a Kincstár döntési határideje
+  - a) a tárgyév előtt, határidőben beadott kérelemnél január 16.;
+  - b) tárgyévben, határidőben beadott kérelemnél 25 nap;
+  - c) késve beadott kérelemnél 60 nap.
+- 489/2013. 14. § (2): az utalás havonta, a tárgyhó 10-éig, januárban 20-áig történik.
+- 489/2013. 15. § (1)–(2), pótigény: a hónap 10-éig beadott pótigény a következő hónaptól érvényes, a korábbi hónapok különbözetét egy összegben fizetik ki.
+- 489/2013. 13. § (2) a): az átadó fenntartónak az átadott engedélyes utáni támogatásról le kell mondania.
+
+**[KÖVETKEZTETÉS]** Ha a bejegyzés hatálya január 1. és a Kincstár-kérelmet a bejegyzés után adjuk be, a menetrend:
+1. Kérelem januárban.
+2. Döntés legkésőbb 25 nap múlva, február közepén.
+3. Első utalás február 10-én vagy március 10-én, a január–februári összeggel együtt.
+
+Reálisan tehát 1–2 hónapot kell saját forrásból áthidalni.
+
+**A legjobb eset:** az adatmódosítás december elején végleges, a kérelmet decemberben beadjuk, és a januári döntéssel a januári normatíva január 20-án megérkezik. Hogy ez januári hatályú bejegyzéssel lehetséges-e, a Kincstártól kell megkérdezni.
+
+**Hány főre lehet igényelni:** ha a telephely változatlan, az első kérelemre a telephely előző 12 havi tényleges létszámának 110%-a a korlát (7. § (1)). Új győri telephelyen az első 12 hónapban nincs korlát (7. § (2) b)).

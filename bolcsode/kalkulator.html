@@ -170,8 +170,8 @@ footer{font-size:.78rem;color:var(--muted);max-width:90ch}
         <div id="chart"></div>
         <p class="note">A beruházással, a vételár esedékes részleteivel, a bér egyhavi csúszásával és az előre lehívott normatíva visszafizetésével együtt. A bércsúszás miatt az utolsó hónap bére az időszak végén még nincs kifizetve. Évente a díjak, a bérek és a költségek a megadott ütemben nőnek. Vidd az egeret (telefonon az ujjad) a görbére: a hónap számai megjelennek, és a havi bontásban is kiemelődik a sor.</p>
         <details class="mon" open><summary><span>Havi bontás</span></summary>
-          <div class="tbl mtbl" id="mtbl"><table id="months"><thead><tr><th>Hónap</th><th class="num">Létszám</th><th class="num">Bevétel</th><th class="num">ebből állami</th><th class="num">Bérköltség</th><th class="num">Összes költség</th><th class="num">Eredmény</th><th class="num">Bércsúszás</th><th class="num">Normatíva-előleg, elszámolás</th><th class="num">Beruházás, vételár</th><th class="num">Pénz a hó végén</th></tr></thead><tbody></tbody></table></div>
-          <p class="note">Ft-ban. Az „ebből állami” a normatíva és a pótlék-visszatérítés együtt. A 0. hónap az indulás előtti kiadás: beruházás és az induláskor esedékes vételár-részlet. A „Bércsúszás” az, hogy a havi bér a következő hónapban megy ki; a „Normatíva-előleg” a tényleges létszám fölött lehívott normatíva (+) és annak kamatos visszafizetése (−). A pénz a hó végén = előző egyenleg + eredmény + bércsúszás + előleg − vételár. Az évösszesítő sor az adott év 12 hónapjának összege.</p>
+          <div class="tbl mtbl" id="mtbl"><table id="months"><thead><tr><th>Hónap</th><th class="num">Létszám</th><th class="num">Bevétel</th><th class="num">ebből állami</th><th class="num">Bérköltség</th><th class="num">Összes költség</th><th class="num">Eredmény</th><th class="num">Bércsúszás</th><th class="num">Normatíva időzítése</th><th class="num">Beruházás, vételár</th><th class="num">Pénz a hó végén</th></tr></thead><tbody></tbody></table></div>
+          <p class="note">Ft-ban. Az „ebből állami” a normatíva és a pótlék-visszatérítés együtt. A 0. hónap az indulás előtti kiadás: beruházás és az induláskor esedékes vételár-részlet. A „Bércsúszás” az, hogy a havi bér a következő hónapban megy ki; a „Normatíva időzítése” a még meg nem érkezett normatíva (−), majd az első utalással visszamenőleg megkapott összeg (+), a tényleges létszám fölött lehívott előleg (+) és annak kamatos visszafizetése (−). A pénz a hó végén = előző egyenleg + eredmény + bércsúszás + előleg − vételár. Az évösszesítő sor az adott év 12 hónapjának összege.</p>
         </details>
       </div>
 
@@ -231,7 +231,7 @@ var DEF={
   carers:[{r:"F",w:431020,h:100,c:"B",y:0},{r:"F",w:431020,h:100,c:"B",y:0},{r:"S",w:431020,h:50,c:"B",y:0}],
   helpers:[{r:"F",w:357420,h:100,c:"A",y:0},{r:"F",w:357420,h:100,c:"A",y:0}],
   ownerRole:"none",ownerUnit:"F",ownerCost:0,coord:50000,
-  form:"nonprofit",supportFull:1992000,supGrowth:0,supStart:1,supCap1:0,advKids:0,startCal:1,settleCal:6,advRate:12,wageLag:1,fpShare:30,attend:92,vatOn:0,vatRate:27,feeCap:85500,
+  form:"nonprofit",supportFull:1992000,supGrowth:0,supStart:1,supPay:1,supCap1:0,advKids:0,startCal:1,settleCal:6,advRate:12,wageLag:1,fpShare:30,attend:92,vatOn:0,vatRate:27,feeCap:85500,
   feeMonths:12,openMonths:12,mealPrice:2200,mealDays:18,enroll:30000,turnover:50,parentSupport:50000,feeGrowth:8,
   potRefund:30,szocho:13,wageGrowth:7,
   rent:500000,util:130000,insurance:12500,accounting:60000,cleaning:40000,software:15000,marketing:20000,maint:25000,other:0,
@@ -287,7 +287,8 @@ var GROUPS=[
   {k:"form",l:"Fenntartó formája",t:"select",o:[["nonprofit","Nonprofit kft., alapítvány, egyesület"],["forprofit","Forprofit kft., egyéni vállalkozó"]]},
   {k:"supportFull",on:"F",l:"Teljes támogatás gyerekenként",u:"Ft/év",min:0,max:4000000,step:500,h:"2026: 1 836 500 Ft alap + 155 500 Ft bértámogatás."},
   {k:"supGrowth",on:"F",l:"A támogatás éves emelése",u:"%",min:0,max:30,step:0.5,h:"Az összeget évente a költségvetési törvény állapítja meg; a 0% óvatos feltételezés."},
-  {k:"supStart",on:"F",l:"A normatíva az indulás után ettől a hónaptól jár",u:". hó",min:1,max:24,step:1,h:"1: azonnal. Új fenntartónak a bejegyzés hatályától és a tényleges ellátás kezdetétől jár (489/2013. 10. § (2)); a hónap 10-éig beadott pótigényt a következő hónaptól folyósítják. Ha a fenntartóváltás vagy a győri telephely bejegyzése csúszik, addig a csoport normatíva és pótlék-visszatérítés nélkül működik."},
+  {k:"supStart",on:"F",l:"A normatíva az indulás után ettől a hónaptól jár",u:". hó",min:1,max:24,step:1,h:"1: azonnal. Ez a jogosultság kezdete, vagyis a fenntartóváltás vagy a győri telephely bejegyzésének hatálya (489/2013. 10. § (2)). Ha a bejegyzés csúszik, addig a csoport normatíva és pótlék-visszatérítés nélkül működik, és ez a pénz el is vész. Ha csak az utalás késik, azt a következő mezőben állítsd."},
+  {k:"supPay",on:"F",l:"A normatíva első utalása (visszamenőleg)",u:". hó",min:1,max:12,step:1,h:"1: időben érkezik. Új fenntartónál a támogatás a bejegyzés hatályától jár (489/2013. 10. § (2)), de a Kincstár csak a kérelem (a bejegyzéstől 30 napon belül, 6. § (2)) és a döntés (25 nap, Gyvt. 145. § (5) b)) után kezd utalni, havonta a tárgyhó 10-éig. Az addig elmaradt hónapokat az első utalással, egy összegben kapod meg. Januári fenntartóváltásnál reálisan a 2–3. hónap."},
   {k:"supCap1",on:"F",l:"Normatívás létszám felső határa az 1. évben",u:"fő",min:0,max:64,step:0.5,h:"0: nincs korlát. A 489/2013. Korm. r. 7. § (1) szerint az igénylés legfeljebb 10%-kal haladhatja meg az előző 12 hónapban ténylegesen ellátottak számát. Új telephelyen (új engedélyes, pl. Győrbe áthelyezett csoport) az első 12 hónapban ez nem érvényes (7. § (2) b)), ott 0 maradhat. Ha a csoport fenntartóváltással a régi helyén marad, az eladó telephelyének előző évi létszáma × 1,1 a korlát."},
   {k:"advKids",on:"F",l:"Előre lehívott létszám az első 12 hónapban",u:"fő",min:0,max:64,step:0.5,h:"0: a normatíva a ténylegesen várható létszám után jön. A Kincstár havonta, a tárgyhó 10-éig (januárban 20-áig) utalja az igényelt létszám alapján (489/2013. 14. § (2)). Új telephelyen az első 12 hónapban nincs 10%-os korlát és 90%-os felülvizsgálat (7. § (2) b), 13. § (4) b)), így a tervezett létszám, legfeljebb a férőhelyszám lehívható. A különbözetet az év végi elszámolás után kamattal vissza kell fizetni."},
   {k:"startCal",on:"F",l:"Az indulás naptári hónapja",t:"select",o:MONOPT},
@@ -432,7 +433,7 @@ function run(p){
   var feeBE=solve(function(v){var o={};o[bk.fee]=v;return steadyWith(p,o).profit},0,5000000);
   var occBE=solve(function(v){var o={};o[bk.occ]=v;return steadyWith(p,o).profit},0,100);
   var H=+p.horizon,PA=payAt(p),payIn=0,cum=-startup(p)-(PA[0]||0),pts=[cum],minC=cum,back=null,years=[],yr=null,months=[{m:0,out:startup(p)+(PA[0]||0),cum:cum}];
-  var lag=+p.wageLag?1:0,prevStaff=0,adv=p.advKids>0&&nF(p)>0,repP={},repI={},A={adv:0,rep:0,int:0,late:0,months:[]};
+  var held=0,lag=+p.wageLag?1:0,prevStaff=0,adv=p.advKids>0&&nF(p)>0,repP={},repI={},A={adv:0,rep:0,int:0,late:0,back:0,months:[]};
   payIn=PA[0]||0;
   for(var m=1;m<=H;m++){
     var s=state(p,m,false),pm=PA[m]||0,lg=0,ex=0;
@@ -441,6 +442,8 @@ function run(p){
       if(ex>0){var ti=Math.floor((p.startCal-1+m-1)/12),rm=(ti+1)*12+p.settleCal-p.startCal+1;
         repP[rm]=(repP[rm]||0)+ex;repI[rm]=(repI[rm]||0)+ex*p.advRate/100*(rm-m)/12;A.adv+=ex;if(rm>H)A.late+=ex;else if(A.months.indexOf(rm)<0)A.months.push(rm)}}
     var rp=(repP[m]||0)+(repI[m]||0);A.rep+=repP[m]||0;A.int+=repI[m]||0;
+    var gov=s.revSup+s.revPot+ex,dl=0;if(nF(p)>0&&p.supPay>1){if(m<p.supPay){held+=gov;dl=-gov}else if(m===p.supPay){dl=held;A.back=held;held=0}}
+    ex+=dl;
     payIn+=pm;cum+=s.profit+lg+ex-rp-pm;pts.push(cum);if(cum<minC)minC=cum;
     if(back===null&&cum>=0)back=m;
     if((m-1)%12===0){yr={y:(m-1)/12+1,rev:0,cost:0,profit:0,n:0,pay:m===1?(PA[0]||0):0};years.push(yr)}
@@ -495,7 +498,7 @@ function mkOld(o){return clean(o,true)}
 var PRESETS=[
  {id:"e",n:"4 × 5 befogadott férőhely",p:{fUnits:4,fKids:5,fHelpers:0,occF:85,units:0,feeF:85500,wageCarer:431020}},
  {id:"n1",n:"1 × 8 befogadott, vételár egy összegben",p:{fUnits:1,fKids:8,fHelpers:1,occF:100,units:0,feeF:85500,wageCarer:431020,wageHelper:357420,rent:400000,util:100000,price:5000000}},
- {id:"n2",n:"2 × 8 befogadott, vételár három részletben",p:{fUnits:2,fKids:8,fHelpers:1,occF:100,units:0,feeF:85500,wageCarer:431020,wageHelper:357420,price:10000000,supStart:3,advKids:16,pay:PAYTPL[2].r}},
+ {id:"n2",n:"2 × 8 befogadott, vételár három részletben",p:{fUnits:2,fKids:8,fHelpers:1,occF:100,units:0,feeF:85500,wageCarer:431020,wageHelper:357420,price:10000000,supPay:3,advKids:16,pay:PAYTPL[2].r}},
  {id:"g",n:"8 normatívás + 6 fizetős (150 000 Ft)",p:{fUnits:1,fKids:8,fHelpers:1,occF:100,feeF:85500,units:1,kids:6,helpers:1,occ:100,fee:150000,wageCarer:431020,wageHelper:357420,rent:550000,util:150000}},
  {id:"h",n:"8 normatívás + 5 fizetős, segítő nélkül",p:{fUnits:1,fKids:8,fHelpers:1,occF:100,feeF:85500,units:1,kids:5,helpers:0,occ:100,fee:150000,wageCarer:431020,wageHelper:357420,rent:550000,util:150000}},
  {id:"a",n:"4 × 5, bérelt ház",p:{}},
@@ -709,6 +712,7 @@ function warns(R){
   if(NF>0)add("Normatíva csak befogadott férőhelyre jár, legfeljebb "+(NF*P.fKids)+" gyerekre. 2026-ban új férőhelyre nem volt befogadható kapacitás, ezért ezek a helyek egy meglévő fenntartó átvételéből jöhetnek.");
   if(NF>0&&P.supStart>1)add("A normatíva és a pótlék-visszatérítés a "+P.supStart+". hónaptól jár; az első "+(P.supStart-1)+" hónapban a normatívás csoport csak a szülői díjból működik.");
   if(NF>0&&P.supCap1>0)add("Az első évben legfeljebb "+(P.supCap1+"").replace(".",",")+" főre számol normatívát (489/2013. Korm. r. 7. § (1), 10%-os korlát). Új győri telephelyen az első 12 hónapban a korlát a 7. § (2) b) szerint nem érvényes; ezt a Kincstárral írásban erősíttesd meg.");
+  if(NF>0&&P.supPay>1)add("A normatíva és a pótlék-visszatérítés első utalása a "+P.supPay+". hónapban érkezik, visszamenőleg"+(R.A.back>0?" ("+mft(R.A.back)+" egy összegben)":"")+". Addig a béreket és a költségeket saját forrásból kell fizetni; a pénzáram ezzel számol.");
   if(R.A.adv>0){add("Előre lehívott normatíva: az első 12 hónapban "+mft(R.A.adv)+" többletet kapsz a tényleges létszámhoz képest. Ezt az elszámolás után"+(R.A.int>0?" kb. "+mft(R.A.int)+" kamattal együtt":"")+" vissza kell fizetni; a pénzáram ezt a visszafizetés hónapjában le is vonja. Csak akkor kérd, ha a létszám valóban betölthető, és a Kincstárral egyeztetted.");
     if(R.A.late>0)add("A normatíva-előleg egy részének ("+mft(R.A.late)+") visszafizetése a számított időszakon túl esik, ezért a pénzáram végén nincs levonva.",1)}
   if(P.price>0){var s=paySum(P);if(Math.abs(s-100)>=0.01)add("A vételár részletei együtt "+(s+"").replace(".",",")+"%-ot adnak ki; 100% kell.",1);
@@ -782,7 +786,7 @@ function chart(R){
     var g=$("#hv"),cx=x(i),cy=y(pts[i]),mo=M[i];g.style.display="";
     $("#hvL").setAttribute("x1",cx);$("#hvL").setAttribute("x2",cx);$("#hvC").setAttribute("cx",cx);$("#hvC").setAttribute("cy",cy);
     var t1=i===0?"Indulás előtt":i+". hónap ("+(Math.floor((i-1)/12)+1)+". év "+((i-1)%12+1)+". hó)",
-        t2=i===0?"kiadás −"+mft(mo.out).replace("−","")+" · pénz "+mft(mo.cum):"eredmény "+sgn(mo.profit)+(Math.abs(mo.adv)>=1000?" · előleg "+sgn(mo.adv):"")+(mo.out?" · vételár −"+mft(mo.out).replace("−",""):"")+" · pénz "+mft(mo.cum);
+        t2=i===0?"kiadás −"+mft(mo.out).replace("−","")+" · pénz "+mft(mo.cum):"eredmény "+sgn(mo.profit)+(Math.abs(mo.adv)>=1000?" · normatíva-időzítés "+sgn(mo.adv):"")+(mo.out?" · vételár −"+mft(mo.out).replace("−",""):"")+" · pénz "+mft(mo.cum);
     var w=Math.max(t1.length,t2.length)*6.4+16,bx=cx+10+w>W-Rr?cx-10-w:cx+10,by=Math.min(Math.max(T,cy-48),H-B-40);
     var rc=$("#hvR");rc.setAttribute("x",bx);rc.setAttribute("y",by);rc.setAttribute("width",w);
     var a=$("#hvT1"),b=$("#hvT2");a.setAttribute("x",bx+8);a.setAttribute("y",by+16);a.textContent=t1;b.setAttribute("x",bx+8);b.setAttribute("y",by+32);b.textContent=t2;
