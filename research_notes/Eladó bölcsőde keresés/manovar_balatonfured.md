@@ -38,7 +38,7 @@ Forrás: Cégcontrol, Nemzeti Cégtár, Opten webshop ingyenes nézetei, 2026-12
 | Jegyzett tőke (2025) | 3–5 M Ft között |
 | **Nettó árbevétel 2025** | **11 065 e Ft** |
 | **Adózott eredmény 2025** | **0 és −2 M Ft között (veszteség)** |
-| **Létszám** | **0 fő** (Nemzeti Cégtár) |
+| **Létszám** | Nemzeti Cégtár: 0 fő. **A beszámolók szerint 4 fő** (2022–2025) |
 | Köztartozás | Köztartozásmentes adózó (Cégcontrol) |
 | Negatív információ | Nincs (hatályos, lezárt, egyszeri) |
 | Opten gyorsjelentés | „Mérsékelt negatív változás” |
@@ -53,6 +53,10 @@ Forrás: Cégcontrol, Nemzeti Cégtár, Opten webshop ingyenes nézetei, 2026-12
   - **A beszámoló kell hozzá.**
 - **A székhely 2025 szeptemberében a bölcsőde címére került.** Ez rutin is lehet, de rá lehet kérdezni.
 - **Pályázat.** Az Opten szerint „EU pályázatot nyert: Nem”. A hazai CSP-HB-21 ettől még lehetett: a cég 2021 augusztusában alakult, épp a pályázati időszakban. Nyertesként nem találtam, de rá kell kérdezni.
+
+## Beszámolóelemzés (2026-12-14)
+
+A 2021–2025-ös beszámolók alapján: saját tőke 4,6 M Ft, likviditás 1,5, 4 fő. 2024-ben 4,1 M, 2025-ben 1,1 M Ft üzemi eredmény. A szülői díjbevétel 2025-ben esett. Az egyéb bevétel kb. 2,5–3 M Ft-tal több a 8 helyre járó maximális normatívánál. Részletek: `reports/Manóvár Kft. beszámolóelemzés 2021-2025.md`. **A fenti „0 fő” téves.**
 
 ## Ár-viszonyítás
 
