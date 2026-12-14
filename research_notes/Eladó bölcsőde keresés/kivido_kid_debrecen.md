@@ -41,7 +41,7 @@
    - A befogadás jöhetett a 2022. februári körből (200 családi/munkahelyi hely) későbbi indulással, belső átcsoportosításból ((2c) c)) vagy egyedi döntésből ((2f)).
    - **El kell kérni a befogadó határozatot.** Ha a befogadás feltételhez kötött, az áthelyezhetőséget is érintheti.
 4. **Országos ellátási terület:** a Győrbe vitelnél nem kell módosítani.
-5. **Ár-viszonyítás:** Érd, 2025: 17 M Ft 8 helyért, kb. 2,1 M Ft/hely. 16 helyre ez kb. 32–34 M Ft felső viszonyítási pont. Csak helyátvételnél (eszköz és cég nélkül) inkább lejjebb.
+5. **Ár:** lásd a beszámolóelemzést (16 helyre, csak helyátvételnél kb. 20–26 M Ft).
 
 ## Cégadatok és beszámolók [TÉNY]
 

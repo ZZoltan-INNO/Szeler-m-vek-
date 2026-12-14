@@ -58,11 +58,6 @@ Forrás: Cégcontrol, Nemzeti Cégtár, Opten webshop ingyenes nézetei, 2026-12
 
 A 2021–2025-ös beszámolók alapján: saját tőke 4,6 M Ft, likviditás 1,5, 4 fő. 2024-ben 4,1 M, 2025-ben 1,1 M Ft üzemi eredmény. A szülői díjbevétel 2025-ben esett. Az egyéb bevétel kb. 2,5–3 M Ft-tal több a 8 helyre járó maximális normatívánál. Részletek: `reports/Manóvár Kft. beszámolóelemzés 2021-2025.md`. **A fenti „0 fő” téves.**
 
-## Ár-viszonyítás
-
-- **Érd, 2025:** 17 M Ft 8 helyért, kb. 2,1 M Ft/hely. Ez **pontosan azonos méretű** ügylet.
-- Ez alapján 8 helyért **kb. 16–17 M Ft** a felső viszonyítási pont, a kockázatok levonása előtt.
-
 ## Összevetés a Gyermekklubbal
 
 | | Gyermekklub (Bp. XI.) | Manóvár (Balatonfüred) |

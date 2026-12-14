@@ -131,7 +131,6 @@ Egy kisvárosban két év alatt 37 új hely kemény verseny. A tulajdonos szempo
   - üzemi eredmény 2023–2025 átlaga **2,8 M Ft/év**, csökkenő trenddel;
   - a győri működésben ez nem jön át, mert más lesz az ingatlan, a díj és a csapat.
 - **A befogadott helyek értéke:** 8 hely × 1 992 000 Ft (2026, bértámogatással) ≈ **15,9 M Ft/év** állami támogatás teljes kihasználtságnál.
-- **Piaci viszonyítás:** Érd, 2025: 17 M Ft 8 helyért, vagyis pontosan azonos méret.
 - **Javasolt ársáv** [KÖVETKEZTETÉS]:
   - **üzletrész-vásárlásnál** kb. 14–18 M Ft, amelyben a 4,6 M Ft nettó vagyon is benne van;
   - **csak a fenntartói jogra** (fenntartóváltás a mi cégünkbe), az eszközök és a pénz nélkül, inkább **10–13 M Ft**;

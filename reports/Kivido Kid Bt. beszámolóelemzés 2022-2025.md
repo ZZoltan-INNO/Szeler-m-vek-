@@ -170,7 +170,6 @@
 4. **A két egység dolgozói.** Valószínűleg Debrecenben maradnak. Tisztázni kell, ki mondja fel őket, és ki fizeti a végkielégítést.
 
 **Ár** [KÖVETKEZTETÉS]:
-- Viszonyítás: Érd, 2025: 17 M Ft 8 helyért, kb. 2,1 M Ft/hely.
 - Csak a helyekre, eszköz és cég nélkül, a Manóvárnál becsült 1,25–1,6 M Ft/hely alapján **16 helyre kb. 20–26 M Ft**.
 - Ebből kb. 20–30% kerüljön letétbe a Kincstári elszámolásig.
 

@@ -6,7 +6,7 @@ Készült: 2026-12-13, a másnapi híváshoz. Interaktív változat: Artifact �
 - Cégjegyzékszám 01-09-431353, adószám 14799026-1-42, ügyvezető Havasi Ferenc; alapítva 2009.06.05, nonprofit 2019.01.27 óta; 2025: 36,0 M Ft összbevétel (22,9 M egyéb, főleg normatíva), +2,0 M Ft adózott eredmény, 5 fő; saját tőke −0,3 M Ft (2024: −11,7 M), 9,4 M lekötött tartalék, 3,5 M Ft rövid lejáratú kötelezettség. Részletek: `reports/Gyermekklub Kft. beszámolóelemzés 2023-2025.md`.
 - Blue Elephants Családi Bölcsőde, S0533088, 7/7 befogadott hely, 2019.12.12 óta, ellátási terület: Budapest, Pest vármegye.
 - Kék Fáni Családi Bölcsőde, S0546892, 8/8 befogadott hely, 2022.05.25 óta, ellátási terület: országos; CSP-HB-21, fenntartás kb. 2027 közepéig.
-- Normatíva 2026: 1 992 000 Ft/fő/év → 15 hely ≈ 29,9 M Ft/év. Ár-viszonyítás: Érd 2025, 17 M Ft / 8 hely ≈ 2,1 M Ft/hely → 15 hely ≈ 30–32 M Ft.
+- Normatíva 2026: 1 992 000 Ft/fő/év → 15 hely ≈ 29,9 M Ft/év.
 
 ## A) Ki, mit, mennyiért
 - [ ] ★ Kivel beszélek: tag, ügyvezető vagy meghatalmazott? Van-e írásos meghatalmazás?

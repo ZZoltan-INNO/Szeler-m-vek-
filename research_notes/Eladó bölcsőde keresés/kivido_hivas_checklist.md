@@ -14,7 +14,6 @@
 - **Kötelezettség:** 23,3 M Ft, ebből 9,8 M Ft a Kincstár felé
 - **Normatíva 2026:** 1 992 000 Ft/fő/év
 - **16 helyre:** ≈ 31,9 M Ft/év
-- **Ár-viszonyítás:** Érd, 2025: 17 M Ft 8 helyért
 - **Becslésünk:** Csak a helyekre 20–26 M Ft, 20–30% letéttel
 - **Egység:** Plútó Családi Bölcsőde8 / 8 befogadott hely, 2021.05.03. óta. Debrecen, Kenézy Gyula u. 10. Ellátási terület: országos
 

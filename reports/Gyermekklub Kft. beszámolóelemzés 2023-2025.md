@@ -177,7 +177,6 @@
   - A jelenlegi működés tehát nagyjából nullszaldós. [SZÁMÍTÁS]
 - **A valódi érték a 15 befogadott hely.**
   - 2026-os normatívával és bértámogatással: 15 × 1 992 000 Ft ≈ **29,9 M Ft/év** állami támogatás teljes kihasználtságnál.
-  - Piaci viszonyítás: Érd, 2025: 17 M Ft 8 helyért, kb. 2,1 M Ft/hely. 15 helyre kb. **30–32 M Ft**.
 - **A vételárból le kell vonni** (üzletrész-vásárlásnál):
   - a fennálló kötelezettségeket (3,5 M Ft, ha a vevő átvállalja);
   - a tőkepótlást (kb. 3,3–3,5 M Ft);
