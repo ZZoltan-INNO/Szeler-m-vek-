@@ -86,6 +86,18 @@ details.grp[open]>summary::after{content:"−"}
 .card .note{font-size:.8rem;color:var(--muted)}
 .chart svg{display:block;width:100%;height:auto}
 .chart text{fill:var(--muted);font-family:var(--body);font-size:11px}
+.chart svg .hv text{fill:var(--ink);font-weight:600}
+.chart svg{touch-action:pan-y}
+details.mon{border-top:1px solid var(--line);padding-top:8px}
+details.mon>summary{cursor:pointer;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;gap:10px;list-style:none}
+details.mon>summary::-webkit-details-marker{display:none}
+details.mon>summary::after{content:"+";color:var(--muted)}
+details.mon[open]>summary::after{content:"−"}
+.mtbl{max-height:460px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:8px}
+.mtbl th{position:sticky;top:0;z-index:1}
+.mtbl tr.yr td{background:var(--sunk);font-weight:600}
+.mtbl tr.m0 td{font-style:italic}
+.mtbl tr.hl td{outline:2px solid var(--accent);outline-offset:-2px}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
 th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -156,7 +168,11 @@ footer{font-size:.78rem;color:var(--muted);max-width:90ch}
       <div class="card chart">
         <h2>Göngyölített pénzáram</h2>
         <div id="chart"></div>
-        <p class="note">A beruházással és a vételár esedékes részleteivel együtt. Évente a díjak, a bérek és a költségek a megadott ütemben nőnek.</p>
+        <p class="note">A beruházással és a vételár esedékes részleteivel együtt. Évente a díjak, a bérek és a költségek a megadott ütemben nőnek. Vidd az egeret (telefonon az ujjad) a görbére: a hónap számai megjelennek, és a havi bontásban is kiemelődik a sor.</p>
+        <details class="mon" open><summary><span>Havi bontás</span></summary>
+          <div class="tbl mtbl" id="mtbl"><table id="months"><thead><tr><th>Hónap</th><th class="num">Létszám</th><th class="num">Bevétel</th><th class="num">ebből állami</th><th class="num">Bérköltség</th><th class="num">Összes költség</th><th class="num">Eredmény</th><th class="num">Beruházás, vételár</th><th class="num">Pénz a hó végén</th></tr></thead><tbody></tbody></table></div>
+          <p class="note">Ft-ban. Az „ebből állami” a normatíva és a pótlék-visszatérítés együtt. A 0. hónap az indulás előtti kiadás: beruházás és az induláskor esedékes vételár-részlet. Az évösszesítő sor az adott év 12 hónapjának összege.</p>
+        </details>
       </div>
 
       <div class="card">
@@ -408,15 +424,16 @@ function run(p){
   var bk=beKeys(p);
   var feeBE=solve(function(v){var o={};o[bk.fee]=v;return steadyWith(p,o).profit},0,5000000);
   var occBE=solve(function(v){var o={};o[bk.occ]=v;return steadyWith(p,o).profit},0,100);
-  var H=+p.horizon,PA=payAt(p),payIn=0,cum=-startup(p)-(PA[0]||0),pts=[cum],minC=cum,back=null,years=[],yr=null;
+  var H=+p.horizon,PA=payAt(p),payIn=0,cum=-startup(p)-(PA[0]||0),pts=[cum],minC=cum,back=null,years=[],yr=null,months=[{m:0,out:startup(p)+(PA[0]||0),cum:cum}];
   payIn=PA[0]||0;
   for(var m=1;m<=H;m++){
     var s=state(p,m,false),pm=PA[m]||0;payIn+=pm;cum+=s.profit-pm;pts.push(cum);if(cum<minC)minC=cum;
     if(back===null&&cum>=0)back=m;
     if((m-1)%12===0){yr={y:(m-1)/12+1,rev:0,cost:0,profit:0,n:0,pay:m===1?(PA[0]||0):0};years.push(yr)}
     yr.rev+=s.rev;yr.cost+=s.cost;yr.profit+=s.profit;yr.n+=s.n/12;yr.pay+=pm;yr.end=cum;
+    months.push({m:m,n:s.n,rev:s.rev,gov:s.revSup+s.revPot,staff:s.staff,cost:s.cost,profit:s.profit,out:pm,cum:cum});
   }
-  return {st:st,bk:bk,feeBE:feeBE,occBE:occBE,pts:pts,need:Math.max(0,-minC),pay:back,years:years,start:startup(p),paid:payIn,loss:st.profit<0};
+  return {st:st,bk:bk,feeBE:feeBE,occBE:occBE,pts:pts,months:months,need:Math.max(0,-minC),pay:back,years:years,start:startup(p),paid:payIn,loss:st.profit<0};
 }
 
 /* ---------- Állapot, ellenőrzés, régi adatok átalakítása ---------- */
@@ -646,7 +663,7 @@ function render(){
   var meal=P.mealPrice*P.mealDays,parP=Math.max(0,P.fee+meal-P.parentSupport),parF=Math.max(0,P.feeF+meal-P.parentSupport),mixed=NF>0&&NP>0;
   k.appendChild(kpi("A szülő nettó terhe",ft(NP>0?parP:parF),mixed?"fizetős helyen; normatívás helyen "+ft(parF)+" (díj és étkezés, a szülői támogatás után)":"díj és étkezés, a szülői támogatás után"));
   k.appendChild(kpi("Bölcsőde bevétele gyerekenként",ft(st.n>0?st.rev/st.n:0),"havonta, áfa nélkül"));
-  warns(R);plTable(st);yearTable(R);sens();chart(R);code();
+  warns(R);plTable(st);yearTable(R);monthTable(R);sens();chart(R);code();
 }
 function warns(R){
   var w=$("#warns");w.textContent="";function add(t,b){w.appendChild(el("div",b?{"class":"bad"}:null,t))}
@@ -701,6 +718,25 @@ function sens(){
       tr.appendChild(el("td",{"class":c},(v>=0?"+":"−")+(Math.abs(v)/1e6).toFixed(1).replace(".",",")+" M"))});tb.appendChild(tr)});
   t.appendChild(tb);
 }
+function nfs(v){return (v<0?"−":"")+nf.format(Math.abs(Math.round(v)))}
+function monthTable(R){
+  var tb=$("#months tbody");tb.textContent="";
+  function td(tr,v,c){tr.appendChild(el("td",{"class":"num"+(c?" "+c:"")},v))}
+  var acc=null;
+  R.months.forEach(function(x){var tr=el("tr",{id:"mo-"+x.m});
+    if(x.m===0){tr.className="m0";tr.appendChild(el("td",null,"0. (indulás előtt)"));for(var i=0;i<6;i++)td(tr,"");td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(tr);return}
+    var y=Math.floor((x.m-1)/12)+1,mm=(x.m-1)%12+1;
+    if(mm===1)acc={rev:0,gov:0,staff:0,cost:0,profit:0,out:0,n:0,k:0};
+    tr.appendChild(el("td",null,x.m+". ("+y+". év "+mm+". hó)"));
+    td(tr,x.n.toFixed(1).replace(".",","));td(tr,nfs(x.rev));td(tr,x.gov?nfs(x.gov):"–");td(tr,nfs(-x.staff));td(tr,nfs(-x.cost));
+    td(tr,(x.profit>=0?"+":"")+nfs(x.profit),x.profit>=0?"pos":"neg");td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");
+    tb.appendChild(tr);
+    ["rev","gov","staff","cost","profit","out"].forEach(function(k){acc[k]+=x[k]});acc.n+=x.n;acc.k++;
+    if(mm===12||x.m===R.months.length-1){var yt=el("tr",{"class":"yr"});yt.appendChild(el("td",null,y+". év összesen"));
+      td(yt,(acc.n/acc.k).toFixed(1).replace(".",","));td(yt,nfs(acc.rev));td(yt,acc.gov?nfs(acc.gov):"–");td(yt,nfs(-acc.staff));td(yt,nfs(-acc.cost));
+      td(yt,(acc.profit>=0?"+":"")+nfs(acc.profit),acc.profit>=0?"pos":"neg");td(yt,acc.out?"−"+nf.format(Math.round(acc.out)):"–");td(yt,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(yt)}
+  });
+}
 function chart(R){
   var W=640,H=250,L=58,Rr=14,T=14,B=28,pts=R.pts,N=pts.length-1;
   var lo=Math.min.apply(null,pts.concat([0])),hi=Math.max.apply(null,pts.concat([0]));if(hi-lo<1e6)hi=lo+1e6;var pad=(hi-lo)*.08;lo-=pad;hi+=pad;
@@ -714,7 +750,21 @@ function chart(R){
   s+='<path d="'+d+'L'+x(N)+' '+y(0)+'L'+x(0)+' '+y(0)+'Z" fill="'+col+'" fill-opacity=".12"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round"/>';
   var mi=pts.indexOf(Math.min.apply(null,pts));s+='<circle cx="'+x(mi)+'" cy="'+y(pts[mi])+'" r="4" fill="var(--bad)"/><text x="'+(x(mi)+(mi>N*.7?-6:6))+'" y="'+(y(pts[mi])+16)+'" text-anchor="'+(mi>N*.7?"end":"start")+'">mélypont: '+mft(pts[mi])+'</text>';
   if(R.pay)s+='<line x1="'+x(R.pay)+'" x2="'+x(R.pay)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--accent)" stroke-dasharray="4 4"/><text x="'+(x(R.pay)+(R.pay>N*.75?-6:6))+'" y="'+(T+12)+'" text-anchor="'+(R.pay>N*.75?"end":"start")+'" style="fill:var(--accent)">megtérül: '+R.pay+'. hónap</text>';
-  s+='<circle cx="'+x(N)+'" cy="'+y(last)+'" r="4" fill="'+col+'"/></svg>';$("#chart").innerHTML=s;
+  s+='<circle cx="'+x(N)+'" cy="'+y(last)+'" r="4" fill="'+col+'"/><g class="hv" id="hv" style="display:none"><line id="hvL" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-width="1"/><circle id="hvC" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><rect id="hvR" rx="6" height="40" fill="var(--surface)" stroke="var(--line)"/><text id="hvT1"></text><text id="hvT2"></text></g><rect id="hvA" x="'+L+'" y="'+T+'" width="'+(W-L-Rr)+'" height="'+(H-T-B)+'" fill="transparent"/></svg>';
+  $("#chart").innerHTML=s;
+  var svg=$("#chart svg"),M=R.months,prev=null;
+  function show(ev){var r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width,i=Math.round((px-L)/(W-L-Rr)*N);i=Math.max(0,Math.min(N,i));
+    var g=$("#hv"),cx=x(i),cy=y(pts[i]),mo=M[i];g.style.display="";
+    $("#hvL").setAttribute("x1",cx);$("#hvL").setAttribute("x2",cx);$("#hvC").setAttribute("cx",cx);$("#hvC").setAttribute("cy",cy);
+    var t1=i===0?"Indulás előtt":i+". hónap ("+(Math.floor((i-1)/12)+1)+". év "+((i-1)%12+1)+". hó)",
+        t2=i===0?"kiadás −"+mft(mo.out).replace("−","")+" · pénz "+mft(mo.cum):"eredmény "+sgn(mo.profit)+(mo.out?" · vételár −"+mft(mo.out).replace("−",""):"")+" · pénz "+mft(mo.cum);
+    var w=Math.max(t1.length,t2.length)*6.4+16,bx=cx+10+w>W-Rr?cx-10-w:cx+10,by=Math.min(Math.max(T,cy-48),H-B-40);
+    var rc=$("#hvR");rc.setAttribute("x",bx);rc.setAttribute("y",by);rc.setAttribute("width",w);
+    var a=$("#hvT1"),b=$("#hvT2");a.setAttribute("x",bx+8);a.setAttribute("y",by+16);a.textContent=t1;b.setAttribute("x",bx+8);b.setAttribute("y",by+32);b.textContent=t2;
+    if(prev!==i){var o=document.querySelector("#months tr.hl");if(o)o.classList.remove("hl");var tr=$("#mo-"+i),box=$("#mtbl");
+      if(tr){tr.classList.add("hl");if(box.closest("details").open)box.scrollTop=tr.offsetTop-box.clientHeight/2}prev=i}}
+  function hide(){$("#hv").style.display="none";var o=document.querySelector("#months tr.hl");if(o)o.classList.remove("hl");prev=null}
+  $("#hvA").addEventListener("pointermove",show);$("#hvA").addEventListener("pointerdown",show);$("#hvA").addEventListener("pointerleave",hide);
 }
 
 /* ---------- Változatok ---------- */
