@@ -15,6 +15,7 @@ Készült: 2026-12-13, a másnapi híváshoz. Interaktív változat: Artifact �
 - [ ] ★ Beadták-e a közös fenntartóváltási kérelmet a kormányhivatalhoz? (369/2013. 27. § (2))
 - [ ] Pontosan mi az ügylet tárgya (100% üzletrész, egységek, eszközök, bérleti jog), mi nem része?
 - [ ] ★ Ár és fizetési ütemezés (részletek, foglaló, ügyvédi letét)?
+- [ ] ★ Hajlandó-e fenntartóváltásra a mi új nonprofit kft.-nkbe, üzletrész-eladás helyett? Így a negatív saját tőke, a tőkevesztés és a bérkockázat a régi cégnél marad. (369/2013. 27. § (2): közös kérelem)
 
 ## B) Normatíva és Kincstár
 - [ ] ★ Mind a 15 befogadott hely ma is a kft.-nél van?
@@ -33,6 +34,7 @@ Készült: 2026-12-13, a másnapi híváshoz. Interaktív változat: Artifact �
 - [ ] ★ Ki dolgozik most, milyen jogviszonyban? (Gyvt. 145. § (3a): csak munkaviszony.)
 - [ ] ★ Mennyi a bruttó bér, Kjt. szerinti bértábla és pótlékok fizetve? (145. § (3); 2025-ben 18,2 M Ft személyi ráfordítás 5 főre ≈ 269 e Ft/fő/hó, a Kjt.-szinthez képest kb. 10–11 M Ft/év hiány)
 - [ ] Szakmai vezető marad-e átmenetileg, átjönnek-e a kisgyermeknevelők?
+- [ ] ★ Mi lesz a munkaviszonyokkal, ha a helyek Győrbe kerülnek: ki mondja fel, ki fizeti a végkielégítést?
 
 ## E) A cég
 - [ ] ★ A 9,4 M Ft lekötött tartalék pótbefizetés? Ki fizette, beszámítással? Lemondanak a visszatérítésről?
@@ -52,6 +54,7 @@ Készült: 2026-12-13, a másnapi híváshoz. Interaktív változat: Artifact �
 - [ ] ★ Szerintük hogyan és mennyi idő alatt vihetők át a helyek Győrbe? (2025 óta költözés csak településen belül – (2h); más jogcím: (2c) cc) átcsoportosítás új telephelyre.)
 - [ ] Ellátási terület módosítható-e? (369/2013. 19/A. § (4))
 - [ ] Mi lesz a januártól beiratott gyerekekkel?
+- [ ] ★ Vállalja-e, hogy a bölcsőde működik, amíg a győri telephely be nincs jegyezve? (A helyek ne szűnjenek meg az átvitel előtt. ⚖)
 
 ## H) Zárás
 - [ ] ★ Iratlista határidővel: cégkivonat, beszámolók, Kincstár-határozatok, támogatói okirat, munkaszerződések, bérleti szerződés.
