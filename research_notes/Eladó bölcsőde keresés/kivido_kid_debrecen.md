@@ -41,7 +41,7 @@
    - A befogadás jöhetett a 2022. februári körből (200 családi/munkahelyi hely) későbbi indulással, belső átcsoportosításból ((2c) c)) vagy egyedi döntésből ((2f)).
    - **El kell kérni a befogadó határozatot.** Ha a befogadás feltételhez kötött, az áthelyezhetőséget is érintheti.
 4. **Országos ellátási terület:** a Győrbe vitelnél nem kell módosítani.
-5. **Ár:** lásd a beszámolóelemzést (16 helyre, csak helyátvételnél kb. 20–26 M Ft).
+5. **Ár:** a korábbi 20–26 M Ft-os becslés elavult. 2026-12-14: a ténylegesen kért árak jóval e becslés alatt vannak; a régi ársáv elavult. A kért árak és a tárgyalási cél a privát hívási listákon szerepelnek.
 
 ## Cégadatok és beszámolók [TÉNY]
 

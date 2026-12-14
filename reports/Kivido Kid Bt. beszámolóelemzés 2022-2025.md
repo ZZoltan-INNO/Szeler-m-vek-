@@ -169,7 +169,7 @@
 3. **A Club House 2023-as befogadása.** A befogadó határozatból kell kiderülnie, milyen jogcímen és milyen feltételekkel fogadták be.
 4. **A két egység dolgozói.** Valószínűleg Debrecenben maradnak. Tisztázni kell, ki mondja fel őket, és ki fizeti a végkielégítést.
 
-**Ár** [KÖVETKEZTETÉS]:
+**Ár** [KÖVETKEZTETÉS] (**elavult**, 2026-12-14: a ténylegesen kért árak jóval e becslés alatt vannak; a régi ársáv elavult. A kért árak és a tárgyalási cél a privát hívási listákon szerepelnek.):
 - Csak a helyekre, eszköz és cég nélkül, a Manóvárnál becsült 1,25–1,6 M Ft/hely alapján **16 helyre kb. 20–26 M Ft**.
 - Ebből kb. 20–30% kerüljön letétbe a Kincstári elszámolásig.
 

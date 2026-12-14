@@ -13,7 +13,7 @@
 - **Kötelezettség:** 2,8 M Ft rövid lejáratú
 - **Normatíva 2026:** 1 992 000 Ft/fő/év
 - **8 helyre:** ≈ 15,9 M Ft/év
-- **Becslésünk:** Üzletrész 14–18 M Ft, csak a helyek 10–13 M Ft, bérkockázati visszatartással
+- **Ár:** a korábbi becslés elavult, a kért ár a privát listán
 - **Határidők:** 2027-es igénylés: 2026.11.30. Kapacitásközlemény: jan. 15-ig
 - **Egység:** Manóvár Családi BölcsődeS0538569, 8 / 8 befogadott hely, 2020.11.27. óta. Balatonfüred, Arany János u. 12. Ellátási terület: országos. Önálló egység
 
@@ -22,7 +22,7 @@
 
 - [ ] ★ Miért adja el a bölcsődét? (2025-ben a szülői díj helyenként 147 e Ft-ról 115 e Ft-ra esett havonta. Balatonfüreden 2024–25-ben 37 új, normatívás családi bölcsődei hely nyílt.)
 - [ ] ★ Mi az ügylet tárgya: 100% üzletrész, vagy fenntartóváltás a mi új nonprofit kft.-nkbe? (Fenntartóváltásnál a cég múltja és tartozásai nem jönnek át. 369/2013. 27. § (2): a régi és az új fenntartó együtt kéri.)
-- [ ] ★ Mennyit kér, és hogyan fizetendő: részletek, ügyvédi letét, visszatartás? (Becslésünk: üzletrészként 14–18 M Ft, csak a helyekre 10–13 M Ft.)
+- [ ] ★ Mennyit kér, és hogyan fizetendő: részletek, ügyvédi letét, visszatartás? (Csak a helyekért, fenntartóváltással, 25–30% visszatartással.)
 - [ ] Van-e más érdeklődő, és van-e határidő?
 - [ ] Ki írhat alá: egyedüli tag-e az ügyvezető, vagy vannak más tagok? (Ügyvezető: Valter Erika. A tagokat a friss cégkivonat mutatja.)
 

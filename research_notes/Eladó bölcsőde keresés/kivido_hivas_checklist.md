@@ -14,7 +14,7 @@
 - **Kötelezettség:** 23,3 M Ft, ebből 9,8 M Ft a Kincstár felé
 - **Normatíva 2026:** 1 992 000 Ft/fő/év
 - **16 helyre:** ≈ 31,9 M Ft/év
-- **Becslésünk:** Csak a helyekre 20–26 M Ft, 20–30% letéttel
+- **Ár:** a korábbi 20–26 M Ft-os becslés elavult, a piaci kérőárak a privát listán
 - **Egység:** Plútó Családi Bölcsőde8 / 8 befogadott hely, 2021.05.03. óta. Debrecen, Kenézy Gyula u. 10. Ellátási terület: országos
 
 ## A) Ügylet és ár
@@ -22,7 +22,7 @@
 
 - [ ] ★ Miért adják el éppen a Plútót és a Club House-t? (A hálózat 2024 óta veszteséges, a létszám 30-ról 22 főre csökkent, a normatíva a maximum kb. 78%-a.)
 - [ ] ★ Fenntartóváltással adják át a két egységet a mi új nonprofit kft.-nknek? (A Bt.-be nem lépünk be: a beltag korlátlanul felel. 369/2013. 27. § (2): közös kérelem.)
-- [ ] ★ Mennyit kérnek, és hogyan fizetendő: részletek, ügyvédi letét? (Becslésünk csak a helyekre: 16 helyre kb. 20–26 M Ft, ebből 20–30% letétben a Kincstári elszámolásig.)
+- [ ] ★ Mennyit kérnek, és hogyan fizetendő: részletek, ügyvédi letét? (Ne mondj előbb számot. A 20–30% letétben marad a Kincstári elszámolásig.)
 - [ ] Kell-e a kültag hozzájárulása, van-e erről taggyűlési határozat? (A Bt. tagjai 50–50%-ban osztoznak.)
 - [ ] Van-e más érdeklődő, és van-e határidő?
 
