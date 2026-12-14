@@ -168,10 +168,10 @@ footer{font-size:.78rem;color:var(--muted);max-width:90ch}
       <div class="card chart">
         <h2>Göngyölített pénzáram</h2>
         <div id="chart"></div>
-        <p class="note">A beruházással és a vételár esedékes részleteivel együtt. Évente a díjak, a bérek és a költségek a megadott ütemben nőnek. Vidd az egeret (telefonon az ujjad) a görbére: a hónap számai megjelennek, és a havi bontásban is kiemelődik a sor.</p>
+        <p class="note">A beruházással, a vételár esedékes részleteivel, a bér egyhavi csúszásával és az előre lehívott normatíva visszafizetésével együtt. A bércsúszás miatt az utolsó hónap bére az időszak végén még nincs kifizetve. Évente a díjak, a bérek és a költségek a megadott ütemben nőnek. Vidd az egeret (telefonon az ujjad) a görbére: a hónap számai megjelennek, és a havi bontásban is kiemelődik a sor.</p>
         <details class="mon" open><summary><span>Havi bontás</span></summary>
-          <div class="tbl mtbl" id="mtbl"><table id="months"><thead><tr><th>Hónap</th><th class="num">Létszám</th><th class="num">Bevétel</th><th class="num">ebből állami</th><th class="num">Bérköltség</th><th class="num">Összes költség</th><th class="num">Eredmény</th><th class="num">Beruházás, vételár</th><th class="num">Pénz a hó végén</th></tr></thead><tbody></tbody></table></div>
-          <p class="note">Ft-ban. Az „ebből állami” a normatíva és a pótlék-visszatérítés együtt. A 0. hónap az indulás előtti kiadás: beruházás és az induláskor esedékes vételár-részlet. Az évösszesítő sor az adott év 12 hónapjának összege.</p>
+          <div class="tbl mtbl" id="mtbl"><table id="months"><thead><tr><th>Hónap</th><th class="num">Létszám</th><th class="num">Bevétel</th><th class="num">ebből állami</th><th class="num">Bérköltség</th><th class="num">Összes költség</th><th class="num">Eredmény</th><th class="num">Bércsúszás</th><th class="num">Normatíva-előleg, elszámolás</th><th class="num">Beruházás, vételár</th><th class="num">Pénz a hó végén</th></tr></thead><tbody></tbody></table></div>
+          <p class="note">Ft-ban. Az „ebből állami” a normatíva és a pótlék-visszatérítés együtt. A 0. hónap az indulás előtti kiadás: beruházás és az induláskor esedékes vételár-részlet. A „Bércsúszás” az, hogy a havi bér a következő hónapban megy ki; a „Normatíva-előleg” a tényleges létszám fölött lehívott normatíva (+) és annak kamatos visszafizetése (−). A pénz a hó végén = előző egyenleg + eredmény + bércsúszás + előleg − vételár. Az évösszesítő sor az adott év 12 hónapjának összege.</p>
         </details>
       </div>
 
@@ -231,7 +231,7 @@ var DEF={
   carers:[{r:"F",w:431020,h:100,c:"B",y:0},{r:"F",w:431020,h:100,c:"B",y:0},{r:"S",w:431020,h:50,c:"B",y:0}],
   helpers:[{r:"F",w:357420,h:100,c:"A",y:0},{r:"F",w:357420,h:100,c:"A",y:0}],
   ownerRole:"none",ownerUnit:"F",ownerCost:0,coord:50000,
-  form:"nonprofit",supportFull:1992000,supGrowth:0,supStart:1,supCap1:0,fpShare:30,attend:92,vatOn:0,vatRate:27,feeCap:85500,
+  form:"nonprofit",supportFull:1992000,supGrowth:0,supStart:1,supCap1:0,advKids:0,startCal:1,settleCal:6,advRate:12,wageLag:1,fpShare:30,attend:92,vatOn:0,vatRate:27,feeCap:85500,
   feeMonths:12,openMonths:12,mealPrice:2200,mealDays:18,enroll:30000,turnover:50,parentSupport:50000,feeGrowth:8,
   potRefund:30,szocho:13,wageGrowth:7,
   rent:500000,util:130000,insurance:12500,accounting:60000,cleaning:40000,software:15000,marketing:20000,maint:25000,other:0,
@@ -250,6 +250,7 @@ var CLASSES=["A","B","C","D","E","F","G","HJ"];
 var CLASSOPT=[["A","A: képesítés nélkül (pl. segítő)"],["B","B: középfokú szakképesítés (OKJ)"],["C","C: középfokú"],["D","D: emelt középfokú"],["E","E: felsőfokú szakképesítés"],["F","F: főiskola (BA)"],["G","G: főiskola, továbbképzéssel"],["HJ","H–J: egyetem (MA)"]];
 var WT=[[357420,431020,431020,431020,439070,493120,493120,505770],[358570,431020,432170,432170,439070,493120,493120,505770],[358570,431020,432170,432170,443670,505770,505770,529920],[358570,432170,432170,435620,448270,514970,514970,543720],[359720,433320,433320,441370,454020,525320,525320,563270],[360870,433320,434470,445970,458620,534520,534520,588570],[362020,437920,437920,450570,463220,557520,557520,601220],[365470,441370,441370,456320,468970,582820,582820,612720],[368920,448270,448270,463220,475870,596620,596620,624220],[373520,454020,454020,470120,482770,606970,606970,652970],[376970,460920,460920,478170,485070,611570,611570,670220],[380420,467820,467820,485070,487370,619620,619620,698970],[383870,474720,474720,493120,495420,641470,641470,726570],[387320,481620,481620,500020,502320,662170,662170,754237]];
 var YEAROPT=[["0","0–3 év"],["1","3–4 év"],["2","4–8 év"],["3","8–12 év"],["4","12–16 év"],["5","16–20 év"],["6","20–24 év"],["7","24–28 év"],["8","28–32 év"],["9","32–36 év"],["10","36–40 év"],["11","40–44 év"],["12","44–48 év"],["13","48 év felett"]];
+var MONOPT=[["1","január"],["2","február"],["3","március"],["4","április"],["5","május"],["6","június"],["7","július"],["8","augusztus"],["9","szeptember"],["10","október"],["11","november"],["12","december"]];
 var HOPT=[["100","Teljes (100%)"],["75","75%"],["50","Fél (50%)"],["25","25%"]];
 function baseWage(c){return c==="A"?322800:373200}
 function nF(p){return p.mode==="paid"?0:p.fUnits}
@@ -288,6 +289,10 @@ var GROUPS=[
   {k:"supGrowth",on:"F",l:"A támogatás éves emelése",u:"%",min:0,max:30,step:0.5,h:"Az összeget évente a költségvetési törvény állapítja meg; a 0% óvatos feltételezés."},
   {k:"supStart",on:"F",l:"A normatíva az indulás után ettől a hónaptól jár",u:". hó",min:1,max:24,step:1,h:"1: azonnal. Új fenntartónak a bejegyzés hatályától és a tényleges ellátás kezdetétől jár (489/2013. 10. § (2)); a hónap 10-éig beadott pótigényt a következő hónaptól folyósítják. Ha a fenntartóváltás vagy a győri telephely bejegyzése csúszik, addig a csoport normatíva és pótlék-visszatérítés nélkül működik."},
   {k:"supCap1",on:"F",l:"Normatívás létszám felső határa az 1. évben",u:"fő",min:0,max:64,step:0.5,h:"0: nincs korlát. A 489/2013. Korm. r. 7. § (1) szerint az igénylés legfeljebb 10%-kal haladhatja meg az előző 12 hónapban ténylegesen ellátottak számát. Új telephelyen (új engedélyes, pl. Győrbe áthelyezett csoport) az első 12 hónapban ez nem érvényes (7. § (2) b)), ott 0 maradhat. Ha a csoport fenntartóváltással a régi helyén marad, az eladó telephelyének előző évi létszáma × 1,1 a korlát."},
+  {k:"advKids",on:"F",l:"Előre lehívott létszám az első 12 hónapban",u:"fő",min:0,max:64,step:0.5,h:"0: a normatíva a ténylegesen várható létszám után jön. A Kincstár havonta, a tárgyhó 10-éig (januárban 20-áig) utalja az igényelt létszám alapján (489/2013. 14. § (2)). Új telephelyen az első 12 hónapban nincs 10%-os korlát és 90%-os felülvizsgálat (7. § (2) b), 13. § (4) b)), így a tervezett létszám, legfeljebb a férőhelyszám lehívható. A különbözetet az év végi elszámolás után kamattal vissza kell fizetni."},
+  {k:"startCal",on:"F",l:"Az indulás naptári hónapja",t:"select",o:MONOPT},
+  {k:"settleCal",on:"F",l:"A különbözet visszafizetése a következő évben",t:"select",o:MONOPT,h:"Elszámolás a tárgyévet követő január 31-ig (17. § (1)), visszafizetés a határozat véglegessé válásától 20 napon belül (24. § (1)). Fizetési kedvezmény legfeljebb 12 hónapra kérhető (25. §)."},
+  {k:"advRate",on:"F",l:"Ügyleti kamat a visszafizetendő részre",u:"%/év",min:0,max:40,step:0.5,h:"23. § (3): a jogosulatlanul igénybe vett rész az Ávr. szerinti ügyleti kamattal fizetendő vissza. A pontos mértéket ellenőrizd; a 12% óvatos becslés (a jegybanki alapkamat kétszerese). A modell a folyósítástól a visszafizetésig számolja."},
   {k:"fpShare",on:"F",l:"Forprofit fenntartó része",u:"%",min:0,max:100,step:1,h:"Forprofit kft. és egyéni vállalkozó a támogatás 30%-át kapja."},
   {k:"attend",on:"F",l:"Támogatásra jogosító jelenlét",u:"%",min:0,max:100,step:1,h:"A gyerek-hónapok aránya, amikor a gyerek a napok legalább felén jelen volt. Ellátotti létszám = a beírt gyerekek napi létszámának éves összege / 228, legfeljebb a férőhelyszám. Egész évben nyitva (kb. 250 nap) ez 250/228 = 1,1-es szorzó."},
   {k:"feeCap",on:"F",l:"Díjplafon támogatott nonprofitnál",u:"Ft/hó",min:0,max:200000,step:500,h:"A szociális vetítési alap háromszorosa (2025-ben 85 500 Ft). A díjemelés a későbbi években sem lépheti túl."},
@@ -296,6 +301,7 @@ var GROUPS=[
  {g:"Járulék, béremelés, pótlék",f:[
   {k:"szocho",l:"Szociális hozzájárulási adó",u:"%",min:0,max:30,step:0.5},
   {k:"wageGrowth",l:"Éves béremelés",u:"%",min:0,max:30,step:0.5},
+  {k:"wageLag",l:"A havi bér a következő hónapban megy ki",t:"check",h:"A bért a tárgyhót követő hónap 10-éig kell kifizetni, a normatíva és a szülői díj viszont a hónap elején érkezik. Ez a pénzáramban egyhavi bérköltségnyi előnyt ad. Az eredményt nem változtatja."},
   {k:"potRefund",on:"F",l:"Pótlék-visszatérítés Kft. vagy egyéni vállalkozó fenntartónál",u:"%",min:0,max:100,step:5,h:"Nonprofit fenntartónál a Kincstár a két ágazati pótlékot szochóval együtt teljesen visszatéríti. Kft.-nél és egyéni vállalkozónál nem tisztázott; a normatívából 30% jár, ezért óvatosan 30%."},
   {k:"coord",l:"Koordinátori pótlék",u:"Ft/hó",min:0,max:400000,step:5000,h:"Három egységtől hálózat, koordinátor kell; két egységig a modell nem számolja."}]},
  {g:"Havi működési költségek",f:[
@@ -395,7 +401,8 @@ function state(p,m,steady){
   r.supKids=Math.min(K.f*p.attend/100*days/228,capF);
   if(!steady&&y===0&&p.supCap1>0)r.supKids=Math.min(r.supKids,p.supCap1);
   if(!supOn)r.supKids=0;
-  r.revSup=r.supKids*p.supportFull*gS*share/12;
+  r.supUnit=p.supportFull*gS*share/12;r.supOn=supOn;
+  r.revSup=r.supKids*r.supUnit;
   var newKids=(steady?0:Math.max(0,n-nPrev))+n*p.turnover/100/12;
   r.revEnroll=newKids*p.enroll*gF/div;
   var potShare=p.form==="nonprofit"?1:p.potRefund/100;
@@ -425,15 +432,22 @@ function run(p){
   var feeBE=solve(function(v){var o={};o[bk.fee]=v;return steadyWith(p,o).profit},0,5000000);
   var occBE=solve(function(v){var o={};o[bk.occ]=v;return steadyWith(p,o).profit},0,100);
   var H=+p.horizon,PA=payAt(p),payIn=0,cum=-startup(p)-(PA[0]||0),pts=[cum],minC=cum,back=null,years=[],yr=null,months=[{m:0,out:startup(p)+(PA[0]||0),cum:cum}];
+  var lag=+p.wageLag?1:0,prevStaff=0,adv=p.advKids>0&&nF(p)>0,repP={},repI={},A={adv:0,rep:0,int:0,late:0,months:[]};
   payIn=PA[0]||0;
   for(var m=1;m<=H;m++){
-    var s=state(p,m,false),pm=PA[m]||0;payIn+=pm;cum+=s.profit-pm;pts.push(cum);if(cum<minC)minC=cum;
+    var s=state(p,m,false),pm=PA[m]||0,lg=0,ex=0;
+    if(lag){lg=s.staff-prevStaff;prevStaff=s.staff}
+    if(adv&&m<=12&&s.supOn){var claim=Math.min(p.advKids,s.capF,p.supCap1>0?p.supCap1:Infinity);ex=Math.max(0,claim-s.supKids)*s.supUnit;
+      if(ex>0){var ti=Math.floor((p.startCal-1+m-1)/12),rm=(ti+1)*12+p.settleCal-p.startCal+1;
+        repP[rm]=(repP[rm]||0)+ex;repI[rm]=(repI[rm]||0)+ex*p.advRate/100*(rm-m)/12;A.adv+=ex;if(rm>H)A.late+=ex;else if(A.months.indexOf(rm)<0)A.months.push(rm)}}
+    var rp=(repP[m]||0)+(repI[m]||0);A.rep+=repP[m]||0;A.int+=repI[m]||0;
+    payIn+=pm;cum+=s.profit+lg+ex-rp-pm;pts.push(cum);if(cum<minC)minC=cum;
     if(back===null&&cum>=0)back=m;
     if((m-1)%12===0){yr={y:(m-1)/12+1,rev:0,cost:0,profit:0,n:0,pay:m===1?(PA[0]||0):0};years.push(yr)}
     yr.rev+=s.rev;yr.cost+=s.cost;yr.profit+=s.profit;yr.n+=s.n/12;yr.pay+=pm;yr.end=cum;
-    months.push({m:m,n:s.n,rev:s.rev,gov:s.revSup+s.revPot,staff:s.staff,cost:s.cost,profit:s.profit,out:pm,cum:cum});
+    months.push({m:m,n:s.n,rev:s.rev,gov:s.revSup+s.revPot,staff:s.staff,cost:s.cost,profit:s.profit,lag:lg,adv:ex-rp,out:pm,cum:cum});
   }
-  return {st:st,bk:bk,feeBE:feeBE,occBE:occBE,pts:pts,months:months,need:Math.max(0,-minC),pay:back,years:years,start:startup(p),paid:payIn,loss:st.profit<0};
+  return {st:st,bk:bk,feeBE:feeBE,occBE:occBE,pts:pts,months:months,A:A,need:Math.max(0,-minC),pay:back,years:years,start:startup(p),paid:payIn,loss:st.profit<0};
 }
 
 /* ---------- Állapot, ellenőrzés, régi adatok átalakítása ---------- */
@@ -473,6 +487,7 @@ function clean(o,old){var p=cp(DEF);
   for(var fk in FIELDS){var f=FIELDS[fk];if(f.min!=null)p[fk]=Math.min(f.max,Math.max(f.min,p[fk]))}
   p.price=Math.min(500000000,Math.max(0,p.price));p.ownerCost=Math.min(2000000,Math.max(0,p.ownerCost));
   if([36,60,120].indexOf(+p.horizon)<0)p.horizon=60;
+  p.startCal=Math.min(12,Math.max(1,Math.round(p.startCal)));p.settleCal=Math.min(12,Math.max(1,Math.round(p.settleCal)));
   normRoles(p);sortRows(p.carers);sortRows(p.helpers);
   return p}
 function mkOld(o){return clean(o,true)}
@@ -480,7 +495,7 @@ function mkOld(o){return clean(o,true)}
 var PRESETS=[
  {id:"e",n:"4 × 5 befogadott férőhely",p:{fUnits:4,fKids:5,fHelpers:0,occF:85,units:0,feeF:85500,wageCarer:431020}},
  {id:"n1",n:"1 × 8 befogadott, vételár egy összegben",p:{fUnits:1,fKids:8,fHelpers:1,occF:100,units:0,feeF:85500,wageCarer:431020,wageHelper:357420,rent:400000,util:100000,price:5000000}},
- {id:"n2",n:"2 × 8 befogadott, vételár három részletben",p:{fUnits:2,fKids:8,fHelpers:1,occF:100,units:0,feeF:85500,wageCarer:431020,wageHelper:357420,price:10000000,supStart:3,pay:PAYTPL[2].r}},
+ {id:"n2",n:"2 × 8 befogadott, vételár három részletben",p:{fUnits:2,fKids:8,fHelpers:1,occF:100,units:0,feeF:85500,wageCarer:431020,wageHelper:357420,price:10000000,supStart:3,advKids:16,pay:PAYTPL[2].r}},
  {id:"g",n:"8 normatívás + 6 fizetős (150 000 Ft)",p:{fUnits:1,fKids:8,fHelpers:1,occF:100,feeF:85500,units:1,kids:6,helpers:1,occ:100,fee:150000,wageCarer:431020,wageHelper:357420,rent:550000,util:150000}},
  {id:"h",n:"8 normatívás + 5 fizetős, segítő nélkül",p:{fUnits:1,fKids:8,fHelpers:1,occF:100,feeF:85500,units:1,kids:5,helpers:0,occ:100,fee:150000,wageCarer:431020,wageHelper:357420,rent:550000,util:150000}},
  {id:"a",n:"4 × 5, bérelt ház",p:{}},
@@ -659,6 +674,8 @@ function render(){
     :kpi("Induló forrásigény",mft(R.need),"beruházás, vételár és a felfutás veszteséges hónapjai együtt"));
   if(P.price>0){var pl=placesF(P)||st.cap,n=P.pay.filter(function(x){return x.pct>0}).length;
     k.appendChild(kpi("Vételár",mft(P.price),"≈ "+ft(P.price/Math.max(1,pl))+" / hely, "+(n>1?n+" részletben":"egy összegben")+(R.paid<P.price-1?"; a számított időszakban "+mft(R.paid):"")))}
+  if(R.A.adv>0){var rmM=R.A.months.length?R.A.months.join(", ")+". hónap":"a számított időszakon túl";
+    k.appendChild(kpi("Normatíva-előleg",mft(R.A.adv),"többlet az első 12 hónapban; visszafizetés: "+rmM+(R.A.int>0?", kamat kb. "+mft(R.A.int):"")))}
   k.appendChild(kpi("Megtérülés",R.pay?R.pay+". hónap":"a számított időszakon túl",R.pay?"a göngyölített pénz"+(P.price>0?" a vételárral együtt":"")+" eléri a nullát":"vagy egyáltalán nem"));
   var meal=P.mealPrice*P.mealDays,parP=Math.max(0,P.fee+meal-P.parentSupport),parF=Math.max(0,P.feeF+meal-P.parentSupport),mixed=NF>0&&NP>0;
   k.appendChild(kpi("A szülő nettó terhe",ft(NP>0?parP:parF),mixed?"fizetős helyen; normatívás helyen "+ft(parF)+" (díj és étkezés, a szülői támogatás után)":"díj és étkezés, a szülői támogatás után"));
@@ -687,6 +704,8 @@ function warns(R){
   if(NF>0)add("Normatíva csak befogadott férőhelyre jár, legfeljebb "+(NF*P.fKids)+" gyerekre. 2026-ban új férőhelyre nem volt befogadható kapacitás, ezért ezek a helyek egy meglévő fenntartó átvételéből jöhetnek.");
   if(NF>0&&P.supStart>1)add("A normatíva és a pótlék-visszatérítés a "+P.supStart+". hónaptól jár; az első "+(P.supStart-1)+" hónapban a normatívás csoport csak a szülői díjból működik.");
   if(NF>0&&P.supCap1>0)add("Az első évben legfeljebb "+(P.supCap1+"").replace(".",",")+" főre számol normatívát (489/2013. Korm. r. 7. § (1), 10%-os korlát). Új győri telephelyen az első 12 hónapban a korlát a 7. § (2) b) szerint nem érvényes; ezt a Kincstárral írásban erősíttesd meg.");
+  if(R.A.adv>0){add("Előre lehívott normatíva: az első 12 hónapban "+mft(R.A.adv)+" többletet kapsz a tényleges létszámhoz képest. Ezt az elszámolás után"+(R.A.int>0?" kb. "+mft(R.A.int)+" kamattal együtt":"")+" vissza kell fizetni; a pénzáram ezt a visszafizetés hónapjában le is vonja. Csak akkor kérd, ha a létszám valóban betölthető, és a Kincstárral egyeztetted.");
+    if(R.A.late>0)add("A normatíva-előleg egy részének ("+mft(R.A.late)+") visszafizetése a számított időszakon túl esik, ezért a pénzáram végén nincs levonva.",1)}
   if(P.price>0){var s=paySum(P);if(Math.abs(s-100)>=0.01)add("A vételár részletei együtt "+(s+"").replace(".",",")+"%-ot adnak ki; 100% kell.",1);
     if(P.pay.some(function(x){return x.m>+P.horizon&&x.pct>0}))add("Van vételár-részlet a számított időszakon túl; az nem szerepel a pénzáramban.",1)}
   if(P.form==="forprofit"&&!P.vatOn&&R.st.rev*12>20000000)add("Forprofit fenntartónál 20 millió Ft éves bevétel felett a díj a törvény szövege szerint áfás. Adótanácsadóval ellenőrizendő.");
@@ -719,22 +738,23 @@ function sens(){
   t.appendChild(tb);
 }
 function nfs(v){return (v<0?"−":"")+nf.format(Math.abs(Math.round(v)))}
+function pm0(v){return Math.round(v)===0?"–":(v>0?"+":"")+nfs(v)}
 function monthTable(R){
   var tb=$("#months tbody");tb.textContent="";
   function td(tr,v,c){tr.appendChild(el("td",{"class":"num"+(c?" "+c:"")},v))}
   var acc=null;
   R.months.forEach(function(x){var tr=el("tr",{id:"mo-"+x.m});
-    if(x.m===0){tr.className="m0";tr.appendChild(el("td",null,"0. (indulás előtt)"));for(var i=0;i<6;i++)td(tr,"");td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(tr);return}
+    if(x.m===0){tr.className="m0";tr.appendChild(el("td",null,"0. (indulás előtt)"));for(var i=0;i<8;i++)td(tr,"");td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(tr);return}
     var y=Math.floor((x.m-1)/12)+1,mm=(x.m-1)%12+1;
-    if(mm===1)acc={rev:0,gov:0,staff:0,cost:0,profit:0,out:0,n:0,k:0};
+    if(mm===1)acc={rev:0,gov:0,staff:0,cost:0,profit:0,lag:0,adv:0,out:0,n:0,k:0};
     tr.appendChild(el("td",null,x.m+". ("+y+". év "+mm+". hó)"));
     td(tr,x.n.toFixed(1).replace(".",","));td(tr,nfs(x.rev));td(tr,x.gov?nfs(x.gov):"–");td(tr,nfs(-x.staff));td(tr,nfs(-x.cost));
-    td(tr,(x.profit>=0?"+":"")+nfs(x.profit),x.profit>=0?"pos":"neg");td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");
+    td(tr,(x.profit>=0?"+":"")+nfs(x.profit),x.profit>=0?"pos":"neg");td(tr,pm0(x.lag));td(tr,pm0(x.adv));td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");
     tb.appendChild(tr);
-    ["rev","gov","staff","cost","profit","out"].forEach(function(k){acc[k]+=x[k]});acc.n+=x.n;acc.k++;
+    ["rev","gov","staff","cost","profit","lag","adv","out"].forEach(function(k){acc[k]+=x[k]});acc.n+=x.n;acc.k++;
     if(mm===12||x.m===R.months.length-1){var yt=el("tr",{"class":"yr"});yt.appendChild(el("td",null,y+". év összesen"));
       td(yt,(acc.n/acc.k).toFixed(1).replace(".",","));td(yt,nfs(acc.rev));td(yt,acc.gov?nfs(acc.gov):"–");td(yt,nfs(-acc.staff));td(yt,nfs(-acc.cost));
-      td(yt,(acc.profit>=0?"+":"")+nfs(acc.profit),acc.profit>=0?"pos":"neg");td(yt,acc.out?"−"+nf.format(Math.round(acc.out)):"–");td(yt,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(yt)}
+      td(yt,(acc.profit>=0?"+":"")+nfs(acc.profit),acc.profit>=0?"pos":"neg");td(yt,pm0(acc.lag));td(yt,pm0(acc.adv));td(yt,acc.out?"−"+nf.format(Math.round(acc.out)):"–");td(yt,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(yt)}
   });
 }
 function chart(R){
@@ -757,7 +777,7 @@ function chart(R){
     var g=$("#hv"),cx=x(i),cy=y(pts[i]),mo=M[i];g.style.display="";
     $("#hvL").setAttribute("x1",cx);$("#hvL").setAttribute("x2",cx);$("#hvC").setAttribute("cx",cx);$("#hvC").setAttribute("cy",cy);
     var t1=i===0?"Indulás előtt":i+". hónap ("+(Math.floor((i-1)/12)+1)+". év "+((i-1)%12+1)+". hó)",
-        t2=i===0?"kiadás −"+mft(mo.out).replace("−","")+" · pénz "+mft(mo.cum):"eredmény "+sgn(mo.profit)+(mo.out?" · vételár −"+mft(mo.out).replace("−",""):"")+" · pénz "+mft(mo.cum);
+        t2=i===0?"kiadás −"+mft(mo.out).replace("−","")+" · pénz "+mft(mo.cum):"eredmény "+sgn(mo.profit)+(Math.abs(mo.adv)>=1000?" · előleg "+sgn(mo.adv):"")+(mo.out?" · vételár −"+mft(mo.out).replace("−",""):"")+" · pénz "+mft(mo.cum);
     var w=Math.max(t1.length,t2.length)*6.4+16,bx=cx+10+w>W-Rr?cx-10-w:cx+10,by=Math.min(Math.max(T,cy-48),H-B-40);
     var rc=$("#hvR");rc.setAttribute("x",bx);rc.setAttribute("y",by);rc.setAttribute("width",w);
     var a=$("#hvT1"),b=$("#hvT2");a.setAttribute("x",bx+8);a.setAttribute("y",by+16);a.textContent=t1;b.setAttribute("x",bx+8);b.setAttribute("y",by+32);b.textContent=t2;
