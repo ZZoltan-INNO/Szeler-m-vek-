@@ -572,9 +572,12 @@ function staffRow(list,i,helper){
     rs.addEventListener("change",function(){x.r=rs.value;sortRows(list);active="";drawStaff();persist();render()})}
   var hs=lab("Munkaidő",selInput("rh-"+base,HOPT,"Munkaidő"));hs.value=String(x.h);
   hs.addEventListener("change",function(){x.h=+hs.value;dynChanged()});
-  var wi=lab("Bruttó bér (teljes munkaidőre), Ft/hó",numInput("rw-"+base,0,2000000,1000,"Bruttó bér"));wi.value=x.w;
-  wi.addEventListener("input",function(){var v=parseFloat(wi.value);if(isNaN(v))return;x.w=Math.min(2000000,Math.max(0,v));dynChanged()});
+  var wi=lab("Bruttó bér, Ft/hó",numInput("rw-"+base,0,2000000,1000,"Bruttó bér"));wi.value=x.w;
+  var ni=lab("Nettó bér, Ft/hó",numInput("rn-"+base,0,1330000,1000,"Nettó bér"));ni.value=Math.round(x.w*NETR);
+  wi.addEventListener("input",function(){var v=parseFloat(wi.value);if(isNaN(v))return;x.w=Math.min(2000000,Math.max(0,v));ni.value=Math.round(x.w*NETR);dynChanged()});
   wi.addEventListener("blur",function(){wi.value=x.w});
+  ni.addEventListener("input",function(){var v=parseFloat(ni.value);if(isNaN(v))return;x.w=Math.min(2000000,Math.max(0,Math.round(v/NETR)));wi.value=x.w;dynChanged()});
+  ni.addEventListener("blur",function(){ni.value=Math.round(x.w*NETR)});
   var cs=lab("Fizetési osztály",selInput("rc-"+base,CLASSOPT,"Fizetési osztály"));cs.value=x.c;
   cs.addEventListener("change",function(){x.c=cs.value;dynChanged()});
   if(isF(P)){var ys=lab("Munkaviszony",selInput("ry-"+base,YEAROPT,"Munkaviszony"));ys.value=String(x.y);
@@ -588,6 +591,7 @@ function countField(id,label,val,hint,onset){var row=el("div",{"class":"f"});row
   return row}
 function drawStaff(){
   var box=$("#dyn-staff");box.textContent="";
+  box.appendChild(el("p",{"class":"gnote"},"A bért bruttóban vagy nettóban is megadhatod, a másikat kiszámolja. Mindkettő teljes munkaidőre értendő; a munkaidő arányát a sor alatti költség veszi figyelembe. A nettó kedvezmények nélküli (bruttó − 15% szja − 18,5% tb-járulék); családi kedvezménnyel, 25 év alatt vagy szja-mentes anyaként a dolgozó ennél többet visz haza, a bölcsőde költsége ugyanannyi."));
   box.appendChild(countField("i-nC","Nevelők száma",P.carers.length,"Csoportonként egy nevelő kell, plusz igazolt helyettes. A tulajdonos, ha ő is nevel, nem kell ide.",function(v){while(P.carers.length<v)newCarer(P);while(P.carers.length>v)P.carers.pop()}));
   P.carers.forEach(function(x,i){box.appendChild(staffRow(P.carers,i,0))});
   box.appendChild(countField("i-nH","Segítők száma",P.helpers.length,"Ha egy csoportban 5-nél több gyerek van, ott segítő is kell.",function(v){while(P.helpers.length<v)newHelper(P);while(P.helpers.length>v)P.helpers.pop()}));
@@ -615,8 +619,9 @@ function drawStaff(){
 }
 function staffInfo(){var sz=1+P.szocho/100;
   [[P.carers,"c"],[P.helpers,"h"]].forEach(function(L){L[0].forEach(function(x,i){var e=$("#si-"+L[1]+i);if(!e)return;
-    var mn=minWage(P,x.c,x.y),low=x.w<mn,t="Nettó ≈ "+ft(x.w*x.h/100*NETR)+" · költség járulékkal "+ft(x.w*x.h/100*sz)+"/hó · kötelező minimum "+ft(mn)+(isF(P)&&roleOf(P,x.r)!=="P"&&potlek(P,x.c,x.y)>0?" (ebből pótlék "+ft(potlek(P,x.c,x.y))+")":"");
-    if(low)t+=" · a minimum alatt!";e.textContent=t;e.className="info"+(low?" bad":"")})})}
+    var mn=minWage(P,x.c,x.y),low=x.w<mn,f=x.h/100,pk=isF(P)&&roleOf(P,x.r)!=="P"?potlek(P,x.c,x.y)*(x.r==="S"?nF(P)/(nF(P)+nP(P)):1):0;
+    var t=(x.h<100?"A "+x.h+"%-os munkaidőre havonta bruttó "+ft(x.w*f)+", nettó "+ft(x.w*f*NETR)+". ":"")+"Munkáltatói költség járulékkal "+ft(x.w*f*sz)+"/hó"+(pk>0?", ebből a Kincstár visszatérít "+ft(pk*f*sz)+", saját teher "+ft((x.w-pk)*f*sz):"")+". Kötelező minimum "+ft(mn)+(isF(P)&&potlek(P,x.c,x.y)>0?" (ebből pótlék "+ft(potlek(P,x.c,x.y))+")":"")+".";
+    if(low)t+=" A minimum alatt!";e.textContent=t;e.className="info"+(low?" bad":"")})})}
 
 /* ---------- Vételár ---------- */
 function drawPrice(){
