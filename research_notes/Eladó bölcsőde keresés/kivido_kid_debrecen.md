@@ -43,9 +43,14 @@
 4. **Országos ellátási terület:** a Győrbe vitelnél nem kell módosítani.
 5. **Ár-viszonyítás:** Érd, 2025: 17 M Ft 8 helyért, kb. 2,1 M Ft/hely. 16 helyre ez kb. 32–34 M Ft felső viszonyítási pont. Csak helyátvételnél (eszköz és cég nélkül) inkább lejjebb.
 
-## Cégadatok
+## Cégadatok és beszámolók [TÉNY]
 
-A cégjegyzékszám és az adószám az ingyenes keresőkben nem jött elő (2026-12-14). A beszámolók fejlécéből pótolni kell.
+- **Kivido Kid Nonprofit Betéti Társaság.** Nyilvántartási szám 09-06-016397, adószám 26382964-1-09. Alapítva 2018. júliusban, 2021 óta KIVA-alany.
+- **Tagok:** Balogh Istvánné beltag és ügyvezető, valamint egy kültag, 50–50%-ban.
+- **2025:** −3,9 M Ft adózott eredmény, 6,2 M Ft saját tőke, likviditás 0,39, 22 fő.
+- **A Kincstár felé 9,8 M Ft kötelezettség** áll fenn.
+- Részletes elemzés: `reports/Kivido Kid Bt. beszámolóelemzés 2022-2025.md`.
+- Hívás-checklist: https://claude.ai/artifact/RsqPRrrRvcdE4jhMQCCTZQ
 
 ## Összevetés
 
