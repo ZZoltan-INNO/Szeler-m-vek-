@@ -170,8 +170,8 @@ footer{font-size:.78rem;color:var(--muted);max-width:90ch}
         <div id="chart"></div>
         <p class="note">A beruházással, a vételár esedékes részleteivel, a bér egyhavi csúszásával és az előre lehívott normatíva visszafizetésével együtt. A bércsúszás miatt az utolsó hónap bére az időszak végén még nincs kifizetve. Évente a díjak, a bérek és a költségek a megadott ütemben nőnek. Vidd az egeret (telefonon az ujjad) a görbére: a hónap számai megjelennek, és a havi bontásban is kiemelődik a sor.</p>
         <details class="mon" open><summary><span>Havi bontás</span></summary>
-          <div class="tbl mtbl" id="mtbl"><table id="months"><thead><tr><th>Hónap</th><th class="num">Létszám</th><th class="num">Bevétel</th><th class="num">ebből állami</th><th class="num">Bérköltség</th><th class="num">Összes költség</th><th class="num">Eredmény</th><th class="num">Bércsúszás</th><th class="num">Normatíva időzítése</th><th class="num">Beruházás, vételár</th><th class="num">Pénz a hó végén</th></tr></thead><tbody></tbody></table></div>
-          <p class="note">Ft-ban. Az „ebből állami” a normatíva és a pótlék-visszatérítés együtt. A 0. hónap az indulás előtti kiadás: beruházás és az induláskor esedékes vételár-részlet. A „Bércsúszás” az, hogy a havi bér a következő hónapban megy ki; a „Normatíva időzítése” a még meg nem érkezett normatíva (−), majd az első utalással visszamenőleg megkapott összeg (+), a tényleges létszám fölött lehívott előleg (+) és annak kamatos visszafizetése (−). A pénz a hó végén = előző egyenleg + eredmény + bércsúszás + előleg − vételár. Az évösszesítő sor az adott év 12 hónapjának összege.</p>
+          <div class="tbl mtbl" id="mtbl"><table id="months"><thead><tr><th>Hónap</th><th class="num">Létszám</th><th class="num">Bevétel</th><th class="num">ebből állami</th><th class="num">Normatíva beérkezése</th><th class="num">Bérköltség</th><th class="num">Összes költség</th><th class="num">Eredmény</th><th class="num">Bércsúszás</th><th class="num">Normatíva időzítése</th><th class="num">Beruházás, vételár</th><th class="num">Pénz a hó végén</th></tr></thead><tbody></tbody></table></div>
+          <p class="note">Ft-ban. Az „ebből állami” az adott hónapra járó normatíva és pótlék-visszatérítés. A „Normatíva beérkezése” az, amit a Kincstár abban a hónapban ténylegesen utal: késésnél addig 0, utána a visszamenőleges összeggel együtt; előre lehívásnál az előleggel együtt. A visszafizetés nincs benne, az a „Normatíva időzítése” oszlopban van. A 0. hónap az indulás előtti kiadás: beruházás és az induláskor esedékes vételár-részlet. A „Bércsúszás” az, hogy a havi bér a következő hónapban megy ki; a „Normatíva időzítése” a még meg nem érkezett normatíva (−), majd az első utalással visszamenőleg megkapott összeg (+), a tényleges létszám fölött lehívott előleg (+) és annak kamatos visszafizetése (−). A pénz a hó végén = előző egyenleg + eredmény + bércsúszás + előleg − vételár. Az évösszesítő sor az adott év 12 hónapjának összege.</p>
         </details>
       </div>
 
@@ -443,12 +443,12 @@ function run(p){
         repP[rm]=(repP[rm]||0)+ex;repI[rm]=(repI[rm]||0)+ex*p.advRate/100*(rm-m)/12;A.adv+=ex;if(rm>H)A.late+=ex;else if(A.months.indexOf(rm)<0)A.months.push(rm)}}
     var rp=(repP[m]||0)+(repI[m]||0);A.rep+=repP[m]||0;A.int+=repI[m]||0;
     var gov=s.revSup+s.revPot+ex,dl=0;if(nF(p)>0&&p.supPay>1){if(m<p.supPay){held+=gov;dl=-gov}else if(m===p.supPay){dl=held;A.back=held;held=0}}
-    ex+=dl;
+    var kin=gov+dl;ex+=dl;
     payIn+=pm;cum+=s.profit+lg+ex-rp-pm;pts.push(cum);if(cum<minC)minC=cum;
     if(back===null&&cum>=0)back=m;
     if((m-1)%12===0){yr={y:(m-1)/12+1,rev:0,cost:0,profit:0,n:0,pay:m===1?(PA[0]||0):0};years.push(yr)}
     yr.rev+=s.rev;yr.cost+=s.cost;yr.profit+=s.profit;yr.n+=s.n/12;yr.pay+=pm;yr.end=cum;
-    months.push({m:m,n:s.n,rev:s.rev,gov:s.revSup+s.revPot,staff:s.staff,cost:s.cost,profit:s.profit,lag:lg,adv:ex-rp,out:pm,cum:cum});
+    months.push({m:m,n:s.n,rev:s.rev,gov:s.revSup+s.revPot,staff:s.staff,cost:s.cost,profit:s.profit,lag:lg,adv:ex-rp,kin:kin,out:pm,cum:cum});
   }
   return {st:st,bk:bk,feeBE:feeBE,occBE:occBE,pts:pts,months:months,A:A,need:Math.max(0,-minC),pay:back,years:years,start:startup(p),paid:payIn,loss:st.profit<0};
 }
@@ -753,16 +753,16 @@ function monthTable(R){
   function td(tr,v,c){tr.appendChild(el("td",{"class":"num"+(c?" "+c:"")},v))}
   var acc=null;
   R.months.forEach(function(x){var tr=el("tr",{id:"mo-"+x.m});
-    if(x.m===0){tr.className="m0";tr.appendChild(el("td",null,"0. (indulás előtt)"));for(var i=0;i<8;i++)td(tr,"");td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(tr);return}
+    if(x.m===0){tr.className="m0";tr.appendChild(el("td",null,"0. (indulás előtt)"));for(var i=0;i<9;i++)td(tr,"");td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(tr);return}
     var y=Math.floor((x.m-1)/12)+1,mm=(x.m-1)%12+1;
-    if(mm===1)acc={rev:0,gov:0,staff:0,cost:0,profit:0,lag:0,adv:0,out:0,n:0,k:0};
+    if(mm===1)acc={rev:0,gov:0,kin:0,staff:0,cost:0,profit:0,lag:0,adv:0,out:0,n:0,k:0};
     tr.appendChild(el("td",null,x.m+". ("+y+". év "+mm+". hó)"));
-    td(tr,x.n.toFixed(1).replace(".",","));td(tr,nfs(x.rev));td(tr,x.gov?nfs(x.gov):"–");td(tr,nfs(-x.staff));td(tr,nfs(-x.cost));
+    td(tr,x.n.toFixed(1).replace(".",","));td(tr,nfs(x.rev));td(tr,x.gov?nfs(x.gov):"–");td(tr,Math.round(x.kin)?nfs(x.kin):"–",x.kin>x.gov+1?"pos":"");td(tr,nfs(-x.staff));td(tr,nfs(-x.cost));
     td(tr,(x.profit>=0?"+":"")+nfs(x.profit),x.profit>=0?"pos":"neg");td(tr,pm0(x.lag));td(tr,pm0(x.adv));td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");
     tb.appendChild(tr);
-    ["rev","gov","staff","cost","profit","lag","adv","out"].forEach(function(k){acc[k]+=x[k]});acc.n+=x.n;acc.k++;
+    ["rev","gov","kin","staff","cost","profit","lag","adv","out"].forEach(function(k){acc[k]+=x[k]});acc.n+=x.n;acc.k++;
     if(mm===12||x.m===R.months.length-1){var yt=el("tr",{"class":"yr"});yt.appendChild(el("td",null,y+". év összesen"));
-      td(yt,(acc.n/acc.k).toFixed(1).replace(".",","));td(yt,nfs(acc.rev));td(yt,acc.gov?nfs(acc.gov):"–");td(yt,nfs(-acc.staff));td(yt,nfs(-acc.cost));
+      td(yt,(acc.n/acc.k).toFixed(1).replace(".",","));td(yt,nfs(acc.rev));td(yt,acc.gov?nfs(acc.gov):"–");td(yt,Math.round(acc.kin)?nfs(acc.kin):"–");td(yt,nfs(-acc.staff));td(yt,nfs(-acc.cost));
       td(yt,(acc.profit>=0?"+":"")+nfs(acc.profit),acc.profit>=0?"pos":"neg");td(yt,pm0(acc.lag));td(yt,pm0(acc.adv));td(yt,acc.out?"−"+nf.format(Math.round(acc.out)):"–");td(yt,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(yt)}
   });
 }
