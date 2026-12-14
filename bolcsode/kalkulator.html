@@ -113,7 +113,7 @@ footer{font-size:.78rem;color:var(--muted);max-width:90ch}
 
 <main class="wrap">
   <div class="intro">
-    <p>Családi bölcsőde pénzügyi modellje Győrre. Minden szám átírható: a létszám, a díjak, a bérek, minden költségsor, az állami támogatás, az indulás és a fokozatos nyitás is. Az alapértékek a 2026-os jogszabályokon és a győri piaci adatokon alapulnak; a becsült tételeket a mezők alatti megjegyzés jelöli.</p>
+    <p>Családi bölcsőde pénzügyi modellje Győrre. A normatívás (befogadott) és a fizetős egységek egyszerre is beállíthatók, így egy megvásárolt fenntartó helyei mellé fizetős csoport is számolható. Minden szám átírható: a létszám, a díjak, a bérek, minden költségsor, az állami támogatás, az indulás és a fokozatos nyitás is. Az alapértékek a 2026-os jogszabályokon és a győri piaci adatokon alapulnak; a becsült tételeket a mezők alatti megjegyzés jelöli.</p>
   </div>
   <div class="presets" id="presets" role="group" aria-label="Kiinduló változatok"></div>
 
@@ -144,13 +144,13 @@ footer{font-size:.78rem;color:var(--muted);max-width:90ch}
       <div class="card">
         <h2>Díj és kihasználtság: havi eredmény</h2>
         <div class="tbl"><table class="sens" id="sens"></table></div>
-        <p class="note">Teljes felfutás után, az első év áraival. A keretezett cella van legközelebb a beállított díjhoz és kihasználtsághoz.</p>
+        <p class="note">Teljes felfutás után, az első év áraival. Ha vannak fizetős egységek, a tábla azok díját és kihasználtságát változtatja, a normatívás helyek változatlanok. A keretezett cella van legközelebb a beállított díjhoz és kihasználtsághoz.</p>
       </div>
 
       <div class="card">
         <h2>Változatok összehasonlítása</h2>
         <div class="row"><input type="text" id="scName" placeholder="A változat neve, pl. Ménfőcsanak, saját ház" aria-label="A változat neve"><button type="button" class="btn primary" id="scSave">Mentés</button></div>
-        <div class="tbl"><table id="scTable"><thead><tr><th>Változat</th><th class="num">Férőhely</th><th class="num">Havi díj</th><th class="num">Havi eredmény</th><th class="num">Fedezeti díj</th><th class="num">Forrásigény</th><th class="num">Megtérülés</th><th></th></tr></thead><tbody></tbody></table></div>
+        <div class="tbl"><table id="scTable"><thead><tr><th>Változat</th><th class="num">Férőhely</th><th class="num">Havi díj (normatívás / fizetős)</th><th class="num">Havi eredmény</th><th class="num">Fedezeti díj</th><th class="num">Forrásigény</th><th class="num">Megtérülés</th><th></th></tr></thead><tbody></tbody></table></div>
         <p class="status" id="scEmpty">Még nincs mentett változat. Állítsd be a számokat, adj nevet, és mentsd el; így egymás mellett látod őket.</p>
       </div>
 
@@ -180,7 +180,7 @@ function el(t,a,x){var e=document.createElement(t);if(a)for(var k in a)e.setAttr
 
 var DEF={
   units:4,kids:5,helpers:0,subFte:0.5,coord:50000,ownerWorks:0,ownerCost:0,
-  form:"nonprofit",funded:0,supportFull:1992000,supGrowth:0,fpShare:30,attend:92,vatOn:0,vatRate:27,feeCap:85500,
+  form:"nonprofit",fUnits:0,fKids:8,fHelpers:1,occF:100,feeF:85500,supportFull:1992000,supGrowth:0,fpShare:30,attend:92,vatOn:0,vatRate:27,feeCap:85500,
   occ:85,fee:100000,feeMonths:12,openMonths:12,mealPrice:2200,mealDays:18,enroll:30000,turnover:50,parentSupport:50000,feeGrowth:8,
   wageCarer:480000,wageHelper:380000,carerClass:"B",helperClass:"A",staffYears:0,potRefund:30,szocho:13,wageGrowth:7,
   rent:500000,util:130000,insurance:12500,accounting:60000,cleaning:40000,software:15000,marketing:20000,maint:25000,other:0,
@@ -193,20 +193,27 @@ var CLASSOPT=[["A","A: képesítés nélkül (pl. segítő)"],["B","B: középfo
 var WT=[[357420,431020,431020,431020,439070,493120,493120,505770],[358570,431020,432170,432170,439070,493120,493120,505770],[358570,431020,432170,432170,443670,505770,505770,529920],[358570,432170,432170,435620,448270,514970,514970,543720],[359720,433320,433320,441370,454020,525320,525320,563270],[360870,433320,434470,445970,458620,534520,534520,588570],[362020,437920,437920,450570,463220,557520,557520,601220],[365470,441370,441370,456320,468970,582820,582820,612720],[368920,448270,448270,463220,475870,596620,596620,624220],[373520,454020,454020,470120,482770,606970,606970,652970],[376970,460920,460920,478170,485070,611570,611570,670220],[380420,467820,467820,485070,487370,619620,619620,698970],[383870,474720,474720,493120,495420,641470,641470,726570],[387320,481620,481620,500020,502320,662170,662170,754237]];
 var YEAROPT=[["0","0–3 év"],["1","3–4 év"],["2","4–8 év"],["3","8–12 év"],["4","12–16 év"],["5","16–20 év"],["6","20–24 év"],["7","24–28 év"],["8","28–32 év"],["9","32–36 év"],["10","36–40 év"],["11","40–44 év"],["12","44–48 év"],["13","48 év felett"]];
 function baseWage(c){return c==="A"?322800:373200}
-function minWage(p,c){var i=Math.max(0,CLASSES.indexOf(c));return p.funded?WT[Math.min(13,Math.max(0,p.staffYears|0))][i]:baseWage(c)}
-function potlek(p,c){return p.funded?minWage(p,c)-baseWage(c):0}
+function isF(p){return p.fUnits>0}
+function minWage(p,c){var i=Math.max(0,CLASSES.indexOf(c));return isF(p)?WT[Math.min(13,Math.max(0,p.staffYears|0))][i]:baseWage(c)}
+function potlek(p,c){return isF(p)?minWage(p,c)-baseWage(c):0}
 var GROUPS=[
- {g:"Létszám és személyzet",open:true,f:[
-  {k:"units",l:"Egységek száma",u:"db",min:1,max:8,step:1,h:"Egy egység = egy nevelő a saját csoportjával."},
-  {k:"kids",l:"Gyerek egységenként",u:"fő",min:1,max:8,step:1,h:"Segítő nélkül legfeljebb 5, segítővel legfeljebb 8 (NM r. 51/F. §)."},
-  {k:"helpers",l:"Segítő egységenként",u:"fő",min:0,max:1,step:1},
+ {g:"Fizetős egységek és személyzet",open:true,f:[
+  {k:"units",l:"Fizetős egységek száma",u:"db",min:0,max:8,step:1,h:"Egy egység = egy nevelő a saját csoportjával. Ezeken a helyeken nincs állami normatíva, a díjat a szülők fizetik."},
+  {k:"kids",l:"Gyerek egységenként (fizetős)",u:"fő",min:1,max:8,step:1,h:"Segítő nélkül legfeljebb 5, segítővel legfeljebb 8 (NM r. 51/F. §)."},
+  {k:"helpers",l:"Segítő egységenként (fizetős)",u:"fő",min:0,max:1,step:1},
   {k:"subFte",l:"Helyettes nevelő",u:"állás",min:0,max:3,step:0.25,h:"Kötelező az igazolt helyettes; tartalék ember a kiesésekre."},
   {k:"coord",l:"Koordinátori pótlék",u:"Ft/hó",min:0,max:400000,step:5000,h:"Három egységtől hálózat, koordinátor kell; két egységig a modell nem számolja."},
   {k:"ownerWorks",l:"Az egyik nevelő a tulajdonos",t:"check"},
   {k:"ownerCost",l:"A tulajdonos havi költsége",u:"Ft/hó",min:0,max:1500000,step:5000,h:"Bére vagy kivétje járulékkal. Egyéni vállalkozóként legalább a minimális járulék kötelező; nonprofit kft.-ben munkaviszony kell."}]},
+ {g:"Normatívás (befogadott) egységek",open:true,note:"Az állami normatívát kapó, befogadott férőhelyek, például egy megvásárolt fenntartó helyei. 0 egység esetén nincs állami támogatás. Ha van normatívás egység, minden dolgozónak a támogatott bértábla jár, a két ágazati pótlékkal együtt.",f:[
+  {k:"fUnits",l:"Normatívás egységek száma",u:"db",min:0,max:8,step:1,h:"A helyettes és a koordinátor a fizetős egységekkel közös."},
+  {k:"fKids",l:"Befogadott hely egységenként",u:"fő",min:1,max:8,step:1,h:"A normatíva legfeljebb ennyi gyerekre jár. Segítő nélkül legfeljebb 5, segítővel legfeljebb 8."},
+  {k:"fHelpers",l:"Segítő egységenként (normatívás)",u:"fő",min:0,max:1,step:1},
+  {k:"occF",l:"Kihasználtság (normatívás helyek)",u:"%",min:20,max:100,step:1,h:"Az alacsony díj miatt ezekre a helyekre jellemzően várólista van."},
+  {k:"feeF",l:"Havi gondozási díj (normatívás helyek)",u:"Ft",min:0,max:300000,step:500,h:"Nonprofit fenntartónál legfeljebb a díjplafon (2025-ben 85 500 Ft, Gyvt. 147. § (5))."}]},
  {g:"Díjak és kihasználtság",open:true,f:[
-  {k:"occ",l:"Kihasználtság",u:"%",min:20,max:100,step:1,r:1},
-  {k:"fee",l:"Havi gondozási díj",u:"Ft",min:0,max:300000,step:1000,r:1,h:"Győri magándíjak 2025–26: 84 000–102 000 Ft. Az önkormányzati bölcsődében a gondozás ingyenes."},
+  {k:"occ",l:"Kihasználtság (fizetős helyek)",u:"%",min:20,max:100,step:1,r:1},
+  {k:"fee",l:"Havi gondozási díj (fizetős helyek)",u:"Ft",min:0,max:300000,step:1000,r:1,h:"Győri magándíjak 2025–26: 84 000–102 000 Ft. Az önkormányzati bölcsődében a gondozás ingyenes. Normatívás egység mellett a modell abból indul ki, hogy a fizetős egység külön szolgáltatásként van bejegyezve, így ott nincs díjplafon. Ezt tanácsadóval ellenőrizd."},
   {k:"feeMonths",l:"Díjfizetős hónapok évente",u:"hó",min:1,max:12,step:1,h:"12, ha a nyári zárás alatt is fizetnek."},
   {k:"openMonths",l:"Nyitva tartó hónapok évente",u:"hó",min:1,max:12,step:1,h:"A nyári zárás legfeljebb 5 hét lehet."},
   {k:"mealPrice",l:"Étkezés díja a szülőnek",u:"Ft/nap",min:0,max:6000,step:50},
@@ -217,7 +224,6 @@ var GROUPS=[
   {k:"parentSupport",l:"Szülői bölcsődei támogatás",u:"Ft/hó",min:0,max:100000,step:1000,h:"A Kincstártól a munkába visszatérő szülő kapja (50 000, egyes esetekben 65 000 Ft). Csak a szülő nettó terhét mutatja, a bölcsőde bevételét nem változtatja."}]},
  {g:"Fenntartó, állami támogatás, áfa",f:[
   {k:"form",l:"Fenntartó formája",t:"select",o:[["nonprofit","Nonprofit kft., alapítvány, egyesület"],["forprofit","Forprofit kft., egyéni vállalkozó"]]},
-  {k:"funded",l:"Állami támogatást kap (befogadott férőhelyek)",t:"check"},
   {k:"supportFull",l:"Teljes támogatás gyerekenként",u:"Ft/év",min:0,max:4000000,step:500,h:"2026: 1 836 500 Ft alap + 155 500 Ft bértámogatás."},
   {k:"supGrowth",l:"A támogatás éves emelése",u:"%",min:0,max:30,step:0.5,h:"Az összeget évente a költségvetési törvény állapítja meg; a 0% óvatos feltételezés."},
   {k:"fpShare",l:"Forprofit fenntartó része",u:"%",min:0,max:100,step:1,h:"Forprofit kft. és egyéni vállalkozó a támogatás 30%-át kapja."},
@@ -270,34 +276,42 @@ var PRESETS=[
  {id:"b",n:"3 × 8 segítőkkel",p:{units:3,kids:8,helpers:1}},
  {id:"c",n:"Kicsi indulás: 2 × 5, saját ház, prémium díj",p:{units:2,rent:0,fee:150000,occ:95,wageCarer:420000,util:90000}},
  {id:"d",n:"Fokozatos nyitás: félévente egy egység",p:{stagger:6,rent:0,fee:140000,wageCarer:420000}},
- {id:"e",n:"Nonprofit, befogadott férőhelyekkel",p:{funded:1,fee:85500,wageCarer:431020}},
+ {id:"e",n:"Nonprofit, 4 × 5 befogadott férőhellyel",p:{fUnits:4,fKids:5,fHelpers:0,occF:85,units:0,feeF:85500,wageCarer:431020}},
+ {id:"g",n:"8 normatívás + 6 fizetős (150 000 Ft)",p:{fUnits:1,fKids:8,fHelpers:1,occF:100,feeF:85500,units:1,kids:6,helpers:1,occ:100,fee:150000,wageCarer:431020,wageHelper:357420,rent:550000,util:150000}},
+ {id:"h",n:"8 normatívás + 5 fizetős, segítő nélkül",p:{fUnits:1,fKids:8,fHelpers:1,occF:100,feeF:85500,units:1,kids:5,helpers:0,occ:100,fee:150000,wageCarer:431020,wageHelper:357420,rent:550000,util:150000}},
  {id:"f",n:"Forprofit, áfás díjjal",p:{form:"forprofit",vatOn:1,fee:127000}}
 ];
 
 /* ---------- Számítás ---------- */
-function kidsAt(p,m,steady){var n=0;for(var i=0;i<p.units;i++){var om=1+i*p.stagger;if(steady||m>=om){var f=steady?1:Math.min(1,(m-om+1)/Math.max(1,p.ramp));n+=p.kids*p.occ/100*f}}return n}
+function kidsAt(p,m,steady){var a=0,b=0,T=p.fUnits+p.units;for(var i=0;i<T;i++){var om=1+i*p.stagger;if(steady||m>=om){var f=steady?1:Math.min(1,(m-om+1)/Math.max(1,p.ramp));if(i<p.fUnits)a+=p.fKids*p.occF/100*f;else b+=p.kids*p.occ/100*f}}return {f:a,p:b,n:a+b}}
 function state(p,m,steady){
   var y=steady?0:Math.floor((m-1)/12);
   var gF=Math.pow(1+p.feeGrowth/100,y),gS=Math.pow(1+p.supGrowth/100,y),gW=Math.pow(1+p.wageGrowth/100,y),gC=Math.pow(1+p.costGrowth/100,y);
-  var open=0,cap=0;for(var i=0;i<p.units;i++){if(steady||m>=1+i*p.stagger){open++;cap+=p.kids}}
-  var n=kidsAt(p,m,steady),nPrev=steady?n:(m>1?kidsAt(p,m-1,false):0);
+  var T=p.fUnits+p.units,openF=0,openP=0,capF=0,capP=0;
+  for(var i=0;i<T;i++){if(steady||m>=1+i*p.stagger){if(i<p.fUnits){openF++;capF+=p.fKids}else{openP++;capP+=p.kids}}}
+  var open=openF+openP,cap=capF+capP;
+  var K=kidsAt(p,m,steady),n=K.n,nPrev=steady?n:(m>1?kidsAt(p,m-1,false).n:0);
   var div=p.vatOn?1+p.vatRate/100:1,om=p.openMonths/12,fm=p.feeMonths/12;
   var share=p.form==="nonprofit"?1:p.fpShare/100;
-  var r={n:n,cap:cap,open:open};
-  var capped=p.funded&&p.form==="nonprofit",feeT=capped?Math.min(p.fee*gF,Math.max(p.fee,p.feeCap)):p.fee*gF;
-  r.revFee=n*feeT*fm/div;
+  var r={n:n,nF:K.f,nP:K.p,cap:cap,capF:capF,capP:capP,open:open,openF:openF,openP:openP};
+  var feeTF=p.form==="nonprofit"?Math.min(p.feeF*gF,Math.max(p.feeF,p.feeCap)):p.feeF*gF;
+  r.revFeeF=K.f*feeTF*fm/div;
+  r.revFeeP=K.p*p.fee*gF*fm/div;
+  r.revFee=r.revFeeF+r.revFeeP;
   r.revMeal=n*p.mealDays*p.mealPrice*gF*om/div;
   var days=p.openMonths*DAYS_PER_MONTH;
-  r.supKids=Math.min(n*p.attend/100*days/228,cap);
-  r.revSup=p.funded?r.supKids*p.supportFull*gS*share/12:0;
+  r.supKids=Math.min(K.f*p.attend/100*days/228,capF);
+  r.revSup=r.supKids*p.supportFull*gS*share/12;
   var newKids=(steady?0:Math.max(0,n-nPrev))+n*p.turnover/100/12;
   r.revEnroll=newKids*p.enroll*gF/div;
   var potShare=p.form==="nonprofit"?1:p.potRefund/100;
-  r.revPot=p.funded?(paidCarersN(p,open)*potlek(p,p.carerClass)+(open>0?p.subFte*potlek(p,p.carerClass):0)+open*p.helpers*potlek(p,p.helperClass))*(1+p.szocho/100)*potShare:0;
+  /* Pótlék-visszatérítés csak a normatívás egységek dolgozóira; a helyettesből az arányos rész. */
+  var ownerF=p.ownerWorks&&openF>0?1:0;
+  r.revPot=openF>0?(Math.max(0,openF-ownerF)*potlek(p,p.carerClass)+p.subFte*openF/open*potlek(p,p.carerClass)+openF*p.fHelpers*potlek(p,p.helperClass))*(1+p.szocho/100)*potShare:0;
   r.rev=r.revFee+r.revMeal+r.revSup+r.revEnroll+r.revPot;
-  var paidCarers=Math.max(0,open-(p.ownerWorks?1:0));
+  var paidCarers=paidCarersN(p,open);
   r.wCarers=paidCarers*p.wageCarer*gW*(1+p.szocho/100);
-  r.wHelpers=open*p.helpers*p.wageHelper*gW*(1+p.szocho/100);
+  r.wHelpers=(openF*p.fHelpers+openP*p.helpers)*p.wageHelper*gW*(1+p.szocho/100);
   r.wSub=((open>0?p.subFte*p.wageCarer:0)+(open>=3?p.coord:0))*gW*(1+p.szocho/100);
   r.wOwner=(p.ownerWorks&&open>0)?p.ownerCost*gW:0;
   r.staff=r.wCarers+r.wHelpers+r.wSub+r.wOwner;
@@ -311,14 +325,17 @@ function state(p,m,steady){
   return r;
 }
 function paidCarersN(p,open){return Math.max(0,open-(p.ownerWorks?1:0))}
+/* A fedezeti számítás a fizetős helyek díját és kihasználtságát mozgatja, ha vannak fizetős egységek; különben a normatívás helyekét. */
+function beKeys(p){return p.units>0?{fee:"fee",occ:"occ",cap:"capP"}:{fee:"feeF",occ:"occF",cap:"capF"}}
 function steadyWith(p,o){var q={};for(var k in p)q[k]=p[k];for(var j in o)q[j]=o[j];return state(q,1,true)}
 function solve(f,lo,hi){if(f(lo)>=0)return 0;if(f(hi)<0)return Infinity;
   for(var i=0;i<60;i++){var m=(lo+hi)/2;if(f(m)>=0)hi=m;else lo=m}return hi}
 function startup(p){var s=0;STARTKEYS.forEach(function(k){s+=p[k]});return s}
 function run(p){
   var st=state(p,1,true);
-  var feeBE=solve(function(v){return steadyWith(p,{fee:v}).profit},0,5000000);
-  var occBE=solve(function(v){return steadyWith(p,{occ:v}).profit},0,100);
+  var bk=beKeys(p);
+  var feeBE=solve(function(v){var o={};o[bk.fee]=v;return steadyWith(p,o).profit},0,5000000);
+  var occBE=solve(function(v){var o={};o[bk.occ]=v;return steadyWith(p,o).profit},0,100);
   var H=+p.horizon,cum=-startup(p),pts=[cum],minC=cum,pay=null,years=[],yr=null;
   for(var m=1;m<=H;m++){
     var s=state(p,m,false);cum+=s.profit;pts.push(cum);if(cum<minC)minC=cum;
@@ -326,14 +343,16 @@ function run(p){
     if((m-1)%12===0){yr={y:(m-1)/12+1,rev:0,cost:0,profit:0,n:0};years.push(yr)}
     yr.rev+=s.rev;yr.cost+=s.cost;yr.profit+=s.profit;yr.n+=s.n/12;yr.end=cum;
   }
-  return {st:st,feeBE:feeBE,occBE:occBE,pts:pts,need:Math.max(0,-minC),pay:pay,years:years,start:startup(p),loss:st.profit<0};
+  return {st:st,bk:bk,feeBE:feeBE,occBE:occBE,pts:pts,need:Math.max(0,-minC),pay:pay,years:years,start:startup(p),loss:st.profit<0};
 }
 
 /* ---------- Állapot ---------- */
 var P=mk({}),active="a";
 var LS="bolcsode-kalkulator-v1",LSS="bolcsode-kalkulator-valtozatok-v1";
 function validOpt(k,v){var ok=false;GROUPS.forEach(function(g){g.f.forEach(function(f){if(f.k===k&&f.o)f.o.forEach(function(o){if(o[0]===v)ok=true})})});return ok}
-function clean(o){var p=mk({});if(o&&typeof o==="object")for(var k in DEF){if(k in o){var v=o[k];if(typeof DEF[k]==="number"){v=+v;if(isFinite(v))p[k]=v}else if(typeof v==="string"&&validOpt(k,v))p[k]=v}}
+function clean(o){var p=mk({});
+  if(o&&typeof o==="object"&&+o.funded===1&&!("fUnits" in o)){o=JSON.parse(JSON.stringify(o));o.fUnits=o.units!=null?o.units:DEF.units;o.fKids=o.kids!=null?o.kids:DEF.kids;o.fHelpers=o.helpers!=null?o.helpers:DEF.helpers;o.feeF=o.fee!=null?o.fee:DEF.feeF;o.occF=o.occ!=null?o.occ:DEF.occF;o.units=0}
+  if(o&&typeof o==="object")for(var k in DEF){if(k in o){var v=o[k];if(typeof DEF[k]==="number"){v=+v;if(isFinite(v))p[k]=v}else if(typeof v==="string"&&validOpt(k,v))p[k]=v}}
   GROUPS.forEach(function(g){g.f.forEach(function(f){if(f.min!=null)p[f.k]=Math.min(f.max,Math.max(f.min,p[f.k]))})});
   if([36,60,120].indexOf(+p.horizon)<0)p.horizon=60;return p}
 try{var sv=JSON.parse(localStorage.getItem(LS)||"null");if(sv&&sv.p){P=clean(sv.p);active=sv.active||""}}catch(e){}
@@ -376,13 +395,13 @@ function buildInputs(){
 function fill(skip){
   GROUPS.forEach(function(g){g.f.forEach(function(f){var inp=$("#i-"+f.k);
     if(f.t==="button"){var mc=minWage(P,P.carerClass),mh=minWage(P,P.helperClass);
-      $("#minInfo").textContent="Kötelező minimum most: nevelő "+ft(mc)+(P.funded?" (ebből pótlék "+ft(mc-baseWage(P.carerClass))+")":"")+", segítő "+ft(mh)+(P.funded?" (ebből pótlék "+ft(mh-baseWage(P.helperClass))+")":"")+". "+(P.funded?"Állami támogatással a bér fölött két ágazati pótlék kötelező, ezeket a Kincstár visszatéríti.":"Támogatás nélkül csak a minimálbér vagy a garantált bérminimum kötelező.");return}
+      $("#minInfo").textContent="Kötelező minimum most: nevelő "+ft(mc)+(isF(P)?" (ebből pótlék "+ft(mc-baseWage(P.carerClass))+")":"")+", segítő "+ft(mh)+(isF(P)?" (ebből pótlék "+ft(mh-baseWage(P.helperClass))+")":"")+". "+(isF(P)?"Normatívás egység mellett minden dolgozónak a támogatott bértábla jár; a két ágazati pótlékot a Kincstár csak a normatívás egységek dolgozói után téríti vissza. Állami támogatással a bér fölött két ágazati pótlék kötelező, ezeket a Kincstár visszatéríti.":"Támogatás nélkül csak a minimálbér vagy a garantált bérminimum kötelező.");return}
     if(f.t==="check")inp.checked=!!P[f.k];else if(f.k!==skip)inp.value=P[f.k];
     var rg=$("#r-"+f.k);if(rg)rg.value=P[f.k];
     if(f.net){if(skip!=="net-"+f.k)$("#net-"+f.k).value=Math.round(P[f.k]*NETR);
       $("#emp-"+f.k).textContent="Munkáltatói költség szochóval: "+ft(P[f.k]*(1+P.szocho/100))+" / hó"}})});
 }
-function changed(k,typing,src){if(k==="kids"&&P.kids>5&&P.helpers<1){P.helpers=1}active="";fill(typing?(src==="net"?"net-"+k:k):null);persist();render()}
+function changed(k,typing,src){if(k==="kids"&&P.kids>5&&P.helpers<1){P.helpers=1}if(k==="fKids"&&P.fKids>5&&P.fHelpers<1){P.fHelpers=1}active="";fill(typing?(src==="net"?"net-"+k:k):null);persist();render()}
 
 /* ---------- Megjelenítés ---------- */
 function kpi(l,v,s,c){var d=el("div",{"class":"kpi"});d.appendChild(el("small",null,l));d.appendChild(el("b",c?{"class":c}:null,v));if(s)d.appendChild(el("span",null,s));return d}
@@ -390,39 +409,44 @@ function render(){
   var R=run(P),st=R.st;
   document.querySelectorAll("#presets .chip").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.id===active?"true":"false")});
   $("#bResult").textContent=sgn(st.profit);$("#bResult").className=st.profit>=0?"pos":"neg";
-  $("#bFee").textContent=R.feeBE>0?ft(R.feeBE):"0 Ft";
+  $("#bFee").textContent=!isFinite(R.feeBE)?"nem érhető el":R.feeBE>0?ft(R.feeBE):"0 Ft";
   $("#bNeed").textContent=R.loss?"tartósan veszteséges":mft(R.need);$("#bNeed").className=R.loss?"neg":"";
   $("#startSum").textContent=ft(R.start);
   var k=$("#kpis");k.textContent="";
   k.appendChild(kpi("Havi eredmény",sgn(st.profit),"teljes felfutás után, 1. évi árakon",st.profit>=0?"pos":"neg"));
   k.appendChild(kpi("Éves eredmény",sgn(st.profit*12),"ugyanígy, egy évre"));
-  k.appendChild(kpi("Fedezeti díj",R.feeBE>0?ft(R.feeBE):"0 Ft","havonta gyerekenként, ezen a kihasználtságon"));
-  var ok=R.occBE>0&&R.occBE<=100;
-  k.appendChild(kpi("Fedezeti kihasználtság",ok?Math.ceil(R.occBE)+"%":(R.occBE<=0?"0%":"nem érhető el"),ok?"kb. "+(Math.round(R.occBE*st.cap/10)/10).toString().replace(".",",")+" gyerek a "+st.cap+" helyből":(R.occBE<=0?"már üresen is nyereséges":"ezen a díjon teli házzal sem")));
+  var where=R.bk.fee==="fee"?(P.fUnits>0?"a fizetős helyeken, a normatívás helyek mellett":"havonta gyerekenként, ezen a kihasználtságon"):"a normatívás helyeken";
+  k.appendChild(kpi("Fedezeti díj",!isFinite(R.feeBE)?"nem érhető el":R.feeBE>0?ft(R.feeBE):"0 Ft",(R.bk.fee==="fee"&&P.fUnits===0?"":"havonta gyerekenként, ")+where));
+  var ok=R.occBE>0&&R.occBE<=100,bc=st[R.bk.cap];
+  k.appendChild(kpi("Fedezeti kihasználtság",ok?Math.ceil(R.occBE)+"%":(R.occBE<=0?"0%":"nem érhető el"),ok?"kb. "+(Math.round(R.occBE*bc/10)/10).toString().replace(".",",")+" gyerek a "+bc+(P.fUnits>0&&P.units>0?" fizetős":"")+" helyből":(R.occBE<=0?"már üresen is nyereséges":"ezen a díjon teli házzal sem")));
   k.appendChild(R.loss?kpi("Forrásigény",mft(R.need)+"+",(+P.horizon/12)+" év alatt ennyi pénzt kellene betenni, és utána is havi "+mft(-st.profit)+" hiány marad","neg")
     :kpi("Induló forrásigény",mft(R.need),"beruházás és a felfutás veszteséges hónapjai együtt"));
   k.appendChild(kpi("Megtérülés",R.pay?R.pay+". hónap":"a számított időszakon túl",R.pay?"a göngyölített pénz eléri a nullát":"vagy egyáltalán nem"));
-  var div=P.vatOn?1+P.vatRate/100:1,parent=Math.max(0,P.fee+P.mealPrice*P.mealDays-P.parentSupport);
-  k.appendChild(kpi("A szülő nettó terhe",ft(parent),"díj és étkezés, a szülői támogatás után"));
+  var meal=P.mealPrice*P.mealDays,parP=Math.max(0,P.fee+meal-P.parentSupport),parF=Math.max(0,P.feeF+meal-P.parentSupport),mixed=P.fUnits>0&&P.units>0;
+  k.appendChild(kpi("A szülő nettó terhe",ft(P.units>0?parP:parF),mixed?"fizetős helyen; normatívás helyen "+ft(parF)+" (díj és étkezés, a szülői támogatás után)":"díj és étkezés, a szülői támogatás után"));
   k.appendChild(kpi("Bölcsőde bevétele gyerekenként",ft(st.n>0?st.rev/st.n:0),"havonta, áfa nélkül"));
   warns(R);plTable(st);yearTable(R);sens();chart(R);code();
 }
 function warns(R){
   var w=$("#warns");w.textContent="";function add(t,b){w.appendChild(el("div",b?{"class":"bad"}:null,t))}
-  if(P.kids>5&&P.helpers<1)add("Egységenként 5 főnél több gyerekhez minden egységbe segítő kell.",1);
-  if(P.units>=3)add("Három vagy több egység kötelezően hálózat: koordinátor, szervezeti és működési szabályzat és igazolt helyettes kell.");
-  if(P.units>=4)add("Négy egységnél a negyediknek saját konyha és fürdőszoba kell; a katasztrófavédelem legfeljebb három egységet ajánl egy rendeltetési egységben.");
+  var TU=P.fUnits+P.units;
+  if(TU===0)add("Nincs egyetlen egység sem: állíts be legalább egy fizetős vagy normatívás egységet.",1);
+  if(P.units>0&&P.kids>5&&P.helpers<1)add("Fizetős egységben 5 főnél több gyerekhez segítő kell.",1);
+  if(P.fUnits>0&&P.fKids>5&&P.fHelpers<1)add("Normatívás egységben 5 főnél több gyerekhez segítő kell.",1);
+  if(TU>=3)add("Három vagy több egység kötelezően hálózat: koordinátor, szervezeti és működési szabályzat és igazolt helyettes kell.");
+  if(TU>=4)add("Négy egységnél a negyediknek saját konyha és fürdőszoba kell; a katasztrófavédelem legfeljebb három egységet ajánl egy rendeltetési egységben.");
   if(P.subFte===0&&!P.ownerWorks)add("A fenntartónak igazolnia kell, hogy a nevelőknek van helyettese.",1);
-  if(P.funded&&P.form==="nonprofit"&&P.fee>P.feeCap)add("Támogatott nonprofit fenntartónál a díj legfeljebb "+ft(P.feeCap)+" lehet havonta.",1);
+  if(P.fUnits>0&&P.form==="nonprofit"&&P.feeF>P.feeCap)add("Támogatott nonprofit fenntartónál a normatívás helyek díja legfeljebb "+ft(P.feeCap)+" lehet havonta.",1);
+  if(P.fUnits>0&&P.units>0)add("Vegyes működés: a modell abból indul ki, hogy a fizetős egység külön bejegyzett szolgáltatás, ezért ott nincs díjplafon, és a pótlékot a Kincstár csak a normatívás egységek dolgozói után téríti vissza. Mindkét feltevést tanácsadóval ellenőrizd.");
   var mc=minWage(P,P.carerClass),mh=minWage(P,P.helperClass);
-  if(P.wageCarer<mc)add("A nevelő bére a kötelező minimum ("+ft(mc)+") alatt van"+(P.funded?": állami támogatással a garantált bérminimum fölött a két ágazati pótlék is kötelező.":"."),1);
+  if(P.wageCarer<mc)add("A nevelő bére a kötelező minimum ("+ft(mc)+") alatt van"+(isF(P)?": állami támogatással a garantált bérminimum fölött a két ágazati pótlék is kötelező.":"."),1);
   if(P.helpers>0&&P.wageHelper<mh)add("A segítő bére a kötelező minimum ("+ft(mh)+") alatt van.",1);
-  if(P.funded)add("Támogatás csak befogadott férőhelyre jár; 2026-ban új férőhelyre nem volt befogadható kapacitás.");
+  if(P.fUnits>0)add("Normatíva csak befogadott férőhelyre jár, legfeljebb "+(P.fUnits*P.fKids)+" gyerekre. 2026-ban új férőhelyre nem volt befogadható kapacitás, ezért ezek a helyek egy meglévő fenntartó átvételéből jöhetnek.");
   if(P.form==="forprofit"&&!P.vatOn&&R.st.rev*12>20000000)add("Forprofit fenntartónál 20 millió Ft éves bevétel felett a díj a törvény szövege szerint áfás. Adótanácsadóval ellenőrizendő.");
   if(P.openMonths<11)add("A nyári zárás legfeljebb 5 hét lehet.");
 }
 function plTable(s){
-  var n=s.n||1,rows=[["Gondozási díj",s.revFee],["Étkezési díj",s.revMeal],["Állami támogatás"+(s.revSup?" ("+s.supKids.toFixed(1).replace(".",",")+" ellátott fő)":""),s.revSup],["Beiratkozási díj",s.revEnroll],["Pótlék-visszatérítés (Kincstár)",s.revPot],["Bevétel összesen",s.rev,1],
+  var n=s.n||1,rows=[(s.revFeeF&&s.revFeeP)?["Gondozási díj, normatívás helyek",s.revFeeF]:["Gondozási díj",s.revFee],(s.revFeeF&&s.revFeeP)?["Gondozási díj, fizetős helyek",s.revFeeP]:["",0],["Étkezési díj",s.revMeal],["Állami támogatás"+(s.revSup?" ("+s.supKids.toFixed(1).replace(".",",")+" ellátott fő)":""),s.revSup],["Beiratkozási díj",s.revEnroll],["Pótlék-visszatérítés (Kincstár)",s.revPot],["Bevétel összesen",s.rev,1],
    ["Nevelők bére járulékkal",-s.wCarers],["Segítők bére járulékkal",-s.wHelpers],["Helyettes és koordinátor",-s.wSub],["Tulajdonos",-s.wOwner],["Ház és rezsi",-s.house],["Egyéb fix költség",-s.fixed],["Étkezés beszerzése",-s.meal],["Játék- és eszközpótlás",-s.toys],["Iparűzési adó",-s.hipa],["Tartalék",-s.res],["Költség összesen",-s.cost,1],["Eredmény",s.profit,2]];
   var tb=$("#pl tbody");tb.textContent="";
   rows.forEach(function(x){if(!x[2]&&Math.round(x[1])===0)return;var tr=el("tr",x[2]?{"class":"tot"}:null);tr.appendChild(el("td",null,x[0]));
@@ -436,13 +460,14 @@ function yearTable(R){
     [y.y+". év",y.n.toFixed(1).replace(".",","),mft(y.rev),mft(y.cost),sgn(y.profit),mft(y.end)].forEach(function(v,i){var c=i?"num":"";if(i===4)c+=y.profit>=0?" pos":" neg";if(i===5)c+=y.end>=0?" pos":" neg";tr.appendChild(el("td",{"class":c},v))});tb.appendChild(tr)});
 }
 function sens(){
-  var fees=[],base=Math.round(P.fee/10000)*10000;for(var i=-3;i<=3;i++){var f=base+i*20000;if(f>=0)fees.push(f)}
+  var bk=beKeys(P),FEE=P[bk.fee],OCC=P[bk.occ];
+  var fees=[],base=Math.round(FEE/10000)*10000;for(var i=-3;i<=3;i++){var f=base+i*20000;if(f>=0)fees.push(f)}
   var occs=[60,70,80,90,100],t=$("#sens");t.textContent="";
   var hr=el("tr");hr.appendChild(el("th",null,"Kihasználtság \\ díj"));fees.forEach(function(f){hr.appendChild(el("th",{"class":"num"},nf.format(f)))});
   var th=el("thead");th.appendChild(hr);t.appendChild(th);var tb=el("tbody");
-  var cf=fees.reduce(function(a,b){return Math.abs(b-P.fee)<Math.abs(a-P.fee)?b:a}),co=occs.reduce(function(a,b){return Math.abs(b-P.occ)<Math.abs(a-P.occ)?b:a});
+  var cf=fees.reduce(function(a,b){return Math.abs(b-FEE)<Math.abs(a-FEE)?b:a}),co=occs.reduce(function(a,b){return Math.abs(b-OCC)<Math.abs(a-OCC)?b:a});
   occs.forEach(function(o){var tr=el("tr");tr.appendChild(el("th",null,o+"%"));
-    fees.forEach(function(f){var v=steadyWith(P,{fee:f,occ:o}).profit;var c=(v>=0?"p":"n")+(f===cf&&o===co?" cur":"");
+    fees.forEach(function(f){var q={};q[bk.fee]=f;q[bk.occ]=o;var v=steadyWith(P,q).profit;var c=(v>=0?"p":"n")+(f===cf&&o===co?" cur":"");
       tr.appendChild(el("td",{"class":c},(v>=0?"+":"−")+(Math.abs(v)/1e6).toFixed(1).replace(".",",")+" M"))});tb.appendChild(tr)});
   t.appendChild(tb);
 }
@@ -469,7 +494,7 @@ function scRender(){
   var tb=$("#scTable tbody");tb.textContent="";$("#scEmpty").hidden=SC.length>0;$("#scTable").parentNode.hidden=SC.length===0;
   SC.forEach(function(sc,i){var p=clean(sc.p),R=run(p),tr=el("tr");
     tr.appendChild(el("td",null,sc.n));
-    [nf.format(R.st.cap),ft(p.fee),sgn(R.st.profit),ft(Math.max(0,R.feeBE)),mft(R.need),R.pay?R.pay+". hó":"–"].forEach(function(v,j){tr.appendChild(el("td",{"class":"num"+(j===2?(R.st.profit>=0?" pos":" neg"):"")},v))});
+    [nf.format(R.st.cap),p.fUnits>0&&p.units>0?nf.format(p.feeF)+" / "+ft(p.fee):ft(p.units>0?p.fee:p.feeF),sgn(R.st.profit),ft(Math.max(0,R.feeBE)),mft(R.need),R.pay?R.pay+". hó":"–"].forEach(function(v,j){tr.appendChild(el("td",{"class":"num"+(j===2?(R.st.profit>=0?" pos":" neg"):"")},v))});
     var td=el("td"),b1=el("button",{type:"button","class":"btn"},"Betöltés"),b2=el("button",{type:"button","class":"btn","aria-label":"Törlés: "+sc.n},"Törlés");
     b1.addEventListener("click",function(){P=clean(sc.p);active="";fill();persist();render();window.scrollTo({top:0})});
     b2.addEventListener("click",function(){SC.splice(i,1);saveSC();scRender()});
