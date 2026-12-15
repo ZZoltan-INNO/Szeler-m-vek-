@@ -50,7 +50,7 @@ Szempontok: rövid, kimondható, könnyen megjegyezhető; nem gyerekes; nem ütk
 
 | # | Név | Miért | Megjegyzés |
 |---|---|---|---|
-| 1 | **Kishajó Családi Bölcsőde** | Győr a folyók városa; a hajó biztonságot és közös utat jelent | a prototípus ezt használja munkanévként |
+| 1 | **Kishajó Családi Bölcsőde** | Győr a folyók városa; a hajó biztonságot és közös utat jelent | első munkanév, elvetve |
 | 2 | **Mákszem Családi Bölcsőde** | „kicsi, mint a mákszem”; magyaros, meleg, nem becézgető | |
 | 3 | **Fészek Családi Bölcsőde** | otthon, biztonság, kis közösség | máshol az országban lehet hasonló nevű intézmény |
 | 4 | **Kavics Családi Bölcsőde** | egyszerű, természetes, a folyópartra utal | |
@@ -72,5 +72,5 @@ A felhasználó az első ötöt elvetette, és tíz újabbat kért: Kis Kikötő
 
 ## Nyitott döntések
 
-- Végső név: Babszem, Gombolyag vagy Bukfenc.
-- Logó: a ház- vagy hajómotívum egyszerűsített változata a névhez igazítva (a név kiválasztása után).
+- ~~Végső név~~ **Eldöntve (2026-12-15): Babszem Családi Bölcsőde.** A honlap és a logóvázlat ezt használja. Még ellenőrizni: országos SZÁP-nyilvántartás, cégnév, védjegy (SZTNH), .hu domain, Facebook/Instagram-név.
+- Logó: a babvázlat (sötét bab zöld hajtással) grafikusi finomítása.

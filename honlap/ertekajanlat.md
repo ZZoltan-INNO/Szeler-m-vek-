@@ -1,6 +1,6 @@
 # Értékajánlat és célcsoport – győri családi bölcsőde
 
-*Munkaanyag, 2026-12-15. A bölcsőde neve még nincs eldöntve, a honlapon munkanév szerepel. Döntések eddig: a honlap csak „Győr”-t nevez meg (városrészt nem), a nyitás „2027 tavaszán”, a nyitva tartás és a felvételi életkor egyelőre helykitöltő.*
+*Munkaanyag, 2026-12-15. A bölcsőde neve: **Babszem Családi Bölcsőde** (a jogi és domain-ellenőrzés még hátravan). Döntések eddig: a honlap csak „Győr”-t nevez meg (városrészt nem), a nyitás „2027 tavaszán”, a nyitva tartás és a felvételi életkor egyelőre helykitöltő.*
 
 ## Egy mondatban
 

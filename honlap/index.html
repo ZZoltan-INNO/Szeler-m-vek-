@@ -1,5 +1,5 @@
-<title>Kishajó Családi Bölcsőde</title>
-<meta name="claude:search" content="Egy győri családi bölcsőde honlapjának prototípusa: két 8 fős csoport, napirend, beszoktatás, nevelők, gyakori kérdések, előjelentkezési űrlap és karrier aloldal. Meleg barack és mély kékeszöld színek, illusztrált ház kerttel. Landing page, bölcsőde weboldal.">
+<title>Babszem Családi Bölcsőde</title>
+<meta name="claude:search" content="A Babszem győri családi bölcsőde honlapjának prototípusa: két 8 fős csoport, napirend, beszoktatás, nevelők, gyakori kérdések, előjelentkezési űrlap és karrier aloldal. Meleg barack és mély kékeszöld színek, illusztrált ház kerttel. Landing page, bölcsőde weboldal.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -61,6 +61,7 @@ nav a.cta{background:var(--acc);color:#fff}
 .card{background:var(--soft);border-radius:16px;padding:22px}
 .card p:last-child{margin-bottom:0}
 .ph2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.team{grid-template-columns:minmax(0,1fr)}}
 .soft{background:var(--soft)}
 .field{background:var(--field)}
 
@@ -113,9 +114,9 @@ html{scroll-padding-top:120px}
 
 <header>
   <div class="hbar">
-    <a class="logo" href="#" aria-label="Kishajó Családi Bölcsőde, kezdőlap">
-      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--field)"/><path d="M8 23h24l-4 7H12z" fill="var(--deep)"/><path d="M20 8v14h-9z" fill="var(--acc)"/><path d="M21.5 11v11h7z" fill="var(--deep)" opacity=".55"/></svg>
-      <span>Kishajó<small>Családi Bölcsőde · Győr</small></span>
+    <a class="logo" href="#" aria-label="Babszem Családi Bölcsőde, kezdőlap">
+      <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="var(--field)"/><path d="M58 52 C56 38 64 28 76 26 C76 38 68 48 58 52z" fill="#4f8a70"/><path d="M58 54 C56 44 50 38 40 38 C42 48 48 54 58 54z" fill="#4f8a70" opacity=".7"/><path d="M24 74 C24 60 38 54 50 60 C58 64 66 62 74 56 C88 48 98 62 94 76 C90 90 74 96 58 94 C38 92 24 88 24 74z" fill="var(--deep)"/><path d="M52 66 C56 70 62 70 66 66" stroke="var(--field)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>
+      <span>Babszem<small>Családi Bölcsőde · Győr</small></span>
     </a>
     <nav aria-label="Fő navigáció" id="nav">
       <a href="#miert">Miért mi</a>
@@ -247,7 +248,7 @@ html{scroll-padding-top:120px}
         <p class="mute">A nevelők bemutatkozása, fotója és végzettsége a csapat felállása után kerül ide.</p>
         <a class="btn s" href="#karrier" data-route>Csatlakozna hozzánk?</a>
       </div>
-      <div class="ph2">
+      <div class="ph2 team">
         <div class="card"><div class="ph" style="aspect-ratio:1">Fotó helye:<br>kisgyermeknevelő, 1. csoport</div><h3 style="margin-top:14px">Kisgyermeknevelő</h3><p class="mute">1. csoport · bemutatkozás hamarosan</p></div>
         <div class="card"><div class="ph" style="aspect-ratio:1">Fotó helye:<br>kisgyermeknevelő, 2. csoport</div><h3 style="margin-top:14px">Kisgyermeknevelő</h3><p class="mute">2. csoport · bemutatkozás hamarosan</p></div>
       </div>
@@ -339,7 +340,7 @@ html{scroll-padding-top:120px}
   <div class="wrap grid2">
     <div>
       <h2>Kapcsolat</h2>
-      <p>Kishajó Családi Bölcsőde<br>Győr · a pontos címet hamarosan közöljük</p>
+      <p>Babszem Családi Bölcsőde<br>Győr · a pontos címet hamarosan közöljük</p>
       <p class="mute">E-mail és telefonszám: az élesítéskor kerül ide. Addig kérjük, használja az előjelentkezési űrlapot.</p>
     </div>
     <div id="adatkezeles">
@@ -348,7 +349,7 @@ html{scroll-padding-top:120px}
       <p><a href="#karrier" data-route>Karrier</a> · <a href="#elojelentkezes">Előjelentkezés</a> · <a href="#gyik">GYIK</a></p>
     </div>
   </div>
-  <div class="wrap small">A „Kishajó” munkanév. Ez a honlap prototípusa; a fotók és egyes adatok helykitöltők.</div>
+  <div class="wrap small">Ez a honlap prototípusa; a fotók és egyes adatok helykitöltők.</div>
 </footer>
 
 <script>
