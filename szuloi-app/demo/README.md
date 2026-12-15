@@ -12,7 +12,7 @@ Kipróbálható app **kitalált adatokkal**, szerver nélkül. Ugyanaz a kód fu
 |---|---|
 | `www/index.html` | az app (HTML + CSS + JS egy fájlban), a prototípus (`honlap/app.html`) telefonra szabott változata |
 | `www/manifest.webmanifest`, `www/sw.js`, `www/icons/` | telepíthető webapp (PWA): ikon, offline gyorsítótár |
-| `scripts/copy-fonts.mjs` | a Fraunces és Figtree betűket helyben szolgálja ki (nem a Google Fonts-ról) |
+| `scripts/copy-fonts.mjs` | a Fraunces és Figtree betűket (OFL licenc) a `www/fonts/` mappába másolja, hogy helyben legyenek kiszolgálva, ne a Google Fonts-ról |
 | `scripts/build-web.mjs` | a claude.ai-n közzétehető webes változat (`dist-web/`) |
 | `android/` | Capacitor által generált Android-projekt |
 | `assets/` | az ikon és az indítóképernyő forrásképei |
@@ -32,3 +32,11 @@ A debug APK nem áruházi kiadás: közvetlenül telepíthető, a telefon „ism
 ## iPhone
 
 Natív iPhone-buildhez Mac (Xcode) és Apple-fejlesztői fiók kell (`npx cap add ios`). Addig a webes változat Safariban kipróbálható.
+
+## Honlapként (bárki megnyithatja, telepítés nélkül)
+
+A `www/` mappa önmagában egy statikus weboldal, bármely tárhelyre feltölthető. Cloudflare Pages-en:
+- **Feltöltéssel:** Workers & Pages → Create → Pages → Upload assets → a `www` mappa tartalma (vagy zip-je).
+- **A repóból, automatikus frissítéssel:** Workers & Pages → Create → Pages → Connect to Git → ez a repó; production branch `szuloi-app`, build command üres, build output directory `szuloi-app/demo/www`.
+
+Az oldal `noindex`, így a keresők nem veszik fel. Minden adat kitalált.
