@@ -256,9 +256,65 @@ footer a{color:var(--on2);text-decoration:none}
 footer a:hover{color:var(--on)}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--on2);margin-top:56px;padding-top:20px;border-top:1px solid rgb(255 255 255/.12)}
+
+/* hand-drawn ink */
+.ink :is(path,rect,circle,ellipse):not(.nl):not([stroke]){stroke:#2b3a40;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.ink .eye{stroke:none}
+.doodle{position:absolute;pointer-events:none;z-index:0;opacity:.95}
+.band{overflow-x:clip}
+.doodle svg{width:100%;height:100%;display:block}
+.band>.wrap{z-index:1}
+@media(max-width:700px){.doodle{width:22px!important;height:22px!important}}
+.area .ic{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.area:hover .ic{transform:rotate(-7deg) scale(1.08)}
+.area,.room .art,.person .art,.feat .art{transition:transform .35s ease,box-shadow .35s ease}
+.area:hover,.room:hover .art,.person:hover .art{transform:translateY(-6px)}
+@media(prefers-reduced-motion:no-preference){
+.ink .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.sunrays{transform-box:view-box;transform-origin:640px 74px;animation:spin 32s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cl1{animation:drift 26s ease-in-out infinite alternate}.cl2{animation:drift 34s ease-in-out infinite alternate-reverse}.cl3{animation:drift 21s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(70px)}}
+.bd1{animation:fly1 24s linear infinite}.bd2{animation:fly2 24s linear infinite;animation-delay:-10s}
+@keyframes fly1{0%{transform:translate(-60px,160px)}50%{transform:translate(440px,96px)}100%{transform:translate(980px,150px)}}
+@keyframes fly2{0%{transform:translate(-60px,80px) scale(.8)}50%{transform:translate(420px,130px) scale(.8)}100%{transform:translate(980px,60px) scale(.8)}}
+.bw{transform-box:fill-box;transform-origin:center;animation:flap .45s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(-.5)}}
+.smoke circle{transform-box:fill-box;transform-origin:center;animation:puff 4.5s ease-out infinite;opacity:0}
+.smoke circle:nth-child(2){animation-delay:1.5s}.smoke circle:nth-child(3){animation-delay:3s}
+@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:.95}100%{transform:translate(26px,-96px) scale(2.3);opacity:0}}
+.swing{transform-box:view-box;transform-origin:739px 300px;animation:sw 3.6s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-10deg)}}
+.mobile{transform-box:view-box;transform-origin:500px 324px;animation:sw2 5s ease-in-out infinite}
+@keyframes sw2{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+.waver{transform-box:fill-box;transform-origin:100% 100%;animation:wv 1.3s ease-in-out infinite}
+@keyframes wv{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(20deg)}}
+.bf1{animation:bfa 17s ease-in-out infinite}.bf2{animation:bfb 19s ease-in-out infinite}.bf3{animation:bfc 13s ease-in-out infinite}
+@keyframes bfa{0%,100%{transform:translate(170px,480px) rotate(-10deg)}25%{transform:translate(260px,410px) rotate(12deg)}50%{transform:translate(110px,370px) rotate(-6deg)}75%{transform:translate(60px,450px) rotate(8deg)}}
+@keyframes bfb{0%,100%{transform:translate(640px,470px)}30%{transform:translate(700px,390px) rotate(14deg)}60%{transform:translate(860px,440px) rotate(-10deg)}80%{transform:translate(720px,500px)}}
+@keyframes bfc{0%,100%{transform:translate(330px,120px)}35%{transform:translate(400px,70px) rotate(12deg)}70%{transform:translate(270px,90px) rotate(-10deg)}}
+.bwing{transform-box:fill-box;transform-origin:center;animation:bwf .22s ease-in-out infinite alternate}
+@keyframes bwf{to{transform:scaleX(.3)}}
+.hearts path{transform-box:fill-box;transform-origin:center;animation:hf 4s ease-in-out infinite}
+.hearts .h1{animation-delay:-1.3s}.hearts .h2{animation-delay:-2.6s}
+@keyframes hf{0%,100%{transform:translateY(0) scale(1);opacity:1}50%{transform:translateY(-16px) scale(1.12);opacity:.7}}
+.zzz text{animation:zz 3s ease-in-out infinite}.zzz text:nth-child(2){animation-delay:.6s}.zzz text:nth-child(3){animation-delay:1.2s}
+@keyframes zz{0%,100%{opacity:.2;transform:translateY(4px)}50%{opacity:1;transform:translateY(-6px)}}
+.fl0{animation:fl 6s ease-in-out infinite}.fl1{animation:fl 7.5s ease-in-out infinite reverse}.fl2{animation:spinS 16s linear infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(10deg)}}
+@keyframes spinS{to{transform:rotate(360deg)}}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="9"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .4"/></feComponentTransfer></filter>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#2b3a40" stroke-width="1.3" opacity=".35"/></pattern>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.7" fill="#e7c4a8"/></pattern>
+<pattern id="tiles" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 14a12 12 0 0 1 24 0" fill="none" stroke="#0a3945" stroke-width="2.2"/></pattern>
+</defs></svg>
 <header>
   <div class="hbar">
     <a class="mark" href="#" aria-label="Babszem Családi Bölcsőde, kezdőlap">
@@ -328,7 +384,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     <div class="wrap prin">
       <div>
         <h2>Amire a <em>szakmai munkánk</em> épül</h2>
-        <p class="big" style="color:var(--on2)">Munkánk A bölcsődei nevelés-gondozás országos alapprogramjára és a magyar bölcsődei gyakorlat évtizedek alatt kiforrott elveire épül.</p>
+        <p class="big" style="color:var(--on2)">Munkánk a bölcsődei nevelés-gondozás országos alapprogramjára és a magyar bölcsődei gyakorlat évtizedek alatt kiforrott elveire épül.</p>
         <ul class="plist" id="plist"></ul>
       </div>
       <div class="frame" id="prinArt"></div>
@@ -525,84 +581,163 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const T='#0f4c5c',TD='#0a3945',P='#ffd2b8',R='#e4572e',O='#ff8a5c',Y='#ffc85c',G='#3f9a72',GL='#86c9a8',GD='#2f6f53',W='#fffaf5';
-const SK=['#f2c7a5','#d9a07a','#a8714f','#f6d5bd','#7b4e35'];
-const HR=['#5a3b28','#2b1d16','#c98a3c','#7a4a2a','#1d1d1d'];
-
-/* little person: x,y = feet center; s = scale */
-function kid(x,y,s,i,shirt,pose){
-  const sk=SK[i%5],hr=HR[i%5];
-  const sit=pose==='sit';
-  const bodyH=sit?22:30;
+/* ===== hand-drawn illustration kit ===== */
+const T='#0f4c5c',TD='#0a3945',P='#ffd2b8',R='#e4572e',O='#ff8a5c',Y='#ffc85c',G='#3f9a72',GL='#86c9a8',GD='#2f6f53',W='#fffaf5',SKY='#7cc3d6',LIL='#b9a3e8',WOOD='#d9b38c',WOODD='#b98d66';
+const SK=['#f6d2b6','#e3ab84','#b47a55','#f3c9a8','#8a5a3c'];
+const HR=['#6b4226','#2b1d16','#d9a046','#8a4b2a','#1e1a18'];
+const rough=(x)=>`<g filter="url(#rough)">${x}</g>`;
+const paper=(w,h)=>`<rect class="nl" width="${w}" height="${h}" filter="url(#paper)" opacity=".35" style="mix-blend-mode:multiply"/>`;
+let bl=0;
+function face(cy,sk,big){
+  const d=(bl++%7)*0.7;
+  return `<circle cx="0" cy="${cy}" r="${big?19:15}" fill="${sk}"/>
+  <ellipse class="eye nl" cx="${big?-6.5:-5}" cy="${cy-1}" rx="2" ry="2.4" fill="#1d1d1d" style="animation-delay:${d}s"/>
+  <ellipse class="eye nl" cx="${big?6.5:5}" cy="${cy-1}" rx="2" ry="2.4" fill="#1d1d1d" style="animation-delay:${d}s"/>
+  <circle class="nl" cx="${big?-11:-9}" cy="${cy+5}" r="3.4" fill="#ff8f80" opacity=".45"/><circle class="nl" cx="${big?11:9}" cy="${cy+5}" r="3.4" fill="#ff8f80" opacity=".45"/>
+  <path class="nl" d="M-4 ${cy+6} Q0 ${cy+10} 4 ${cy+6}" stroke="#7a3b2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+}
+function hair(i,cy,hr,r){
+  r=r||15;
+  const cap=`<path d="M${-r} ${cy-2} A${r} ${r} 0 0 1 ${r} ${cy-2} Q${r*.35} ${cy-r*.55} ${-r} ${cy-2}Z" fill="${hr}"/>`;
+  if(i%4===1)return cap+`<circle cx="${-r-3}" cy="${cy+2}" r="6" fill="${hr}"/><circle cx="${r+3}" cy="${cy+2}" r="6" fill="${hr}"/><circle class="nl" cx="${-r+1}" cy="${cy-3}" r="2" fill="${R}"/><circle class="nl" cx="${r-1}" cy="${cy-3}" r="2" fill="${R}"/>`;
+  if(i%4===2)return [-12,-6,0,6,12].map((x,k)=>`<circle cx="${x*r/15}" cy="${cy-r*.75+Math.abs(x)*.4}" r="${6.5*r/15}" fill="${hr}"/>`).join('');
+  if(i%4===3)return cap+`<circle cx="0" cy="${cy-r-4}" r="7" fill="${hr}"/>`;
+  return cap+`<path d="M${-r*.2} ${cy-r} q4 -6 8 -2" stroke="${hr}" stroke-width="3" fill="none"/>`;
+}
+/* child: x,y = floor point under the child */
+function kid(x,y,s,i,shirt,o={}){
+  const sk=SK[i%5],hr=HR[i%5],sit=o.sit;
+  const legs=sit?`<path d="M-12 -4h26" stroke="${o.pants||TD}" stroke-width="9" stroke-linecap="round"/><circle cx="16" cy="-4" r="4.5" fill="${R}"/><circle cx="-14" cy="-4" r="4.5" fill="${R}"/>`
+               :`<rect x="-9" y="-20" width="7.5" height="19" rx="3" fill="${o.pants||TD}"/><rect x="1.5" y="-20" width="7.5" height="19" rx="3" fill="${o.pants||TD}"/><ellipse cx="-5" cy="-1" rx="6" ry="3.5" fill="${R}"/><ellipse cx="5" cy="-1" rx="6" ry="3.5" fill="${R}"/>`;
+  const by=sit?-8:-20, top=by-28;
+  const armL=o.wave?`<g class="waver"><path d="M-12 ${top+8} L-24 ${top-8}" stroke="${shirt}" stroke-width="7" stroke-linecap="round"/><circle cx="-25" cy="${top-10}" r="4.2" fill="${sk}"/></g>`
+           :`<path d="M-12 ${top+8} Q-20 ${top+18} -12 ${top+24}" stroke="${shirt}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-11" cy="${top+25}" r="3.8" fill="${sk}"/>`;
+  const armR=o.reach?`<path d="M12 ${top+8} Q24 ${top+10} 28 ${top+16}" stroke="${shirt}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="29" cy="${top+17}" r="3.8" fill="${sk}"/>`
+           :`<path d="M12 ${top+8} Q20 ${top+18} 12 ${top+24}" stroke="${shirt}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="11" cy="${top+25}" r="3.8" fill="${sk}"/>`;
+  const stripes=o.stripe?`<path class="nl" d="M-12 ${top+12}h24M-13 ${top+19}h26" stroke="#fff" stroke-width="2.5" opacity=".7"/>`:'';
+  return `<g transform="translate(${x} ${y}) scale(${s})">${legs}
+  <path d="M-14 ${by} Q-15 ${top} 0 ${top} Q15 ${top} 14 ${by} Z" fill="${shirt}"/>${stripes}${armL}${armR}
+  <g>${face(top-15,sk)}${hair(i,top-15,hr)}</g></g>`;
+}
+function adult(x,y,s,i,top,o={}){
+  const sk=SK[i%5],hr=HR[(i+2)%5];
+  const book=o.book?`<g transform="translate(0 -60)"><path d="M-26 -6 L0 0 L26 -6 L26 16 L0 22 L-26 16Z" fill="#fff"/><path d="M0 0V22" stroke="#2b3a40" stroke-width="1.5"/><path class="nl" d="M-20 2l14 3M-20 8l14 3M6 5l14-3M6 11l14-3" stroke="#9aa8ad" stroke-width="1.5"/><rect x="-28" y="-8" width="56" height="4" rx="2" fill="${R}" transform="rotate(0)"/></g>`:'';
+  const hairS=o.bun?`<circle cx="0" cy="-122" r="10" fill="${hr}"/>`:`<path d="M-20 -100 Q-24 -74 -16 -66 Q-16 -88 0 -92 Q16 -88 16 -66 Q24 -74 20 -100Z" fill="${hr}"/>`;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-  ${sit?`<ellipse cx="0" cy="-4" rx="17" ry="7" fill="${shirt}" opacity=".85"/>`:`<rect x="-9" y="-16" width="7" height="16" rx="3" fill="${TD}"/><rect x="2" y="-16" width="7" height="16" rx="3" fill="${TD}"/>`}
-  <path d="M-14 ${-12-(sit?0:4)} Q-14 ${-12-bodyH-(sit?0:4)} 0 ${-14-bodyH-(sit?0:4)} Q14 ${-12-bodyH-(sit?0:4)} 14 ${-12-(sit?0:4)} Z" fill="${shirt}"/>
-  <circle cx="0" cy="${-30-bodyH-(sit?0:4)}" r="15" fill="${sk}"/>
-  <path d="M-15 ${-32-bodyH-(sit?0:4)} A15 15 0 0 1 15 ${-32-bodyH-(sit?0:4)} Q4 ${-40-bodyH-(sit?0:4)} -15 ${-32-bodyH-(sit?0:4)}Z" fill="${hr}"/>
-  <circle cx="-5" cy="${-29-bodyH-(sit?0:4)}" r="1.8" fill="#1a1a1a"/><circle cx="5" cy="${-29-bodyH-(sit?0:4)}" r="1.8" fill="#1a1a1a"/>
-  <path d="M-4 ${-23-bodyH-(sit?0:4)} Q0 ${-20-bodyH-(sit?0:4)} 4 ${-23-bodyH-(sit?0:4)}" stroke="#7a3b2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  <circle cx="-9" cy="${-25-bodyH-(sit?0:4)}" r="3" fill="#ff9b8a" opacity=".5"/><circle cx="9" cy="${-25-bodyH-(sit?0:4)}" r="3" fill="#ff9b8a" opacity=".5"/>
+  <path d="M-30 -2 Q-30 -16 -14 -16 H14 Q30 -16 30 -2Z" fill="${TD}"/>
+  <path d="M-24 -14 Q-26 -74 0 -78 Q26 -74 24 -14Z" fill="${top}"/>
+  <path class="nl" d="M-6 -76 L0 -62 L6 -76" fill="#fff" opacity=".85"/>
+  ${o.necklace?`<path class="nl" d="M-8 -74 Q0 -62 8 -74" stroke="${Y}" stroke-width="2" fill="none"/><circle class="nl" cx="0" cy="-64" r="2.5" fill="${Y}"/>`:''}
+  <path d="M-22 -60 Q-34 -40 -22 -34" stroke="${top}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M22 -60 Q34 -40 22 -34" stroke="${top}" stroke-width="10" fill="none" stroke-linecap="round"/>
+  ${book}
+  ${hairS}${face(-96,sk,true)}<path d="M-20 -100 A20 20 0 0 1 20 -100 Q4 -110 -20 -100Z" fill="${hr}"/>
+  ${o.glasses?`<g class="nl" fill="none" stroke="#2b3a40" stroke-width="1.8"><circle cx="-7" cy="-97" r="5.5"/><circle cx="7" cy="-97" r="5.5"/><path d="M-1.5 -97h3"/></g>`:''}
   </g>`;
 }
-function adult(x,y,s,i,top){
-  const sk=SK[i%5],hr=HR[(i+2)%5];
-  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-6" rx="30" ry="9" fill="${TD}"/><path d="M-22 -10 Q-24 -70 0 -74 Q24 -70 22 -10Z" fill="${top}"/><circle cx="0" cy="-92" r="19" fill="${sk}"/><path d="M-20 -94 A20 20 0 0 1 20 -94 Q22 -70 14 -66 Q16 -86 0 -88 Q-16 -86 -14 -66 Q-22 -70 -20 -94Z" fill="${hr}"/><circle cx="-6" cy="-92" r="2" fill="#1a1a1a"/><circle cx="6" cy="-92" r="2" fill="#1a1a1a"/><path d="M-5 -84 Q0 -80 5 -84" stroke="#7a3b2a" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`;
-}
+const flower=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 0v-14" stroke="${GD}" stroke-width="2"/><path d="M0 -6q-6 -2 -7 -7q6 0 7 5" fill="${GL}"/>${[0,72,144,216,288].map(a=>`<circle cx="${Math.cos(a*Math.PI/180)*4.5}" cy="${-17+Math.sin(a*Math.PI/180)*4.5}" r="3.4" fill="${c}"/>`).join('')}<circle cx="0" cy="-17" r="2.4" fill="${Y}"/></g>`;
+const tuft=(x,y)=>`<path class="nl" d="M${x} ${y}q2 -9 4 0q2 -11 4 0q2 -8 4 0" stroke="${GD}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+const butterfly=(c,cls)=>`<g class="${cls}"><g class="bwing"><path d="M0 0C-10 -14 -20 -6 -14 2C-20 8 -10 14 0 2" fill="${c}"/><path d="M0 0C10 -14 20 -6 14 2C20 8 10 14 0 2" fill="${c}"/></g><path d="M0 -6v12" stroke="#2b3a40" stroke-width="2.2" stroke-linecap="round"/></g>`;
+const bird=(cls)=>`<g class="${cls}"><path class="bw" d="M-12 0q6 -8 12 0q6 -8 12 0" stroke="#2b3a40" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>`;
+const cloud=(cls,x,y,s)=>`<g class="${cls}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 20 Q-70 -6 -40 -8 Q-34 -34 -6 -28 Q10 -48 34 -30 Q62 -34 60 -6 Q80 4 62 20Z" fill="#fff"/><path class="nl" d="M-40 6 q10 -6 20 0" stroke="#d6e8ec" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>`;
 
-/* hero scene */
-$('sceneHost').innerHTML=`<svg class="scene" viewBox="0 0 800 640" role="img" aria-label="Illusztráció: félbevágott családi ház két csoportszobával, ahol gyermekek játszanak, festenek és egy nevelő mesét olvas; mellette kert hintával, homokozóval és fával">
-<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7ef"/><stop offset="1" stop-color="#ffe9da"/></linearGradient><linearGradient id="hs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1faf9"/><stop offset="1" stop-color="#e0f1ef"/></linearGradient></defs>
-<circle cx="650" cy="110" r="92" fill="${Y}" opacity=".25"/><circle cx="650" cy="110" r="56" fill="${Y}"/>
-<g class="cloud" fill="#fff" opacity=".95"><circle cx="120" cy="90" r="26"/><circle cx="150" cy="78" r="32"/><circle cx="186" cy="92" r="24"/><rect x="96" y="92" width="112" height="24" rx="12"/></g>
-<g class="cloud" fill="#fff" opacity=".8"><circle cx="470" cy="60" r="18"/><circle cx="492" cy="52" r="22"/><circle cx="516" cy="62" r="16"/><rect x="452" y="62" width="80" height="16" rx="8"/></g>
-<path d="M548 70q8-8 16 0q8-8 16 0" stroke="${T}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M590 40q6-6 12 0q6-6 12 0" stroke="${T}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-<ellipse cx="470" cy="455" rx="330" ry="78" fill="#b9dccf"/>
-<ellipse cx="400" cy="548" rx="392" ry="86" fill="#8fc7a8"/>
-<ellipse cx="400" cy="586" rx="340" ry="44" fill="#6fae8a"/>
-<ellipse cx="350" cy="528" rx="240" ry="14" fill="#4f8f6e" opacity=".45"/>
-<!-- house -->
-<rect x="150" y="270" width="400" height="255" fill="${T}"/>
-<rect x="164" y="290" width="181" height="222" fill="url(#hs)"/>
-<rect x="355" y="290" width="181" height="222" fill="url(#hs2)"/>
-<rect x="164" y="496" width="372" height="16" fill="#e8c9a8"/>
-<path d="M120 282 350 128 580 282Z" fill="${T}"/><path d="M350 128 580 282H534L350 160Z" fill="${TD}"/>
-<rect x="470" y="150" width="34" height="70" fill="${TD}"/><rect x="464" y="142" width="46" height="12" rx="3" fill="${T}"/>
-<circle cx="350" cy="224" r="30" fill="#fff7ef"/><path d="M350 212c-2-12 4-20 16-22 1 12-6 20-16 22Z" fill="${G}"/><path d="M330 232c0-8 10-12 18-8 5 3 10 2 14-2 8-6 18 2 15 10s-12 12-24 11c-12-1-23-3-23-11Z" fill="${O}"/>
+/* ---------- HERO ---------- */
+const books=(x,y)=>{let s='',cx=x;[[R,24],[Y,20],[T,26],[GL,22],[LIL,18],[O,24]].forEach(([c,h],k)=>{s+=`<rect x="${cx}" y="${y-h}" width="7" height="${h}" fill="${c}"/>`;cx+=7.5});return s};
+const heroStatic=`
+<g class="nl">
+<path d="M40 440 Q120 360 240 392 T470 380 T720 360 Q884 368 872 446 Q600 480 450 480 Q200 480 40 440Z" fill="#cfe6dc"/>
+<g transform="translate(120 360)"><rect x="-5" y="-60" width="10" height="60" fill="#b8d4cb"/><path d="M-12 -60h24l-12 -26z" fill="#b8d4cb"/><circle cx="0" cy="-94" r="5" fill="#b8d4cb"/><rect x="-22" y="-30" width="44" height="30" fill="#b8d4cb"/></g>
+${[[60,402,16],[200,394,13],[640,372,15],[700,378,11],[860,376,14]].map(([x,y,r])=>`<rect x="${x-2}" y="${y}" width="4" height="14" fill="#a9c9bd"/><circle cx="${x}" cy="${y-r+4}" r="${r}" fill="#a9c9bd"/>`).join('')}
+</g>
+<path d="M10 560 Q40 470 220 480 Q450 460 680 476 Q880 470 890 560 Q880 640 450 650 Q20 640 10 560Z" fill="#9fd1b1"/>
+<path d="M30 590 Q60 548 300 556 Q560 548 860 556 Q880 616 450 630 Q40 624 30 590Z" fill="#7cbb93"/>
+<path class="nl" d="M30 590 Q60 548 300 556 Q560 548 860 556 Q880 616 450 630 Q40 624 30 590Z" fill="url(#hatch)" opacity=".5"/>
+${[ [380,612],[410,600],[440,590] ].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="6" fill="#e9dccb"/>`).join('')}
+<!-- house body -->
+<rect x="190" y="296" width="420" height="266" fill="${T}"/>
+<rect x="206" y="316" width="189" height="232" fill="#fff6ee"/>
+<rect x="405" y="316" width="189" height="232" fill="#eef7f6"/>
+<rect class="nl" x="206" y="316" width="189" height="232" fill="url(#dots)" opacity=".5"/>
+<rect x="206" y="530" width="388" height="18" fill="${WOOD}"/>
+<path class="nl" d="M240 530v18M290 530v18M340 530v18M440 530v18M490 530v18M540 530v18" stroke="${WOODD}" stroke-width="1.6"/>
+<!-- roof -->
+<path d="M160 312 L400 136 L640 312Z" fill="${T}"/>
+<path class="nl" d="M160 312 L400 136 L640 312Z" fill="url(#tiles)"/>
+<path d="M400 136 L640 312 H592 L400 170Z" fill="${TD}" opacity=".55"/>
+<rect x="498" y="158" width="38" height="78" fill="#b4543a"/>
+<path class="nl" d="M498 172h38M498 188h38M498 204h38M498 220h38M516 158v14M508 172v16M524 188v16M516 204v16" stroke="#8c3a26" stroke-width="1.5"/>
+<rect x="492" y="150" width="50" height="12" rx="3" fill="#8c3a26"/>
+<circle cx="400" cy="236" r="36" fill="#fff6ee"/><circle cx="400" cy="236" r="36" fill="none" stroke="${Y}" stroke-width="5"/>
+<path d="M400 226c-2-14 5-24 19-26 1 14-7 23-19 26Z" fill="${G}"/><path d="M398 228c-2-8-8-13-16-13 1 8 7 13 16 13Z" fill="${GL}"/><path d="M378 246c0-9 11-13 19-9 6 3 11 2 16-2 9-6 20 2 16 12s-13 13-26 12c-13-1-25-3-25-13Z" fill="${O}"/>
 <!-- left room: reading corner -->
-<rect x="184" y="310" width="66" height="54" rx="6" fill="#fff" stroke="#f0d9c6" stroke-width="4"/><path d="M217 310v54M184 337h66" stroke="#f0d9c6" stroke-width="3"/>
-<rect x="268" y="318" width="64" height="8" rx="3" fill="#e8c9a8"/><rect x="274" y="300" width="10" height="18" rx="2" fill="${R}"/><rect x="287" y="304" width="9" height="14" rx="2" fill="${Y}"/><rect x="299" y="298" width="11" height="20" rx="2" fill="${G}"/><circle cx="320" cy="310" r="8" fill="${O}"/>
-<ellipse cx="256" cy="500" rx="82" ry="14" fill="${O}" opacity=".55"/>
-${adult(222,500,.95,0,'#3f9a72')}
-<rect x="236" y="400" width="26" height="20" rx="3" fill="${R}" transform="rotate(-8 249 410)"/>
-${kid(275,500,.95,1,Y,'sit')}${kid(308,500,.9,3,'#7cc3d6','sit')}
-<rect x="190" y="470" width="16" height="16" rx="3" fill="${Y}"/><rect x="206" y="470" width="16" height="16" rx="3" fill="${R}"/><rect x="198" y="454" width="16" height="16" rx="3" fill="${GL}"/>
-<!-- right room: painting -->
-<rect x="372" y="306" width="56" height="44" rx="4" fill="#fff" stroke="#cfe5e2" stroke-width="4"/><circle cx="390" cy="324" r="8" fill="${Y}"/><path d="M378 344l14-12 10 8 12-10 10 14Z" fill="${G}"/>
-<rect x="440" y="314" width="40" height="30" rx="4" fill="#fff" stroke="#cfe5e2" stroke-width="4"/><path d="M448 336c6-10 12 4 18-6s8 4 8 4" stroke="${R}" stroke-width="3" fill="none" stroke-linecap="round"/>
-<rect x="492" y="306" width="30" height="40" rx="4" fill="#fff" stroke="#cfe5e2" stroke-width="4"/><circle cx="507" cy="322" r="7" fill="${O}"/>
-<rect x="400" y="452" width="112" height="10" rx="5" fill="#e8c9a8"/><rect x="408" y="462" width="8" height="34" fill="#d4b08c"/><rect x="496" y="462" width="8" height="34" fill="#d4b08c"/>
-<rect x="420" y="440" width="28" height="12" rx="2" fill="#fff"/><path d="M424 448c4-5 8 2 12-3s6 2 8 0" stroke="${R}" stroke-width="2" fill="none"/>
-<circle cx="470" cy="446" r="5" fill="${Y}"/><circle cx="482" cy="446" r="5" fill="${R}"/><circle cx="494" cy="446" r="5" fill="${T}"/>
-${kid(394,496,.9,2,R)}${kid(456,500,.85,4,GL,'sit')}${kid(522,496,.9,0,'#b9a3e8')}
-<!-- tree & swing -->
-<rect x="700" y="250" width="20" height="270" fill="#7a5a44"/><path d="M710 330 650 248" stroke="#7a5a44" stroke-width="12" stroke-linecap="round"/>
-<circle cx="700" cy="200" r="82" fill="${G}"/><circle cx="640" cy="230" r="54" fill="${G}"/><path d="M700 118a82 82 0 0 1 0 164z" fill="${GD}"/><circle cx="748" cy="240" r="46" fill="${GD}"/>
-<g class="swing"><path d="M672 252V420M708 252V420" stroke="#c9a66a" stroke-width="3"/><rect x="664" y="418" width="52" height="8" rx="4" fill="${R}"/>${kid(690,424,.8,3,Y,'sit')}</g>
+<rect x="222" y="336" width="74" height="62" fill="#dff1f6"/><path d="M259 336v62M222 367h74" stroke="#fff" stroke-width="4"/>
+<path d="M216 330 Q226 366 218 404 L232 404 Q236 366 228 330Z" fill="${R}"/><path d="M302 330 Q292 366 300 404 L286 404 Q282 366 290 330Z" fill="${R}"/>
+<path class="nl" d="M220 340h8M221 352h8M222 364h8M222 376h8M221 388h8M290 340h8M289 352h8M288 364h8M288 376h8M289 388h8" stroke="#fff" stroke-width="2" opacity=".6"/>
+<rect x="212" y="326" width="96" height="6" rx="3" fill="${WOODD}"/>
+<rect x="318" y="350" width="66" height="96" fill="${WOOD}"/>
+<rect x="322" y="354" width="58" height="88" fill="#f3e2cf"/>
+<path d="M322 384h58M322 414h58" stroke="${WOODD}" stroke-width="4"/>
+${books(324,382)}${books(326,412)}<circle cx="364" cy="436" r="5" fill="${O}"/><rect x="330" y="428" width="14" height="12" rx="2" fill="${GL}"/>
+<rect x="232" y="420" width="30" height="24" fill="#fff"/><path class="nl" d="M238 438c4-10 8 4 12-6s6 2 8 0" stroke="${SKY}" stroke-width="2" fill="none"/><circle class="nl" cx="254" cy="428" r="3.5" fill="${Y}"/>
+<rect x="270" y="414" width="26" height="30" fill="#fff"/><circle class="nl" cx="283" cy="426" r="6" fill="${O}"/><path class="nl" d="M276 440h14" stroke="${G}" stroke-width="3"/>
+<ellipse cx="300" cy="534" rx="92" ry="12" fill="${O}"/><path class="nl" d="M220 532 Q300 524 380 532M226 538 Q300 546 374 538" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/>
+<g transform="translate(222 530)"><path d="M-10 0 h20 l-3 -20 h-14z" fill="#c9774f"/><path d="M0 -20 q-14 -16 -4 -30 q4 14 4 30 q2 -22 14 -26 q0 16 -14 26" fill="${G}"/></g>
+<rect x="356" y="508" width="20" height="20" rx="3" fill="${Y}"/><rect x="376" y="508" width="16" height="20" rx="3" fill="${R}"/><rect x="362" y="490" width="20" height="18" rx="3" fill="${GL}"/><path d="M366 472 L372 460 L378 472Z" fill="${SKY}"/><rect x="364" y="472" width="16" height="18" rx="3" fill="${LIL}"/>
+<!-- right room: art corner -->
+<rect x="418" y="340" width="54" height="42" fill="#fff"/><circle class="nl" cx="434" cy="356" r="7" fill="${Y}"/><path class="nl" d="M422 378l14-12 10 8 12-10 10 14Z" fill="${G}"/>
+<rect x="482" y="346" width="40" height="32" fill="#fff"/><path class="nl" d="M488 368c6-12 12 6 18-6s8 4 10 2" stroke="${R}" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M418 336h104" stroke="${WOODD}" stroke-width="2" stroke-dasharray="2 4"/>
+<rect x="534" y="404" width="50" height="6" rx="3" fill="${WOODD}"/>
+${[[540,"#e4572e"],[556,"#3f9a72"],[572,"#7cc3d6"]].map(([x,c])=>`<rect x="${x}" y="386" width="12" height="18" rx="3" fill="#fff"/><path class="nl" d="M${x+3} 388v-10M${x+6} 388v-12M${x+9} 388v-9" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`).join('')}
+<g transform="translate(560 530)"><path d="M-24 0 L-8 -96 M24 0 L8 -96 M0 -96 V0" stroke="${WOODD}" stroke-width="5" stroke-linecap="round"/><rect x="-26" y="-92" width="52" height="56" fill="#fff"/><circle class="nl" cx="-8" cy="-74" r="9" fill="${Y}"/><path class="nl" d="M-20 -44 q10 -18 20 -4 q8 -12 18 -4" stroke="${R}" stroke-width="3" fill="none"/><path class="nl" d="M4 -82 q8 6 14 -2" stroke="${SKY}" stroke-width="3" fill="none"/><rect x="-28" y="-38" width="56" height="5" fill="${WOODD}"/></g>
+<rect x="428" y="488" width="96" height="8" rx="4" fill="${WOOD}"/><rect x="436" y="496" width="7" height="34" fill="${WOODD}"/><rect x="509" y="496" width="7" height="34" fill="${WOODD}"/>
+<rect x="446" y="476" width="30" height="12" rx="2" fill="#fff"/><path class="nl" d="M450 484c4-5 8 2 12-3s6 2 8 0" stroke="${R}" stroke-width="2" fill="none"/>
+<circle cx="490" cy="482" r="5" fill="${Y}"/><circle cx="502" cy="482" r="5" fill="${R}"/><circle cx="514" cy="482" r="5" fill="${T}"/>
+<g transform="translate(588 340)"><path d="M0 0v20" stroke="#2b3a40" stroke-width="1.5"/><path d="M-12 20h24l-4 18h-16z" fill="#c9774f"/><path d="M0 20 q-14 10 -18 26 M0 20 q14 10 16 28 M0 20 q0 14 -4 30" stroke="${G}" stroke-width="3" fill="none"/></g>
+<!-- ceiling lamps -->
+<path d="M300 316v14M500 316v8" stroke="#2b3a40" stroke-width="1.6"/><path d="M288 344 q12 -16 24 0z" fill="${Y}"/>
+<!-- garden: tree -->
+<rect x="770" y="280" width="26" height="290" fill="#8a6247"/>
+<path class="nl" d="M776 300q4 40 0 80M790 340q-4 40 0 90" stroke="#6b4a35" stroke-width="2" fill="none"/>
+<path d="M783 380 Q740 350 712 300" stroke="#8a6247" stroke-width="13" fill="none" stroke-linecap="round"/>
+${[[783,220,78,G],[710,250,52,G],[850,240,50,GD],[750,168,50,G],[820,170,48,GD],[690,300,30,G]].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('')}
+<path class="nl" d="M783 142 a78 78 0 0 1 0 156z" fill="url(#hatch)" opacity=".45"/>
+${[[730,214],[800,200],[760,260],[836,250],[712,268],[770,180],[820,140]].map(([x,y])=>`<path class="nl" d="M${x} ${y}q6 -6 12 0" stroke="#7fd0a6" stroke-width="2" fill="none"/>`).join('')}
+${[[744,222,R],[812,262,R],[790,180,R]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${c}"/><path class="nl" d="M${x} ${y-5}l2 -4" stroke="${GD}" stroke-width="1.6"/>`).join('')}
+<g transform="translate(796 330)"><rect x="0" y="0" width="26" height="28" fill="${Y}"/><path d="M-4 2 L13 -12 L30 2Z" fill="${R}"/><circle cx="13" cy="14" r="5" fill="#2b3a40"/></g>
 <!-- sandbox -->
-<rect x="50" y="540" width="110" height="34" rx="8" fill="#f1d29a"/><rect x="50" y="534" width="110" height="12" rx="6" fill="#c9a66a"/><path d="M86 538l12-18 12 18z" fill="${R}"/><circle cx="132" cy="532" r="10" fill="${T}"/>
-${kid(116,580,.85,1,'#7cc3d6')}
-<g fill="#fff" stroke="#e8d6c6" stroke-width="2"><rect x="590" y="520" width="9" height="40" rx="4"/><rect x="610" y="520" width="9" height="40" rx="4"/><rect x="630" y="520" width="9" height="40" rx="4"/><rect x="580" y="532" width="70" height="7" rx="3"/></g>
-<g fill="${O}"><circle cx="560" cy="575" r="6"/><circle cx="572" cy="580" r="4" fill="${Y}"/><circle cx="160" cy="578" r="5" fill="${Y}"/><circle cx="170" cy="584" r="4"/></g>
-</svg>`;
+<rect x="60" y="560" width="130" height="38" rx="8" fill="#f1d29a"/><rect x="60" y="552" width="130" height="14" rx="7" fill="#c9a66a"/>
+<path d="M96 560 l14 -20 l14 20z" fill="${R}"/><path d="M150 556 q8 -14 16 0z" fill="#e8c58a"/>
+<path d="M174 548 l10 -24" stroke="${T}" stroke-width="4" stroke-linecap="round"/><path d="M180 520 l10 6 l-6 10z" fill="${T}"/>
+<!-- fence & bench -->
+<g fill="#fff"><rect x="626" y="540" width="10" height="44" rx="4"/><rect x="646" y="540" width="10" height="44" rx="4"/><rect x="666" y="540" width="10" height="44" rx="4"/><rect x="686" y="540" width="10" height="44" rx="4"/><rect x="616" y="552" width="90" height="7" rx="3"/></g>
+${flower(214,598,R)}${flower(240,606,LIL)}${flower(600,604,Y)}${flower(724,596,R)}${flower(36,580,LIL)}${flower(856,584,Y)}${flower(560,612,O)}
+${tuft(300,612)}${tuft(500,616)}${tuft(120,610)}${tuft(700,610)}${tuft(820,600)}${tuft(260,590)}
+`;
+const heroLive=`
+<g class="sunrays">${Array.from({length:12},(_,k)=>{const a=k*30*Math.PI/180;return `<path d="M${640+Math.cos(a)*58} ${74+Math.sin(a)*58}L${640+Math.cos(a)*78} ${74+Math.sin(a)*78}" stroke="${Y}" stroke-width="5" stroke-linecap="round"/>`}).join('')}</g>
+<circle cx="640" cy="74" r="46" fill="${Y}"/><path class="nl" d="M624 76 q16 14 32 0" stroke="#e9a23b" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="nl" cx="627" cy="63" r="3" fill="#e9a23b"/><circle class="nl" cx="653" cy="63" r="3" fill="#e9a23b"/>
+${cloud('cl1',140,92,1)}${cloud('cl2',330,52,.7)}${cloud('cl3',820,70,.55)}
+${bird('bd1')}${bird('bd2')}
+<g class="smoke"><circle cx="517" cy="138" r="9" fill="#fff"/><circle cx="517" cy="138" r="9" fill="#fff"/><circle cx="517" cy="138" r="9" fill="#fff"/></g>
+<g class="mobile"><path d="M500 324v16M476 340h48M476 340v14M500 340v22M524 340v10" stroke="#2b3a40" stroke-width="1.5" fill="none"/><path d="M470 354l6 -10 6 10z" fill="${R}"/><circle cx="500" cy="368" r="7" fill="${Y}"/><path d="M518 350 a7 7 0 1 0 12 0 a5 5 0 1 1 -12 0" fill="${SKY}"/></g>
+${adult(250,528,1.02,1,G,{book:true,necklace:true})}
+${kid(306,528,.95,0,Y,{sit:true})}${kid(346,530,.9,2,SKY,{sit:true,stripe:true})}
+${kid(452,486,.9,1,R,{reach:true})}${kid(526,526,.88,3,LIL,{stripe:true})}
+<g class="swing"><path d="M722 300V448M756 300V448" stroke="#c9a66a" stroke-width="3"/><rect x="712" y="446" width="54" height="9" rx="4" fill="${R}"/>${kid(739,452,.82,4,Y,{sit:true})}</g>
+${kid(126,560,.9,2,SKY,{wave:true})}
+${butterfly(LIL,'bf1')}${butterfly(O,'bf2')}
+`;
+document.getElementById('sceneHost').innerHTML=`<svg class="scene ink" viewBox="0 0 900 660" role="img" aria-label="Rajzolt illusztráció: félbevágott családi ház, a bal szobában a kisgyermeknevelő mesét olvas két kisgyermeknek, a jobb szobában gyermekek festenek; a kertben hinta, homokozó, gyümölcsfa madárodúval, pillangók és madarak">${rough(heroStatic)}${heroLive}</svg>`;
 
-/* development areas */
+/* ---------- development area icons ---------- */
+const icoWrap=(bg,x)=>`<svg class="ic ink" viewBox="0 0 90 90" aria-hidden="true">${rough(`<circle class="nl" cx="45" cy="45" r="42" fill="${bg}"/>${x}`)}</svg>`;
 const ic={
-move:`<svg class="ic" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#ffe0cf"/><circle cx="42" cy="20" r="7" fill="${R}"/><path d="M40 28 34 44l10 6-4 14M34 44l-12 4M42 32l12 6" stroke="${T}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-talk:`<svg class="ic" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#dff0f2"/><path d="M16 22h34a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-10 8v-8h-6a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="${T}"/><circle cx="26" cy="35" r="3" fill="#fff"/><circle cx="34" cy="35" r="3" fill="#fff"/><circle cx="42" cy="35" r="3" fill="#fff"/><path d="M52 50h6a6 6 0 0 0 6-6v-6" stroke="${O}" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
-feel:`<svg class="ic" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#fde3dc"/><path d="M38 58S16 45 16 30a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 15-22 28-22 28z" fill="${R}"/><path d="M28 30a5 5 0 0 1 6-4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
-self:`<svg class="ic" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#e6f4ec"/><ellipse cx="30" cy="46" rx="16" ry="7" fill="${GL}"/><ellipse cx="30" cy="44" rx="12" ry="4" fill="${Y}"/><path d="M50 18c6 0 8 8 4 12l-2 2v24" stroke="${T}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="52" cy="20" rx="6" ry="8" fill="${T}"/></svg>`,
-make:`<svg class="ic" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#fff1c9"/><path d="M20 52c6-18 30-28 38-20s-6 24-20 24c-6 0-4-6-10-6s-8 6-8 2z" fill="#fff"/><circle cx="34" cy="38" r="4" fill="${R}"/><circle cx="44" cy="34" r="4" fill="${T}"/><circle cx="50" cy="42" r="4" fill="${G}"/><path d="M52 18 40 32" stroke="${O}" stroke-width="5" stroke-linecap="round"/></svg>`,
-find:`<svg class="ic" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#dff0f2"/><circle cx="34" cy="34" r="13" fill="#fff" stroke="${T}" stroke-width="5"/><path d="M44 44l12 12" stroke="${T}" stroke-width="6" stroke-linecap="round"/><path d="M34 38c-1-6 3-10 8-10 0 6-4 9-8 10z" fill="${G}"/></svg>`
+move:icoWrap('#ffe0cf',`${kid(45,76,.78,1,R,{wave:true})}<path class="nl" d="M14 70h62" stroke="${GD}" stroke-width="3" stroke-linecap="round"/><path class="nl" d="M66 30q6 -4 10 2M62 22q8 -6 14 0" stroke="${O}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+talk:icoWrap('#dff0f2',`<path d="M14 22h42a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H34l-12 10v-10h-8a7 7 0 0 1-7-7V29a7 7 0 0 1 7-7z" fill="${T}"/><circle class="nl" cx="24" cy="38" r="3.5" fill="#fff"/><circle class="nl" cx="35" cy="38" r="3.5" fill="#fff"/><circle class="nl" cx="46" cy="38" r="3.5" fill="#fff"/><path d="M54 52h18a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-4v8l-8-8h-6a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6z" fill="${O}"/><path class="nl" d="M58 62h14M58 68h9" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`),
+feel:icoWrap('#fde3dc',`<path d="M45 72S16 56 16 36a14 14 0 0 1 29-5 14 14 0 0 1 29 5c0 20-29 36-29 36z" fill="${R}"/><path class="nl" d="M28 34a7 7 0 0 1 8-6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M62 14l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="${Y}"/>`),
+self:icoWrap('#e6f4ec',`<ellipse cx="38" cy="58" rx="22" ry="9" fill="#fff"/><ellipse cx="38" cy="55" rx="16" ry="5" fill="${Y}"/><circle class="nl" cx="32" cy="54" r="2.5" fill="${R}"/><circle class="nl" cx="42" cy="55" r="2.5" fill="${G}"/><path d="M64 18c7 0 9 10 4 14l-2 2v34" stroke="${T}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="21" rx="7" ry="9" fill="${T}"/>`),
+make:icoWrap('#fff1c9',`<path d="M16 64c6-24 36-36 48-26s-6 30-26 30c-8 0-6-8-14-8s-10 8-8 4z" fill="#fff"/><circle cx="34" cy="46" r="5" fill="${R}"/><circle cx="46" cy="40" r="5" fill="${T}"/><circle cx="56" cy="50" r="5" fill="${G}"/><circle cx="42" cy="56" r="4" fill="${LIL}"/><path d="M70 14 L52 38" stroke="${WOODD}" stroke-width="5" stroke-linecap="round"/><path d="M52 38 l-5 8 9 -4z" fill="${O}"/>`),
+find:icoWrap('#dff0f2',`<circle cx="40" cy="40" r="17" fill="#fff"/><circle cx="40" cy="40" r="17" fill="none" stroke="${T}" stroke-width="6"/><path d="M53 53l16 16" stroke="${T}" stroke-width="8" stroke-linecap="round"/><path d="M38 46c-2-9 4-14 11-15 0 9-5 13-11 15z" fill="${G}"/><g transform="translate(66 24)"><ellipse rx="6" ry="5" fill="${R}"/><circle class="nl" cx="-2" cy="-1" r="1.3" fill="#2b3a40"/><circle class="nl" cx="2" cy="1.5" r="1.3" fill="#2b3a40"/><path class="nl" d="M0 -5v10" stroke="#2b3a40" stroke-width="1.2"/></g>`)
 };
 const areas=[["move","Mozgás","Biztonságos, mozgásra ösztönző környezetet alakítunk ki bent és a kertben is. A kisgyermeket nem hozzuk olyan testhelyzetbe, amelybe önállóan még nem jut el: saját tempójában fedezheti fel a mozgás örömét.","Magabiztos testtudat, ügyesség, bátorság az új helyzetekben."],
 ["talk","Beszéd és nyelv","Mondókázunk, énekelünk, mesélünk, és sokat beszélgetünk a kisgyermekekkel. A gondozási helyzetekben szavakkal kísérjük, ami történik, így a beszédértés és a szókincs természetesen fejlődik.","Gazdagabb szókincs, könnyebb kapcsolódás az óvodában."],
@@ -612,33 +747,45 @@ const areas=[["move","Mozgás","Biztonságos, mozgásra ösztönző környezetet
 ["find","Felfedezés","Bogarak, levelek, víz és homok a kertben, sokféle érzékszervi tapasztalat bent. Együtt csodálkozunk rá a világra, és teret adunk a kisgyermek kíváncsiságának.","Kíváncsiság és a tanulás szeretete."]];
 $('areas').innerHTML=areas.map(([k,h,t,l])=>`<div class="area">${ic[k]}<h3>${h}</h3><p>${t}</p><p class="later"><b>Amiben később segít</b>${l}</p></div>`).join('');
 
-/* principles */
+/* ---------- principles ---------- */
 const prin=[["Saját kisgyermeknevelő-rendszer","Minden kisgyermeknek van egy saját kisgyermeknevelője, aki beszoktatja, gondozza, nyomon követi a fejlődését, és elsősorban ő tartja a kapcsolatot a családdal."],["A nevelés és a gondozás egysége","Az étkezés, a pelenkázás, az öltözködés a nap legszemélyesebb helyzetei. Ilyenkor a kisgyermeknevelő teljes figyelmével az adott gyermek felé fordul."],["A játék elsődlegessége","A kisgyermek legfőbb tevékenysége a játék. Biztonságos, gazdag környezetet biztosítunk, amelyben szabadon választhat játékot és társat."],["Fejlődési napló","A kisgyermeknevelő rendszeresen dokumentálja a gyermek fejlődését, és ezt egyéni beszélgetéseken személyesen is megosztja a szülőkkel."],["A család elsődlegessége","A szülővel történő fokozatos beszoktatás, a napi információcsere és a rendszeres egyéni beszélgetések révén a családdal együttműködve neveljük a gyermeket."]];
 $('plist').innerHTML=prin.map(([h,t],i)=>`<li><i>${i+1}</i><span><b>${h}</b>${t}</span></li>`).join('');
-$('prinArt').innerHTML=`<svg viewBox="0 0 500 560" role="img" aria-label="Illusztráció: nevelő és kisgyermek együtt építenek kockákból"><rect width="500" height="560" fill="#123f4a"/><circle cx="380" cy="120" r="70" fill="${Y}" opacity=".9"/><circle cx="110" cy="90" r="8" fill="${P}"/><circle cx="150" cy="150" r="5" fill="${P}" opacity=".7"/><circle cx="430" cy="260" r="6" fill="${P}" opacity=".7"/><path d="M0 420C120 390 380 390 500 410V560H0Z" fill="#1b5664"/><ellipse cx="250" cy="452" rx="190" ry="34" fill="${O}" opacity=".7"/>${adult(190,450,1.9,1,'#ffd2b8')}${kid(320,452,1.5,4,Y,'sit')}<rect x="250" y="416" width="34" height="34" rx="5" fill="${R}"/><rect x="250" y="382" width="34" height="34" rx="5" fill="${GL}"/><rect x="258" y="348" width="34" height="34" rx="5" fill="#7cc3d6"/><rect x="360" y="420" width="30" height="30" rx="5" fill="${Y}"/></svg>`;
+$('prinArt').innerHTML=`<svg class="ink" viewBox="0 0 500 560" role="img" aria-label="Rajzolt illusztráció: a kisgyermeknevelő és egy kisgyermek együtt kockákból tornyot épít, körülöttük lebegő szívecskék">${rough(`<rect class="nl" width="500" height="560" fill="#123f4a"/><circle class="nl" cx="380" cy="120" r="70" fill="${Y}" opacity=".92"/><rect x="40" y="110" width="120" height="100" fill="#1b5664"/><path d="M100 110v100M40 160h120" stroke="#123f4a" stroke-width="5"/><circle class="nl" cx="70" cy="140" r="10" fill="${Y}" opacity=".5"/><path class="nl" d="M0 420C120 390 380 390 500 410V560H0Z" fill="#1b5664"/><ellipse cx="250" cy="456" rx="200" ry="36" fill="${O}"/><path class="nl" d="M70 452 Q250 430 430 452M84 466 Q250 486 416 466" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/><rect x="262" y="414" width="36" height="36" rx="5" fill="${R}"/><rect x="262" y="378" width="36" height="36" rx="5" fill="${GL}"/><rect x="270" y="342" width="36" height="36" rx="5" fill="${SKY}"/><path d="M276 342 l12 -20 l12 20z" fill="${Y}"/><rect x="370" y="420" width="30" height="30" rx="5" fill="${Y}"/><rect x="404" y="426" width="24" height="24" rx="12" fill="${LIL}"/>`)}${adult(190,454,1.95,1,P,{glasses:true,necklace:true})}${kid(352,456,1.55,4,Y,{sit:true,reach:false,stripe:true})}<g class="hearts">${[[150,200,R],[330,240,O],[230,170,P]].map(([x,y,c],k)=>`<path class="h${k}" d="M${x} ${y}c-6-8-18-2-12 8l12 10 12-10c6-10-6-16-12-8z" fill="${c}"/>`).join('')}</g>${paper(500,560)}</svg>`;
 
-/* features */
-const C2='#fffaf5',S='#f6c9ad';
+/* ---------- feature art ---------- */
+const S='#f6c9ad';
 const art={
-group:`<svg viewBox="0 0 500 400" role="img" aria-label="Illusztráció: két kis ház, mindkettőben nyolc gyermek"><rect width="500" height="400" fill="#fff"/><circle cx="420" cy="70" r="34" fill="${Y}"/><path d="M0 300C120 270 380 270 500 300V400H0Z" fill="${GL}"/>`+[50,270].map(x=>`<g transform="translate(${x} 70)"><path d="M0 100 90 26 180 100Z" fill="${T}"/><path d="M90 26 180 100H146L90 54Z" fill="${TD}"/><rect x="14" y="98" width="152" height="140" rx="6" fill="#fffaf5"/>`+Array.from({length:8},(_,i)=>`<circle cx="${40+(i%4)*33}" cy="${140+Math.floor(i/4)*44}" r="13" fill="${[R,Y,G,'#7cc3d6'][i%4]}"/><circle cx="${40+(i%4)*33}" cy="${136+Math.floor(i/4)*44}" r="5" fill="${SK[i%5]}"/>`).join('')+`</g>`).join('')+`</svg>`,
-spring:`<svg viewBox="0 0 500 400" role="img" aria-label="Illusztráció: naptár tavaszi hónappal és kicsírázó bab"><rect width="500" height="400" fill="#fff"/><circle cx="410" cy="80" r="44" fill="${Y}"/><rect x="60" y="70" width="240" height="260" rx="26" fill="#fffaf5" stroke="#f2e2d4" stroke-width="3"/><rect x="60" y="70" width="240" height="66" rx="26" fill="${T}"/><rect x="60" y="110" width="240" height="26" fill="${T}"/><rect x="94" y="94" width="90" height="14" rx="7" fill="${P}"/>${Array.from({length:15},(_,i)=>`<rect x="${88+(i%5)*42}" y="${160+Math.floor(i/5)*50}" width="30" height="30" rx="9" fill="${i===7?R:i%4===1?'#e6f4ec':'#f6ece4'}"/>`).join('')}<path d="M300 330C300 300 330 286 356 298C374 306 390 304 404 292C432 272 460 300 452 330C444 360 410 372 380 370C340 368 300 360 300 330Z" fill="${O}"/><path d="M378 296C374 262 392 236 424 230C426 264 406 290 378 296Z" fill="${G}"/><path d="M376 298C372 274 356 260 330 258C334 282 350 296 376 298Z" fill="${GL}"/></svg>`,
-small:`<svg viewBox="0 0 500 400" role="img" aria-label="Illusztráció: nevelő és két gyermek mesekönyvet néz"><rect width="500" height="400" fill="#fff"/><circle cx="250" cy="220" r="150" fill="#ffe9da"/><circle cx="410" cy="70" r="22" fill="${Y}"/><circle cx="80" cy="110" r="10" fill="${GL}"/>${adult(240,330,1.35,2,T)}${kid(160,336,1.05,0,Y,'sit')}${kid(330,336,1.05,3,R,'sit')}<path d="M206 246h68l-6 40h-56z" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M240 246v40" stroke="${O}" stroke-width="3"/></svg>`
+group:`<svg class="ink" viewBox="0 0 500 400" role="img" aria-label="Rajzolt illusztráció: két kis ház, mindkettőben nyolc kisgyermek">${rough(`<rect class="nl" width="500" height="400" fill="#fff"/><circle class="nl" cx="420" cy="70" r="34" fill="${Y}"/><path d="M0 300C120 270 380 270 500 300V400H0Z" fill="${GL}"/>`+[40,270].map(x=>`<g transform="translate(${x} 60)"><path d="M-6 104 92 24 190 104Z" fill="${T}"/><path class="nl" d="M-6 104 92 24 190 104Z" fill="url(#tiles)"/><rect x="10" y="102" width="164" height="150" fill="#fffaf5"/><rect x="10" y="236" width="164" height="16" fill="${WOOD}"/>`+`</g>`).join('')+flower(30,360,R)+flower(480,350,Y)+tuft(240,360))}`+[40,270].map(x=>`<g transform="translate(${x} 60)">`+Array.from({length:8},(_,i)=>kid(38+(i%4)*36,i<4?196:252,.62,i,[R,Y,G,SKY,LIL][i%5],{sit:i>=4})).join('')+`</g>`).join('')+`${paper(500,400)}</svg>`,
+spring:`<svg class="ink" viewBox="0 0 500 400" role="img" aria-label="Rajzolt illusztráció: naptár kiemelt tavaszi nappal, mellette kicsírázó bab és pillangó">${rough(`<rect class="nl" width="500" height="400" fill="#fff"/><circle class="nl" cx="420" cy="78" r="44" fill="${Y}"/><rect x="60" y="70" width="240" height="262" rx="20" fill="#fffaf5"/><rect x="60" y="70" width="240" height="66" rx="20" fill="${T}"/><rect class="nl" x="60" y="112" width="240" height="24" fill="${T}"/><rect x="94" y="92" width="96" height="16" rx="8" fill="${P}"/><circle cx="110" cy="64" r="8" fill="#fff"/><circle cx="250" cy="64" r="8" fill="#fff"/>${Array.from({length:15},(_,i)=>`<rect x="${88+(i%5)*42}" y="${160+Math.floor(i/5)*52}" width="30" height="30" rx="8" fill="${i===7?R:'#f6ece4'}"/>`).join('')}<path class="nl" d="M210 204 l8 10 16 -20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(-40 18)"/><path d="M300 340C300 310 330 296 356 308C374 316 390 314 404 302C432 282 460 310 452 340C444 370 410 382 380 380C340 378 300 370 300 340Z" fill="${O}"/><path d="M378 306C374 272 392 246 424 240C426 274 406 300 378 306Z" fill="${G}"/><path d="M376 308C372 284 356 270 330 268C334 292 350 306 376 308Z" fill="${GL}"/>${tuft(320,384)}${tuft(440,384)}`)}${butterfly(LIL,'bf3')}${paper(500,400)}</svg>`,
+small:`<svg class="ink" viewBox="0 0 500 400" role="img" aria-label="Rajzolt illusztráció: a kisgyermeknevelő két kisgyermeknek mesekönyvet olvas egy babzsákfotelen">${rough(`<rect class="nl" width="500" height="400" fill="#fff"/><circle class="nl" cx="250" cy="220" r="160" fill="#ffe9da"/><circle class="nl" cx="420" cy="70" r="22" fill="${Y}"/><path d="M120 340 Q110 250 250 250 Q390 250 380 340Z" fill="${SKY}"/><path class="nl" d="M150 300 q100 -30 200 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><ellipse cx="250" cy="346" rx="170" ry="20" fill="${O}"/>`)}${adult(250,330,1.35,2,T,{book:true,bun:true})}${kid(160,342,1.05,0,Y,{sit:true})}${kid(342,342,1.05,3,R,{sit:true,stripe:true})}<g class="hearts">${[[120,150,R],[380,170,O]].map(([x,y,c],k)=>`<path class="h${k}" d="M${x} ${y}c-5-7-15-2-10 7l10 8 10-8c5-9-5-14-10-7z" fill="${c}"/>`).join('')}</g>${paper(500,400)}</svg>`
 };
 const feats=[["small","Valódi figyelem minden gyermekre","Egy csoportban legfeljebb nyolc kisgyermek van, mellettük kisgyermeknevelő és segítő. A saját kisgyermeknevelő ismeri minden gyermek szokásait, és van ideje kivárni, meghallgatni, megvigasztalni. Ez adja azt az érzelmi biztonságot, amelyből a kisgyermek bátran felfedezheti a világot.",["saját kisgyermeknevelő","állandó helyettes","nyugodt tempó"]],
 ["group","Kis csoport, családias ház","Két csoportszoba, két csoport, egy kert. Nincsenek hosszú folyosók és zajos várakozás. A kisgyermek egy kis, állandó közösségben barátkozik, a nagyobbaktól tanul, a kisebbekre figyel.",["max. 8 gyermek","kertes ház","saját jel és ágy"]],
 ["spring","Tavasszal is van hely","Sok család tavasszal tér vissza a munka világába, amikor a nagyobb bölcsődék férőhelyei jellemzően már beteltek. Mi 2027 tavaszán nyitunk, és a szabad férőhelyek erejéig folyamatosan fogadunk kisgyermekeket.",["nyitás 2027 tavaszán","folyamatos felvétel"]]];
 $('feats').innerHTML=feats.map(([a,h,t,tags],i)=>`<div class="feat ${i%2?'flip':''}"><div class="art">${art[a]}</div><div><h3>${h}</h3><p>${t}</p><ul class="tags">${tags.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
 
+/* ---------- rooms ---------- */
 const rooms={
-room:`<svg viewBox="0 0 400 400" role="img" aria-label="Illusztráció: csoportszoba szőnyeggel, polccal és építőkockákkal"><rect width="400" height="400" fill="#fff1e6"/><rect y="270" width="400" height="130" fill="${S}"/><rect x="40" y="70" width="120" height="110" rx="10" fill="#fff"/><path d="M100 70V180M40 125H160" stroke="${S}" stroke-width="6"/><rect x="230" y="120" width="130" height="150" rx="8" fill="${T}"/><rect x="240" y="168" width="110" height="6" fill="${TD}"/><rect x="240" y="216" width="110" height="6" fill="${TD}"/><rect x="250" y="138" width="22" height="30" rx="3" fill="${Y}"/><rect x="278" y="144" width="18" height="24" rx="3" fill="${R}"/><circle cx="320" cy="200" r="13" fill="${GL}"/><ellipse cx="170" cy="330" rx="130" ry="34" fill="${O}" opacity=".8"/>${kid(130,340,1.1,2,Y,'sit')}<rect x="170" y="298" width="30" height="30" rx="5" fill="${T}"/><rect x="200" y="298" width="30" height="30" rx="5" fill="${R}"/><rect x="185" y="268" width="30" height="30" rx="5" fill="${GL}"/></svg>`,
-garden:`<svg viewBox="0 0 400 400" role="img" aria-label="Illusztráció: kert fával, homokozóval és játszó gyermekkel"><rect width="400" height="400" fill="#dff0f2"/><circle cx="320" cy="80" r="36" fill="${Y}"/><path d="M0 250C100 220 300 220 400 250V400H0Z" fill="${GL}"/><path d="M0 300C120 280 280 290 400 280V400H0Z" fill="${G}"/><rect x="92" y="150" width="16" height="120" fill="#7a5a44"/><circle cx="100" cy="140" r="56" fill="${G}"/><path d="M100 84a56 56 0 0 1 0 112z" fill="${GD}"/><rect x="200" y="320" width="150" height="40" rx="10" fill="#f1d29a"/><rect x="200" y="312" width="150" height="14" rx="7" fill="#c9a66a"/>${kid(270,340,1.05,4,R,'sit')}<path d="M320 318l12-18 12 18z" fill="${T}"/></svg>`,
-sleep:`<svg viewBox="0 0 400 400" role="img" aria-label="Illusztráció: alvósarok kis ágyakkal és plüssállattal"><rect width="400" height="400" fill="#e5eef3"/><circle cx="300" cy="90" r="40" fill="#fff"/><circle cx="318" cy="80" r="40" fill="#e5eef3"/><circle cx="120" cy="80" r="4" fill="${Y}"/><circle cx="180" cy="120" r="3" fill="${Y}"/><circle cx="230" cy="70" r="5" fill="${Y}"/><rect y="290" width="400" height="110" fill="#cddde5"/>${[50,220].map((x,j)=>`<g transform="translate(${x} 200)"><rect width="140" height="90" rx="14" fill="${T}"/><rect x="10" y="22" width="120" height="44" rx="10" fill="#fff"/><rect x="10" y="22" width="40" height="26" rx="10" fill="${P}"/><path d="M50 40h80v26H50z" fill="${j?GL:Y}"/><circle cx="34" cy="32" r="12" fill="${SK[j+1]}"/><rect x="10" y="84" width="10" height="20" fill="${TD}"/><rect x="120" y="84" width="10" height="20" fill="${TD}"/></g>`).join('')}</svg>`,
-meal:`<svg viewBox="0 0 400 400" role="img" aria-label="Illusztráció: kis asztal tányérokkal, mellette egy gyermek kanállal"><rect width="400" height="400" fill="#fff6dc"/><rect y="300" width="400" height="100" fill="${S}"/><ellipse cx="200" cy="250" rx="160" ry="50" fill="#fff"/><path d="M40 250v14c0 28 72 50 160 50s160-22 160-50v-14c0 28-72 50-160 50S40 278 40 250z" fill="#e8d8cc"/><rect x="70" y="290" width="12" height="60" fill="${T}"/><rect x="318" y="290" width="12" height="60" fill="${T}"/>${[[120,238],[200,256],[280,238]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="34" ry="12" fill="${P}"/><ellipse cx="${x}" cy="${y-3}" rx="20" ry="7" fill="${Y}"/>`).join('')}${kid(200,230,1.1,1,'#7cc3d6')}</svg>`};
-$('rooms').innerHTML=[["room","Csoportszoba","Kisgyermekméretű bútorok, sok szabad tér a játékhoz és a mozgáshoz."],["garden","Kert","Homokozó, árnyékot adó fa. Az időjárástól függően naponta levegőzünk."],["sleep","Alvósarok","Saját ágy, átmeneti tárgy, nyugodt félhomály."],["meal","Étkezés","Kis asztalok, ahol a kisgyermekek saját tempójukban, egyre önállóbban étkeznek."]].map(([a,h,t])=>`<div class="room"><figure><div class="art">${rooms[a]}</div><figcaption>${h}<span>${t}</span></figcaption></figure></div>`).join('');
+room:`<svg class="ink" viewBox="0 0 400 400" role="img" aria-label="Rajzolt illusztráció: csoportszoba ablakkal, polccal, szőnyegen építőkockázó kisgyermekkel">${rough(`<rect class="nl" width="400" height="400" fill="#fff1e6"/><rect class="nl" width="400" height="280" fill="url(#dots)" opacity=".5"/><rect y="272" width="400" height="128" fill="${WOOD}"/><path class="nl" d="M0 300h400M0 330h400M0 362h400" stroke="${WOODD}" stroke-width="1.5"/><rect x="40" y="70" width="120" height="110" fill="#dff1f6"/><path d="M100 70V180M40 125H160" stroke="#fff" stroke-width="6"/><path d="M32 62 Q44 120 34 190 L50 190 Q56 120 46 62Z" fill="${R}"/><path d="M168 62 Q156 120 166 190 L150 190 Q144 120 154 62Z" fill="${R}"/><rect x="230" y="120" width="130" height="152" fill="${T}"/><path d="M230 170h130M230 220h130" stroke="${TD}" stroke-width="6"/>${books(240,168)}<circle cx="320" cy="206" r="13" fill="${GL}"/><rect x="296" y="196" width="14" height="22" rx="3" fill="${Y}"/><rect x="246" y="240" width="40" height="28" rx="4" fill="${O}"/><circle cx="330" cy="256" r="12" fill="${LIL}"/><ellipse cx="170" cy="340" rx="140" ry="34" fill="${O}"/><path class="nl" d="M50 338 Q170 318 290 338M60 352 Q170 372 280 352" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><rect x="186" y="304" width="30" height="30" rx="5" fill="${T}"/><rect x="216" y="304" width="30" height="30" rx="5" fill="${R}"/><rect x="200" y="274" width="30" height="30" rx="5" fill="${GL}"/>`)}${kid(132,350,1.15,2,Y,{sit:true,reach:true})}${paper(400,400)}</svg>`,
+garden:`<svg class="ink" viewBox="0 0 400 400" role="img" aria-label="Rajzolt illusztráció: kert fával, homokozóval, virágokkal és játszó kisgyermekkel">${rough(`<rect class="nl" width="400" height="400" fill="#dff0f2"/><circle class="nl" cx="320" cy="80" r="36" fill="${Y}"/><path d="M0 250C100 220 300 220 400 250V400H0Z" fill="${GL}"/><path d="M0 300C120 280 280 290 400 280V400H0Z" fill="${G}"/><path class="nl" d="M0 300C120 280 280 290 400 280V400H0Z" fill="url(#hatch)" opacity=".35"/><rect x="92" y="150" width="18" height="130" fill="#8a6247"/>${[[100,130,56,G],[66,160,34,G],[136,150,36,GD],[100,96,34,GD]].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('')}${[[80,120],[124,140],[100,170]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${R}"/>`).join('')}<rect x="190" y="320" width="170" height="44" rx="10" fill="#f1d29a"/><rect x="190" y="310" width="170" height="16" rx="8" fill="#c9a66a"/><path d="M300 318 l12 -18 l12 18z" fill="${T}"/><path d="M336 316 l14 -14 v14z" fill="${R}"/>${flower(40,360,R)}${flower(70,370,Y)}${flower(160,368,LIL)}${tuft(120,384)}${tuft(380,370)}`)}${kid(250,350,1.05,4,R,{sit:true,reach:true})}${butterfly(Y,'bf3')}${paper(400,400)}</svg>`,
+sleep:`<svg class="ink" viewBox="0 0 400 400" role="img" aria-label="Rajzolt illusztráció: pihenősarok kis ágyakkal, alvó kisgyermekekkel, plüssnyuszival és holdas ablakkal">${rough(`<rect class="nl" width="400" height="400" fill="#e5eef3"/><rect x="250" y="50" width="110" height="100" fill="#2c4a63"/><path d="M305 50v100M250 100h110" stroke="#e5eef3" stroke-width="5"/><circle class="nl" cx="285" cy="80" r="16" fill="#fff6cf"/><circle class="nl" cx="293" cy="74" r="14" fill="#2c4a63"/>${[[330,70],[340,120],[270,128]].map(([x,y])=>`<circle class="nl" cx="${x}" cy="${y}" r="2.5" fill="#fff6cf"/>`).join('')}<rect y="290" width="400" height="110" fill="#cddde5"/>`+[40,215].map((x,j)=>`<g transform="translate(${x} 200)"><rect width="150" height="96" rx="14" fill="${T}"/><rect x="10" y="24" width="130" height="46" rx="10" fill="#fff"/><rect x="10" y="24" width="44" height="28" rx="10" fill="${P}"/><path d="M54 40h86v30H54z" fill="${j?GL:Y}"/><path class="nl" d="M62 48h70M62 58h70" stroke="#fff" stroke-width="2" opacity=".6"/><circle cx="36" cy="34" r="13" fill="${SK[j+1]}"/><path d="M23 30 a13 13 0 0 1 26 0z" fill="${HR[j+1]}"/><path class="nl" d="M30 38 q3 2 6 0M38 38 q3 2 6 0" stroke="#2b3a40" stroke-width="1.6" fill="none"/><rect x="10" y="90" width="10" height="20" fill="${TD}"/><rect x="130" y="90" width="10" height="20" fill="${TD}"/></g>`).join('')+`<g transform="translate(120 214)"><ellipse cx="0" cy="10" rx="10" ry="12" fill="#e8c6a8"/><ellipse cx="-5" cy="-6" rx="3.5" ry="9" fill="#e8c6a8"/><ellipse cx="5" cy="-6" rx="3.5" ry="9" fill="#e8c6a8"/></g>`)}<g class="zzz"><text x="92" y="186" font-family="Fraunces,serif" font-size="22" fill="${T}">z</text><text x="104" y="168" font-family="Fraunces,serif" font-size="16" fill="${T}">z</text><text x="268" y="186" font-family="Fraunces,serif" font-size="22" fill="${T}">z</text></g>${paper(400,400)}</svg>`,
+meal:`<svg class="ink" viewBox="0 0 400 400" role="img" aria-label="Rajzolt illusztráció: kis asztal tányérokkal, poharakkal és gyümölcsös tállal, mellette önállóan kanalazó kisgyermek">${rough(`<rect class="nl" width="400" height="400" fill="#fff6dc"/><rect class="nl" width="400" height="300" fill="url(#dots)" opacity=".4"/><rect y="300" width="400" height="100" fill="${S}"/><ellipse cx="200" cy="270" rx="168" ry="52" fill="#fff"/><path d="M32 270v14c0 28 76 52 168 52s168-24 168-52v-14c0 28-76 52-168 52S32 298 32 270z" fill="#e8d8cc"/><rect x="66" y="310" width="12" height="60" fill="${T}"/><rect x="322" y="310" width="12" height="60" fill="${T}"/>${[[110,262],[290,262]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="34" ry="12" fill="${P}"/><ellipse cx="${x}" cy="${y-3}" rx="20" ry="7" fill="${Y}"/>`).join('')}<ellipse cx="200" cy="296" rx="40" ry="12" fill="${SKY}"/><circle cx="186" cy="288" r="8" fill="${R}"/><circle cx="200" cy="284" r="8" fill="${Y}"/><circle cx="214" cy="288" r="8" fill="${GL}"/><rect x="146" y="228" width="16" height="24" rx="4" fill="#fff"/><rect class="nl" x="148" y="236" width="12" height="14" rx="2" fill="${SKY}" opacity=".6"/><rect x="250" y="228" width="16" height="24" rx="4" fill="#fff"/>`)}${kid(352,372,1.05,1,SKY,{reach:true,stripe:true})}${kid(60,372,1,3,Y,{stripe:false})}${paper(400,400)}</svg>`
+};
+$('rooms').innerHTML=[["room","Csoportszoba","Kisgyermekméretű bútorok, sok szabad tér a játékhoz és a mozgáshoz."],["garden","Kert","Homokozó, árnyékot adó fa. Az időjárástól függően naponta levegőzünk."],["sleep","Pihenősarok","Saját ágy, átmeneti tárgy, nyugodt félhomály."],["meal","Étkezés","Kis asztalok, ahol a kisgyermekek saját tempójukban, egyre önállóbban étkeznek."]].map(([a,h,t])=>`<div class="room"><figure><div class="art">${rooms[a]}</div><figcaption>${h}<span>${t}</span></figcaption></figure></div>`).join('');
 
-/* team */
-const portrait=(bg,top,i)=>`<svg viewBox="0 0 400 500" role="img" aria-label="Illusztrált portré, a nevelő fotója később kerül ide"><rect width="400" height="500" fill="${bg}"/><circle cx="320" cy="90" r="30" fill="#fff" opacity=".5"/><circle cx="70" cy="160" r="10" fill="#fff" opacity=".5"/>${adult(200,500,2.7,i,top)}</svg>`;
-$('team').innerHTML=[["#ffe0cf",T,0,"Kisgyermeknevelő","Napsugár csoport"],["#dff0f2",G,2,"Kisgyermeknevelő","Szivárvány csoport"],["#fff1c9",R,3,"Helyettes kisgyermeknevelő","Mindkét csoport"]].map(([bg,top,i,h,t])=>`<div class="person"><div class="art">${portrait(bg,top,i)}</div><h3>${h}</h3><p class="soft" style="margin:0">${t} · bemutatkozás hamarosan</p></div>`).join('');
+/* ---------- team ---------- */
+const portrait=(bg,top,i,o)=>`<svg class="ink" viewBox="0 0 400 500" role="img" aria-label="Rajzolt portré-helyőrző, a kisgyermeknevelő fotója később kerül ide">${rough(`<rect class="nl" width="400" height="500" fill="${bg}"/><rect class="nl" width="400" height="500" fill="url(#dots)" opacity=".5"/><circle class="nl" cx="320" cy="90" r="30" fill="#fff" opacity=".6"/>${flower(60,470,R)}${flower(340,470,Y)}`)}${adult(200,520,2.75,i,top,o)}${paper(400,500)}</svg>`;
+$('team').innerHTML=[["#ffe0cf",T,0,{necklace:true},"Kisgyermeknevelő","Napsugár csoport"],["#dff0f2",G,2,{bun:true},"Kisgyermeknevelő","Szivárvány csoport"],["#fff1c9",R,3,{glasses:true},"Helyettes kisgyermeknevelő","Mindkét csoport"]].map(([bg,top,i,o,h,t])=>`<div class="person"><div class="art">${portrait(bg,top,i,o)}</div><h3>${h}</h3><p class="soft" style="margin:0">${t} · bemutatkozás hamarosan</p></div>`).join('');
+
+/* ---------- floating doodles in sections ---------- */
+const dood={star:`<svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="${Y}" stroke="#2b3a40" stroke-width="2" stroke-linejoin="round"/></svg>`,
+heart:`<svg viewBox="0 0 40 40"><path d="M20 34S4 24 4 13a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 21-16 21z" fill="${R}" stroke="#2b3a40" stroke-width="2" stroke-linejoin="round"/></svg>`,
+leaf:`<svg viewBox="0 0 40 40"><path d="M6 34C6 14 20 4 36 4c0 18-12 30-30 30z" fill="${GL}" stroke="#2b3a40" stroke-width="2" stroke-linejoin="round"/><path d="M8 32L30 10" stroke="#2b3a40" stroke-width="1.6"/></svg>`,
+swirl:`<svg viewBox="0 0 40 40"><path d="M20 20m-2 0a2 2 0 1 1 4 0a6 6 0 1 1 -10 -2a10 10 0 1 1 16 8" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/></svg>`,
+bean:`<svg viewBox="0 0 40 40"><path d="M5 24c0-7 7-10 13-7 4 2 7 1 10-2 6-4 12 2 10 8s-8 10-15 10C12 33 5 31 5 24z" fill="${O}" stroke="#2b3a40" stroke-width="2"/><path d="M22 16c-1-6 2-10 8-11 0 6-3 10-8 11z" fill="${G}" stroke="#2b3a40" stroke-width="1.6"/></svg>`};
+const placeD=[['rolunk',[['star','6%','12%',34],['leaf','92%','20%',30],['swirl','48%','86%',28]]],['fejlodes',[['heart','4%','10%',30],['star','94%','8%',38],['bean','90%','92%',40],['leaf','3%','80%',28]]],['hazunk',[['star','94%','10%',30],['swirl','2%','60%',30]]],['nap',[['bean','95%','20%',36],['heart','3%','30%',26]]],['nevelok',[['heart','95%','14%',30],['leaf','2%','40%',30],['star','50%','6%',26]]],['gyik',[['swirl','95%','80%',30],['star','4%','86%',30]]]];
+for(const [id,list] of placeD){const sec=document.getElementById(id);if(!sec)continue;sec.insertAdjacentHTML('beforeend',list.map(([k,x,y,s],n)=>`<span class="doodle fl${n%3}" aria-hidden="true" style="left:${x};top:${y};width:${s}px;height:${s}px">${dood[k]}</span>`).join(''))}
+
 
 /* live day */
 const day=[[420,"7:00","Érkezés","Személyes fogadás, szabad játék."],[480,"8:00","Reggeli","Kézmosás, majd reggeli."],[540,"9:00","Játék, mondóka","Szabad játék, ének, mese."],[570,"9:30","Tízórai, levegőzés","Gyümölcs, majd a kertben."],[660,"11:00","Ebéd","Saját tempóban, egyre önállóbban."],[720,"12:00","Alvás","Saját ágy, átmeneti tárgy."],[900,"15:00","Uzsonna","Utána nyugodt játék."],[960,"16:00","Hazaindulás","Átadás, a nap eseményei."]];

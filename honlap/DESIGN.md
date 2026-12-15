@@ -71,6 +71,12 @@ A felhasználó kérése: látványosabb, modern és minőségi, de gyerekközpo
 - **Új tartalom:** hat fejlődési terület („Amiben később segít” sorral), öt szakmai alapelv (saját kisgyermeknevelő, gondozás mint nevelés, szabad játék és mozgás, fejlődési napló, kapcsolat a családdal), bizalmi sáv.
 - **Logó:** barack-narancs bab zöld hajtással, kisbetűs „babszem” Fraunces felirat.
 
+## Rajzolt, mozgó illusztrációk (2026-12-15, aktuális)
+
+- **Rajzolt hatás:** közös SVG-szűrő (enyhe remegés, „kézzel húzott” kontúr), tusszerű körvonal (#2b3a40) minden formán, satírozott árnyék, pöttyös tapéta- és cserépminta, papírszemcse.
+- **Nyitókép:** cseréptető, téglakémény, kerek padlásablak a bab-logóval; bal szobában függöny, könyvespolc, gyermekrajzok, mesét olvasó kisgyermeknevelő két kisgyermekkel, kockatorony, cserepes növény; jobb szobában festőállvány, kis asztal festő kisgyermekekkel, zsírkrétás poharak, mobildísz, futónövény; a kertben gyümölcsfa madárodúval, hinta, homokozó vödörrel és lapáttal, kerítés, virágok, fűcsomók, kőlapos ösvény; a háttérben távoli dombok és torony.
+- **Mozgás:** forgó napsugarak, úszó felhők, repülő madarak, két pillangó, kéményfüst, lengő hinta és mobildísz, integető kisgyermek, pislogó szemek, lebegő szívek, „zzz” a pihenősaroknál, lebegő rajzolt díszek (csillag, szív, levél, csiga, bab) a szakaszokban, rugalmas ikonmozgás és kártyaemelés egérrel. `prefers-reduced-motion` esetén minden animáció kikapcsol.
+
 ## Névötletek
 
 Szempontok: rövid, kimondható, könnyen megjegyezhető; nem gyerekes; nem ütközik a győri és környékbeli bölcsődék nevével; jól hangzik „…Családi Bölcsőde” formában; elérhető domain legyen.
