@@ -128,14 +128,14 @@ footer{font-size:.78rem;color:var(--muted);max-width:90ch}
 .dyn{display:flex;flex-direction:column;gap:8px}
 .srow,.prow{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:6px 8px;background:var(--bg)}
 .srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.prow{grid-template-columns:minmax(0,1fr) 74px 74px}
+.prow{grid-template-columns:minmax(0,1fr) 70px 70px 70px}
 .srow .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.85rem}
 .srow label,.prow label{display:flex;flex-direction:column;gap:2px;font-size:.72rem;color:var(--muted);min-width:0}
 .srow input,.srow select,.prow input{width:100%;min-width:0;padding:5px 7px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:.86rem;font-variant-numeric:tabular-nums}
 .srow input[type=number],.prow input[type=number]{text-align:right}
 .srow .info{grid-column:1/-1;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .srow .info.bad{color:var(--bad)}
-.prow .amt{grid-column:1/3;font-size:.82rem;font-variant-numeric:tabular-nums;align-self:center}
+.prow .amt{grid-column:1/4;font-size:.82rem;font-variant-numeric:tabular-nums;align-self:center}
 .x{border:0;background:none;color:var(--muted);font-size:.78rem;text-decoration:underline;padding:2px 4px}
 .x:disabled{opacity:.4;cursor:default}
 .sum.bad b{color:var(--bad)}
@@ -359,13 +359,16 @@ function newHelper(p){var f=p.helpers.filter(function(r){return r.r==="F"}).leng
   var role=p.mode==="paid"?"P":p.mode==="funded"?"F":(f<nF(p)?"F":"P");p.helpers.push(tplRow(p,p.helpers,role,1));sortRows(p.helpers)}
 
 /* ---------- Vételár ---------- */
-function payAt(p){var o={};if(p.price>0)p.pay.forEach(function(r){o[r.m]=(o[r.m]||0)+p.price*r.pct/100});return o}
+function payK(r){return Math.max(1,r.k|0)}
+function payAt(p){var o={};if(p.price>0)p.pay.forEach(function(r){var k=payK(r),a=p.price*r.pct/100/k;for(var j=0;j<k;j++)o[r.m+j]=(o[r.m+j]||0)+a});return o}
+function payEnd(r){return r.m+payK(r)-1}
 function paySum(p){var s=0;p.pay.forEach(function(r){s+=r.pct});return Math.round(s*100)/100}
 function placesF(p){return nF(p)*p.fKids}
 var PAYTPL=[
  {n:"Egy összegben",r:[{n:"Egy összegben",pct:100,m:0}]},
  {n:"Két részlet (50/50)",r:[{n:"Első részlet",pct:50,m:0},{n:"Második részlet",pct:50,m:6}]},
- {n:"Sikerhez kötött (20/50/30)",r:[{n:"Foglaló",pct:20,m:0},{n:"A bejegyzéskor",pct:50,m:3},{n:"Az első normatíva után",pct:30,m:6}]}];
+ {n:"Sikerhez kötött (20/50/30)",r:[{n:"Foglaló",pct:20,m:0},{n:"A bejegyzéskor",pct:50,m:3},{n:"Az első normatíva után",pct:30,m:6}]},
+ {n:"Foglaló + 24 havi részlet",r:[{n:"Foglaló",pct:10,m:0},{n:"Havi részletek",pct:90,m:7,k:24}]}];
 
 /* ---------- Számítás ---------- */
 function kidsAt(p,m,steady){var a=0,b=0,F=nF(p),T=F+nP(p);for(var i=0;i<T;i++){var om=1+i*p.stagger;if(steady||m>=om){var f=steady?1:Math.min(1,(m-om+1)/Math.max(1,p.ramp));if(i<F)a+=p.fKids*p.occF/100*f;else b+=p.kids*p.occ/100*f}}return {f:a,p:b,n:a+b}}
@@ -485,7 +488,7 @@ function clean(o,old){var p=cp(DEF);
     else if(k==="ownerUnit"){if(v==="F"||v==="P")p.ownerUnit=v}
     else if(k==="carers"){var c=cleanRows(v,["F","P","S"],16);if(c)p.carers=c}
     else if(k==="helpers"){var h=cleanRows(v,["F","P"],16);if(h)p.helpers=h}
-    else if(k==="pay"){if(Array.isArray(v)){var pp=[];v.slice(0,8).forEach(function(x){if(!x||typeof x!=="object")return;var pc=+x.pct,m=+x.m|0;pp.push({n:String(x.n==null?"":x.n).slice(0,40),pct:isFinite(pc)?Math.min(100,Math.max(0,pc)):0,m:Math.min(120,Math.max(0,m))})});if(pp.length)p.pay=pp}}
+    else if(k==="pay"){if(Array.isArray(v)){var pp=[];v.slice(0,8).forEach(function(x){if(!x||typeof x!=="object")return;var pc=+x.pct,m=+x.m|0;var kk=Math.min(60,Math.max(1,+x.k|0||1)),o={n:String(x.n==null?"":x.n).slice(0,40),pct:isFinite(pc)?Math.min(100,Math.max(0,pc)):0,m:Math.min(120,Math.max(0,m))};if(kk>1)o.k=kk;pp.push(o)});if(pp.length)p.pay=pp}}
     else if(typeof v==="string"&&validOpt(k,v))p[k]=v}
   for(var fk in FIELDS){var f=FIELDS[fk];if(f.min!=null)p[fk]=Math.min(f.max,Math.max(f.min,p[fk]))}
   p.price=Math.min(500000000,Math.max(0,p.price));p.ownerCost=Math.min(2000000,Math.max(0,p.ownerCost));
@@ -644,19 +647,21 @@ function drawPrice(){
     pc.addEventListener("input",function(){var v=parseFloat(pc.value);if(isNaN(v))return;x.pct=Math.min(100,Math.max(0,v));dynChanged()});pc.addEventListener("blur",function(){pc.value=x.pct});
     var mi=lab("Hónap",numInput("pm-"+i,0,120,1,"Hónap"));mi.value=x.m;
     mi.addEventListener("input",function(){var v=parseInt(mi.value,10);if(isNaN(v))return;x.m=Math.min(120,Math.max(0,v));dynChanged()});mi.addEventListener("blur",function(){mi.value=x.m});
+    var ki=lab("Hány hónap",numInput("pk-"+i,1,60,1,"Hány havi részletben"));ki.value=payK(x);
+    ki.addEventListener("input",function(){var v=parseInt(ki.value,10);if(isNaN(v))return;v=Math.min(60,Math.max(1,v));if(v>1)x.k=v;else delete x.k;dynChanged()});ki.addEventListener("blur",function(){ki.value=payK(x)});
     row.appendChild(el("span",{"class":"amt",id:"pa-"+i}));
     var d=el("button",{type:"button","class":"x","aria-label":"Részlet törlése: "+(i+1)},"Törlés");if(P.pay.length<2)d.disabled=true;
     d.addEventListener("click",function(){P.pay.splice(i,1);active="";drawPrice();persist();render()});row.appendChild(d);box.appendChild(row)});
   var add=el("button",{type:"button","class":"btn"},"Részlet hozzáadása");if(P.pay.length>=8)add.disabled=true;
-  add.addEventListener("click",function(){var last=P.pay[P.pay.length-1],rest=Math.max(0,100-paySum(P));P.pay.push({n:(P.pay.length+1)+". részlet",pct:rest,m:last?Math.min(120,last.m+3):0});active="";drawPrice();persist();render()});
+  add.addEventListener("click",function(){var last=P.pay[P.pay.length-1],rest=Math.max(0,100-paySum(P));P.pay.push({n:(P.pay.length+1)+". részlet",pct:rest,m:last?Math.min(120,payEnd(last)+3):0});active="";drawPrice();persist();render()});
   var ar=el("div",{"class":"row"});ar.appendChild(add);box.appendChild(ar);
   var s=el("div",{"class":"sum",id:"paySumRow"});s.appendChild(el("span",null,"Összesen"));s.appendChild(el("b",{id:"paySum"}));box.appendChild(s);
-  box.appendChild(el("div",{"class":"hint"},"Hónap: 0 = az induláskor, a beruházással együtt; 1 = az első működési hónapban, és így tovább. A normatíva kezdő hónapját a Fenntartó, állami támogatás csoportban állíthatod."));
+  box.appendChild(el("div",{"class":"hint"},"Hónap: 0 = az induláskor, a beruházással együtt; 1 = az első működési hónapban, és így tovább. Hány hónap: ha 1-nél több, a részlet egyenlő havi összegekre oszlik a megadott hónaptól kezdve. A normatíva kezdő hónapját a Fenntartó, állami támogatás csoportban állíthatod."));
   payInfo();
 }
 function payInfo(){var ph=$("#priceHint");if(!ph)return;var pl=placesF(P)||(nF(P)*P.fKids+nP(P)*P.kids);
   ph.textContent=P.price>0?"≈ "+ft(P.price/Math.max(1,pl))+" / "+(placesF(P)?"befogadott hely":"férőhely")+" ("+pl+" helyre)":"0: nincs vételár.";
-  P.pay.forEach(function(x,i){var e=$("#pa-"+i);if(e)e.textContent=ft(P.price*x.pct/100)+(x.m>+P.horizon?" · a számított időszakon túl":"")});
+  P.pay.forEach(function(x,i){var e=$("#pa-"+i),k=payK(x),t=P.price*x.pct/100;if(e)e.textContent=ft(t)+(k>1?" = "+k+" × "+ft(t/k)+", "+x.m+"–"+payEnd(x)+". hónap":"")+(payEnd(x)>+P.horizon?" · részben vagy egészen a számított időszakon túl":"")});
   var s=paySum(P),ok=Math.abs(s-100)<0.01;$("#paySum").textContent=(s+"").replace(".",",")+"% = "+ft(P.price*s/100)+(ok?"":" (100% kell)");$("#paySumRow").className="sum"+(ok?"":" bad")}
 
 /* ---------- Megjelenítés ---------- */
@@ -680,7 +685,7 @@ function render(){
   k.appendChild(kpi("Fedezeti kihasználtság",ok?Math.ceil(R.occBE)+"%":(R.occBE<=0?"0%":"nem érhető el"),ok?"kb. "+(Math.round(R.occBE*bc/10)/10).toString().replace(".",",")+" gyerek a "+bc+(NF>0&&NP>0?" fizetős":"")+" helyből":(R.occBE<=0?"már üresen is nyereséges":"ezen a díjon teli házzal sem")));
   k.appendChild(R.loss?kpi("Forrásigény",mft(R.need)+"+",(+P.horizon/12)+" év alatt ennyi pénzt kellene betenni, és utána is havi "+mft(-st.profit)+" hiány marad","neg")
     :kpi("Induló forrásigény",mft(R.need),"beruházás, vételár és a felfutás veszteséges hónapjai együtt"));
-  if(P.price>0){var pl=placesF(P)||st.cap,n=P.pay.filter(function(x){return x.pct>0}).length;
+  if(P.price>0){var pl=placesF(P)||st.cap,n=0;P.pay.forEach(function(x){if(x.pct>0)n+=payK(x)});
     k.appendChild(kpi("Vételár",mft(P.price),"≈ "+ft(P.price/Math.max(1,pl))+" / hely, "+(n>1?n+" részletben":"egy összegben")+(R.paid<P.price-1?"; a számított időszakban "+mft(R.paid):"")))}
   if(R.A.adv>0){var rmM=R.A.months.length?R.A.months.join(", ")+". hónap":"a számított időszakon túl";
     k.appendChild(kpi("Normatíva-előleg",mft(R.A.adv),"többlet az első 12 hónapban; visszafizetés: "+rmM+(R.A.int>0?", kamat kb. "+mft(R.A.int):"")))}
@@ -716,7 +721,7 @@ function warns(R){
   if(R.A.adv>0){add("Előre lehívott normatíva: az első 12 hónapban "+mft(R.A.adv)+" többletet kapsz a tényleges létszámhoz képest. Ezt az elszámolás után"+(R.A.int>0?" kb. "+mft(R.A.int)+" kamattal együtt":"")+" vissza kell fizetni; a pénzáram ezt a visszafizetés hónapjában le is vonja. Csak akkor kérd, ha a létszám valóban betölthető, és a Kincstárral egyeztetted.");
     if(R.A.late>0)add("A normatíva-előleg egy részének ("+mft(R.A.late)+") visszafizetése a számított időszakon túl esik, ezért a pénzáram végén nincs levonva.",1)}
   if(P.price>0){var s=paySum(P);if(Math.abs(s-100)>=0.01)add("A vételár részletei együtt "+(s+"").replace(".",",")+"%-ot adnak ki; 100% kell.",1);
-    if(P.pay.some(function(x){return x.m>+P.horizon&&x.pct>0}))add("Van vételár-részlet a számított időszakon túl; az nem szerepel a pénzáramban.",1)}
+    if(P.pay.some(function(x){return payEnd(x)>+P.horizon&&x.pct>0}))add("Van vételár-részlet a számított időszakon túl; az nem szerepel a pénzáramban.",1)}
   if(P.form==="forprofit"&&!P.vatOn&&R.st.rev*12>20000000)add("Forprofit fenntartónál 20 millió Ft éves bevétel felett a díj a törvény szövege szerint áfás. Adótanácsadóval ellenőrizendő.");
   if(P.openMonths<11)add("A nyári zárás legfeljebb 5 hét lehet.");
 }
