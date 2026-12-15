@@ -58,7 +58,19 @@ Szempontok: rövid, kimondható, könnyen megjegyezhető; nem gyerekes; nem ütk
 
 **Az ütközésvizsgálat korlátja:** csak a győri és agglomerációs nyilvántartási adatokkal vetettem össze. A végső döntés előtt ellenőrizni kell: a SZÁP országos szolgáltatói nyilvántartást, a cégnévütközést (e-cegjegyzek.hu), a védjegyeket (SZTNH, e-kutatás), a .hu domain elérhetőségét, valamint a Facebook- és Instagram-nevet.
 
+### Második kör és rövidlista (2026-12-15)
+
+A felhasználó az első ötöt elvetette, és tíz újabbat kért: Kis Kikötő, Két Ablak, Lámpás, Zugoly, Gombolyag, Papírhajó, Hinta, Babszem, Kerekecske, Bukfenc. (A Ringató és a Bóbita szándékosan kimaradt: az egyik ismert országos márka, a másik nagyon gyakori bölcsőde- és óvodanév.)
+
+**Rövidlista:** Babszem, Gombolyag, Bukfenc. Logó- és fejlécvázlat: `honlap/nevek.html`.
+
+| Név | Logóötlet | Szlogenötlet | Fő kockázat |
+|---|---|---|---|
+| Babszem | sötét bab zöld hajtással | „Kicsi csoport, nagy figyelem.” | hangzásban közel a Babóca (Rábapatona) névhez |
+| Gombolyag | fonalgombolyag kifutó szállal | „Ahol minden szál összefut.” | hosszabb, három szótag |
+| Bukfenc | gördülő ív labdával | „Bátor kis lépések, minden nap.” | mozgásközpontú, torna- és játszóházak is használják |
+
 ## Nyitott döntések
 
-- Végső név (a fenti listából vagy más).
+- Végső név: Babszem, Gombolyag vagy Bukfenc.
 - Logó: a ház- vagy hajómotívum egyszerűsített változata a névhez igazítva (a név kiválasztása után).

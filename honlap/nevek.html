@@ -1,0 +1,128 @@
+<title>Bölcsődenév rövidlista</title>
+<meta name="claude:search" content="Három névjelölt összehasonlítása egy győri családi bölcsőde számára: Babszem, Gombolyag és Bukfenc. Mindegyikhez logóvázlat, mobilos fejléc, szlogenötlet, erősségek és kockázatok. Arculati névválasztó, logó mockup.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10232a);--field:light-dark(#ffd9c2,#1b3a44);--soft:light-dark(#fff1e8,#163039);
+--deep:light-dark(#0f4c5c,#9fd3dc);--acc:light-dark(#d94a22,#ff7a52);--leaf:light-dark(#4f8a70,#7cc3a2);
+--ink:light-dark(#1d2a30,#eef4f5);--mute:light-dark(#55656c,#a9bcc1);--line:light-dark(#e9d6ca,#2a4a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;font-weight:600;color:var(--deep);line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font-size:18px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--field);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(32px,5vw,64px))}
+.lead{font-size:clamp(18px,2vw,20px)}
+.mute{color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.c{background:var(--soft);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.mark{background:var(--bg);border-radius:16px;padding:28px 18px;display:grid;justify-items:center;gap:10px;text-align:center}
+.mark svg{width:120px;height:120px}
+.word{font:600 34px/1 Lexend,sans-serif;color:var(--deep)}
+.sub{font-size:15px;color:var(--mute)}
+.tag{font:600 19px/1.3 Lexend,sans-serif;color:var(--acc);text-align:center}
+.phone{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ph-h{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ph-h svg{width:36px;height:36px;flex:none}
+.ph-h b{font:600 17px/1.1 Lexend,sans-serif;color:var(--deep)}
+.ph-h small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.ph-h i{margin-left:auto;flex:none;background:var(--acc);color:#fff;font:700 12px "Nunito Sans",sans-serif;font-style:normal;padding:7px 9px;border-radius:8px}
+.ph-b{background:var(--field);padding:16px 14px}
+.ph-b span{display:inline-block;background:var(--bg);color:var(--deep);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.ph-b p{font:600 20px/1.15 Lexend,sans-serif;color:var(--deep);margin:0}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:4px}
+.pro b{color:var(--leaf)}.con b{color:var(--acc)}
+.check{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px;counter-reset:k;list-style:none;padding:0}
+.check li{background:var(--bg);border-radius:14px;padding:16px;counter-increment:k}
+.check li::before{content:counter(k);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deep);color:var(--bg);font:600 15px Lexend,sans-serif;margin-bottom:8px}
+@media(max-width:900px){.check{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.check{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band top">
+  <div class="wrap">
+    <h1>Babszem, Gombolyag vagy Bukfenc?</h1>
+    <p class="lead">Három névjelölt ugyanazzal a színvilággal és betűtípussal, amit a honlap prototípusa használ: logóvázlat, mobilos fejléc és egy szlogenötlet mindegyikhez.</p>
+    <p class="mute">A logók első vázlatok. A végleges logót a név kiválasztása után érdemes grafikussal finomítani.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid" id="cards"></div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Mielőtt véglegesítjük</h2>
+    <p>Az ütközést eddig csak a győri és környékbeli bölcsődék nevével vetettem össze. A választott névnél ezt az öt dolgot kell még megnézni:</p>
+    <ol class="check">
+      <li><b>Országos nyilvántartás</b><br><span class="mute">SZÁP intézménykereső: van-e azonos nevű bölcsőde vagy óvoda.</span></li>
+      <li><b>Cégnév</b><br><span class="mute">e-cegjegyzek.hu: foglalt-e a név nonprofit kft.-ként.</span></li>
+      <li><b>Védjegy</b><br><span class="mute">SZTNH e-kutatás, 41. és 43. osztály.</span></li>
+      <li><b>Domain</b><br><span class="mute">.hu domain szabad-e, rövid és ékezet nélkül.</span></li>
+      <li><b>Közösségi oldalak</b><br><span class="mute">Facebook- és Instagram-név szabad-e.</span></li>
+    </ol>
+  </div>
+</section>
+
+<script>
+{
+const logos={
+babszem:`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="var(--field)"/>
+ <path d="M58 52 C56 38 64 28 76 26 C76 38 68 48 58 52z" fill="var(--leaf)"/>
+ <path d="M58 54 C56 44 50 38 40 38 C42 48 48 54 58 54z" fill="var(--leaf)" opacity=".7"/>
+ <path d="M24 74 C24 60 38 54 50 60 C58 64 66 62 74 56 C88 48 98 62 94 76 C90 90 74 96 58 94 C38 92 24 88 24 74z" fill="var(--deep)"/>
+ <path d="M52 66 C56 70 62 70 66 66" stroke="var(--field)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+ <ellipse cx="38" cy="72" rx="7" ry="4" fill="#fff" opacity=".22"/></svg>`,
+gombolyag:`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="var(--field)"/>
+ <circle cx="56" cy="56" r="30" fill="var(--deep)"/>
+ <g fill="none" stroke="var(--field)" stroke-width="3" stroke-linecap="round" opacity=".75">
+  <path d="M32 46 C46 40 66 44 80 58"/><path d="M30 60 C46 52 70 58 84 72"/><path d="M40 80 C52 70 70 70 78 80"/>
+  <path d="M50 27 C42 42 44 66 58 86"/></g>
+ <path d="M80 74 C92 84 96 96 86 100 C76 104 70 94 80 92 C92 90 100 98 106 104" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/></svg>`,
+bukfenc:`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="var(--field)"/>
+ <path d="M30 78 A32 32 0 1 1 90 78" fill="none" stroke="var(--deep)" stroke-width="12" stroke-linecap="round"/>
+ <circle cx="88" cy="44" r="11" fill="var(--acc)"/>
+ <path d="M24 92 H96" stroke="var(--deep)" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+ <circle cx="40" cy="92" r="3" fill="var(--deep)" opacity=".35"/><circle cx="80" cy="92" r="3" fill="var(--deep)" opacity=".35"/></svg>`
+};
+const names=[
+ {k:"babszem",n:"Babszem",tag:"Kicsi csoport, nagy figyelem.",
+  hero:"Kis csoport, ismerős arcok, nyugodt napok.",
+  idea:"A kicsi, de bátor Babszem Jankó és a csírázó bab: kicsiből nő nagy. A logóban zöld hajtás, mert itt valóban a növekedésről szól.",
+  pro:["Magyaros, mesei, mindenki ismeri","Rövid, két szótag, jól kiejthető","A „kicsi, de bátor” üzenet illik a beszoktatáshoz"],
+  con:["Közel áll a Mákszemhez és a Babóca (Rábapatona) névhez: hasonló hangzás","Bab-, mag-nevek országosan gyakoriak lehetnek, alaposan ellenőrizni"]},
+ {k:"gombolyag",n:"Gombolyag",tag:"Ahol minden szál összefut.",
+  hero:"Puha kezdet, biztos kapcsolatok.",
+  idea:"Puha, meleg, összetartó. A gombolyagból kifutó szál a kapcsolatot jelenti a gyerek, a nevelő és a szülő között.",
+  pro:["A legeredetibb a háromból, valószínűleg ritka név","Meleg, felnőttes, nem gyerekes","Jól bővíthető képi világ: fonal, kötés, takaró"],
+  con:["Hosszabb, három szótag, a „gy” idegen ajkúaknak nehéz","Egyeseknek a „gombolyodik” bonyodalmat is jelenthet"]},
+ {k:"bukfenc",n:"Bukfenc",tag:"Bátor kis lépések, minden nap.",
+  hero:"Mozgás, játék, biztonság. Kis csoportban.",
+  idea:"Mozgás, vidámság, bátorság. A logó egy gördülő ív és egy labda: egy bukfenc pillanatképe.",
+  pro:["Energikus, jól megjegyezhető","Kiemeli a mozgást és a kert használatát","Rövid domain és közösségi név"],
+  con:["Mozgáskorlátozott vagy óvatos szülőknek kevésbé „nyugodt”","Torna- és játszóházak gyakran használják a szót"]}
+];
+document.getElementById('cards').innerHTML=names.map(x=>`
+<article class="c">
+ <div class="mark">${logos[x.k]}<div class="word">${x.n}</div><div class="sub">Családi Bölcsőde · Győr</div></div>
+ <div class="tag">„${x.tag}”</div>
+ <div class="phone" aria-label="Mobilos fejléc vázlat">
+  <div class="ph-h">${logos[x.k]}<b>${x.n}<small>Családi Bölcsőde · Győr</small></b><i>Jelentkezés</i></div>
+  <div class="ph-b"><span>Nyitás 2027 tavaszán</span><p>${x.hero}</p></div>
+ </div>
+ <p style="margin:0">${x.idea}</p>
+ <div class="pro"><b>Mellette</b><ul>${x.pro.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+ <div class="con"><b>Ellene</b><ul>${x.con.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+</article>`).join('');
+}
+</script>
