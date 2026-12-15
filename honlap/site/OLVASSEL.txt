@@ -1,0 +1,22 @@
+BABSZEM CSALÁDI BÖLCSŐDE – HONLAP (előzetes változat)
+
+Tartalom
+- index.html ........ a honlap (főoldal + karrier aloldal a #karrier címen)
+- szuloi-app.html ... a szülői app kattintható prototípusa (minta-adatokkal)
+
+Megnyitás
+Kattintson duplán a fájlra: bármely böngészőben megnyílik, telepítés nélkül.
+A betűtípusok internetkapcsolattal töltődnek be; offline az oldal tartalék betűvel jelenik meg.
+
+Feltöltés tárhelyre
+Mindkét fájl önálló, minden kép és stílus benne van. Bármely statikus tárhelyre
+(pl. Netlify, Cloudflare Pages, GitHub Pages vagy a saját domain tárhelye)
+egyszerűen fel kell tölteni a mappa tartalmát.
+
+Fontos, mielőtt nyilvános lesz
+- Az előjelentkezési űrlap még NEM továbbít és nem tárol adatot. Élesítés előtt
+  be kell kötni (pl. Google Forms vagy EU-s űrlapszolgáltató), és el kell készíteni
+  az adatkezelési tájékoztatót. Részletek: honlap/toborzas.md a projektben.
+- A név (Babszem) ellenőrzése: országos nyilvántartás, cégnév, védjegy, domain.
+- Cím, nyitva tartás, felvételi korhatár, elérhetőség: még helykitöltő.
+- Az illusztrációk a valódi fotókig szerepelnek.
