@@ -23,7 +23,7 @@ Kontraszt: a szöveg mindkét módban legalább 4,5:1. A kiemelő színen fehér
 
 ## Tipográfia
 
-- **Címek:** Lexend 600 (Google Fonts, latin-ext, ő/ű betűkkel). Kerek, jól olvasható, barátságos, de felnőttes.
+- **Címek (első változat, lásd a végleges finomítást lent):** Lexend 600 (Google Fonts, latin-ext, ő/ű betűkkel). Kerek, jól olvasható, barátságos, de felnőttes.
 - **Törzsszöveg:** Nunito Sans 400/700. Puha, mobilon is jól olvasható.
 - Méretek: cím 32–52 px (fluid), alcím 22–26 px, törzs 17 px, segédszöveg legalább 14 px. Sorhossz legfeljebb ~70 karakter.
 - Nagybetűs, ritkított feliratokat nem használunk.
@@ -52,6 +52,16 @@ A felhasználó kérésére a honlap modernebb, látványosabb lett, a színek �
 - **Interaktív beszoktatás:** fülek, folyamatjelző sáv, az első 10 munkanap naptára.
 - **Kereshető GYIK** és **háromlépéses előjelentkezés** folyamatjelzővel.
 - A mozgás finom (lebegő telefon, beúszó üzenetek), `prefers-reduced-motion` esetén kikapcsol.
+
+## Végleges arculati finomítás (2026-12-15)
+
+A cél: a honlap és az arculat úgy hasson, mint egy designstúdió munkája.
+- **Tipográfia:** címek **Fraunces** (karakteres, szerkesztőségi hangulatú serif, dőlt kiemeléssel), szöveg **Figtree**. A Lexend és a Nunito Sans helyett.
+- **Logó:** kisbetűs „babszem” szóvédjegy Fraunces betűvel, előtte barack bab zöld hajtással. A bab-forma a visszatérő arculati elem (pl. a hero mögött).
+- **Illusztrációk:** egységes, sík stílusú saját illusztrációk (két ház 8–8 gyerekkel, naptár, app, csoportszoba, kert, alvósarok, étkezés, portré-helyőrzők) a fotók helyén, amíg nincsenek valódi fotók.
+- **Kivett elemek:** pöttyös szakaszcímkék, fénypacák és pontrács, szaggatott fotókeretek, bento-rács; helyettük váltakozó kép–szöveg sorok, vékony elválasztó vonalak, nagy szerkesztőségi idézet.
+- **Gombok:** teljesen lekerekített (pill) formák; a fő gomb paradicsom (#ff6a3d).
+- **Megosztható változat:** `honlap/site/index.html` – önálló HTML-fájl teljes fejléccel (leírás, Open Graph, favicon), bármely statikus tárhelyre feltölthető.
 
 ## Névötletek
 
