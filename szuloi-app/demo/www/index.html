@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Babszem – demó</title>
+<meta name="description" content="A Babszem Családi Bölcsőde szülői appjának tesztváltozata kitalált adatokkal.">
+<meta name="theme-color" content="#0b2f38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Babszem">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;
+--bg:#f6f1ec;--card:#ffffff;--soft:#fff1e8;--soft2:#eef4f5;--line:#eadfd6;
+--deep:#0f4c5c;--ink:#1d2a30;--mute:#55656c;--acc:#d94a22;
+--night:#0b2f38;--nink:#f2f7f7;--nmute:#a9c6cc;--peach:#ffd2b8;--hot:#ff6a3d;--leaf:#3f7d62;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a1a1f;--card:#122a31;--soft:#183740;--soft2:#10262d;--line:#24434d;--deep:#9fd3dc;--ink:#eef4f5;--mute:#a9bcc1;--acc:#ff7a52}}
+:root[data-theme=dark]{--bg:#0a1a1f;--card:#122a31;--soft:#183740;--soft2:#10262d;--line:#24434d;--deep:#9fd3dc;--ink:#eef4f5;--mute:#a9bcc1;--acc:#ff7a52}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--deep);margin:0;line-height:1.15;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.mute{color:var(--mute)}
+
+/* ---------- start ---------- */
+#start{min-height:100%;background:var(--night);color:var(--nink);display:flex;flex-direction:column;padding:calc(var(--sat) + 28px) max(20px,var(--sar)) calc(var(--sab) + 24px) max(20px,var(--sal))}
+.startin{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:22px;flex:1}
+.word{display:flex;align-items:center;gap:12px}
+.word b{font:600 34px/1 Fraunces,Georgia,serif;color:var(--nink);letter-spacing:-.02em}
+.word small{display:block;font:500 14px Figtree,sans-serif;color:var(--nmute);margin-top:4px}
+.demo{display:inline-flex;align-self:flex-start;gap:6px;align-items:center;background:rgb(255 210 184/.14);color:var(--peach);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+#start h1{color:var(--nink);font-size:clamp(28px,7vw,38px);font-weight:500}
+#start h1 em{color:var(--peach)}
+.rolecards{display:grid;gap:12px}
+.rc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;border:0;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.12);color:var(--nink);border-radius:20px;padding:16px;min-height:76px}
+.rc:active{background:rgb(255 255 255/.12)}
+.rc .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--peach);color:var(--night)}
+.rc b{display:block;font:600 19px Fraunces,Georgia,serif}
+.rc span span{font-size:14px;color:var(--nmute)}
+.rc svg.chev{opacity:.6}
+.startfoot{margin-top:auto;font-size:13px;color:var(--nmute);display:grid;gap:10px}
+.linkbtn{border:0;background:none;color:var(--peach);font-weight:700;padding:8px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- app shell ---------- */
+#app{min-height:100%;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;background:var(--night);color:var(--nink);padding:calc(var(--sat) + 10px) max(16px,var(--sar)) 12px max(16px,var(--sal))}
+.topin{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.top h1{color:var(--nink);font-size:20px;font-weight:600}
+.top small{display:block;font-size:13px;color:var(--nmute);font-family:Figtree,sans-serif}
+.swap{margin-left:auto;border:1px solid rgb(255 255 255/.2);background:transparent;color:var(--nink);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;min-height:40px;display:flex;align-items:center;gap:6px}
+main{flex:1;width:100%;max-width:900px;margin:0 auto;padding:16px max(16px,var(--sar)) calc(var(--sab) + 96px) max(16px,var(--sal))}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:0 var(--sar) var(--sab) var(--sal);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.nav button{border:0;background:transparent;padding:10px 2px 12px;font-size:13px;font-weight:700;color:var(--mute);display:grid;justify-items:center;gap:4px;min-height:60px;position:relative}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current=page]{color:var(--acc)}
+.badge{position:absolute;top:6px;left:calc(50% + 6px);background:var(--hot);color:#fff;font-size:11px;line-height:18px;min-width:18px;padding:0 5px;border-radius:9px}
+.toast{position:fixed;left:50%;bottom:calc(var(--sab) + 80px);transform:translateX(-50%);background:var(--night);color:var(--nink);padding:12px 18px;border-radius:14px;font-weight:700;z-index:20;box-shadow:0 10px 30px -10px rgb(0 0 0/.5);width:max-content;max-width:calc(100vw - 32px);font-size:15px}
+.push{position:fixed;left:12px;right:12px;top:calc(var(--sat) + 8px);z-index:30;max-width:480px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px -12px rgb(0 0 0/.45);border:1px solid var(--line)}
+.push .ic{width:38px;height:38px;flex:none}
+.push b{display:block;font-size:14px}
+.push span{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.push{animation:drop .35s ease-out}@keyframes drop{from{transform:translateY(-120%)}}}
+
+/* ---------- shared bits ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.sect{margin:22px 0 10px;font-size:20px}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:600 19px Fraunces,Georgia,serif;color:#fff;flex:none}
+.ok{border:0;background:var(--hot);color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;min-height:48px}
+.ghost{border:1.5px solid var(--line);background:transparent;border-radius:99px;padding:10px 18px;font-weight:700;min-height:48px}
+.form{display:grid;gap:8px}
+.form label{font-size:14px;font-weight:700}
+textarea,input,select{width:100%;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px}
+textarea{min-height:92px;resize:vertical}
+.empty{color:var(--mute);text-align:center;padding:28px 0}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+
+/* ---------- teacher ---------- */
+.trow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.trow h2{font-size:22px}
+.clock{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 4px 4px 14px;font:600 16px Fraunces,Georgia,serif;color:var(--deep)}
+.clock button{border:0;background:var(--soft2);border-radius:99px;padding:6px 12px;font:700 13px Figtree,sans-serif;color:var(--deep);min-height:36px}
+.kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:620px){.kids{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kid{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px;text-align:left;display:grid;gap:8px;position:relative;min-height:116px}
+.kid[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.kid[aria-pressed=true]::after{content:"";position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.kid b{font:600 17px Fraunces,Georgia,serif;color:var(--deep)}
+.st{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;justify-self:start}
+.st.in{background:#dcefe5;color:#235a42}.st.out,.st.gone{background:#eceff0;color:#55656c}.st.sl{background:#d6e7ec;color:#0f4c5c}.st.ab{background:#fde3d9;color:#a2381a}
+.selrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;font-size:14px;color:var(--mute)}
+.selrow span{flex:1 1 100%}
+.selrow button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;min-height:40px}
+.dock{position:fixed;left:0;right:0;bottom:calc(var(--sab) + 61px);z-index:5;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgb(0 0 0/.35);padding:12px max(12px,var(--sar)) 12px max(12px,var(--sal))}
+.dockin{max-width:900px;margin:0 auto}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(min-width:620px){.acts{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.act{border:0;border-radius:14px;padding:10px 4px;min-height:60px;display:grid;justify-items:center;align-content:center;gap:4px;font-weight:700;font-size:13px;background:var(--soft2);color:var(--deep)}
+.act i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.act:disabled{opacity:.35}
+.sheet h3{font-size:18px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:10px 16px;font-weight:700;min-height:46px}
+.opts button[aria-pressed=true]{background:var(--deep);color:var(--card);border-color:var(--deep)}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.msg b{color:var(--deep)}
+.msg .rep{margin-top:10px;display:flex;gap:8px}
+.msg .rep input{min-height:44px}
+.msg .rep button{flex:none;min-height:44px;padding:8px 16px}
+.thread{margin-top:8px;display:grid;gap:4px;font-size:14px}
+.thread div{padding:6px 10px;border-radius:12px;background:var(--soft2)}
+.thread div.t{background:var(--soft)}
+
+/* ---------- parent ---------- */
+.hero{display:flex;gap:12px;align-items:center}
+.hero h2{font-size:24px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.sum div{background:var(--soft);border-radius:16px;padding:12px 6px;text-align:center}
+.sum b{display:block;font:600 18px Fraunces,Georgia,serif;color:var(--deep)}
+.sum span{font-size:13px;color:var(--mute)}
+.feed{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.feed li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4}
+.feed li::before{content:"";width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--c)}
+.feed b{display:block;color:var(--deep)}
+.feed li.new{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot)}
+.day{margin-bottom:10px}
+.day b{color:var(--deep);display:block;font:600 17px Fraunces,Georgia,serif;margin-bottom:2px}
+.chat{display:grid;gap:8px;margin-bottom:16px}
+.bub{max-width:85%;padding:10px 14px;border-radius:18px;font-size:15px}
+.bub.me{justify-self:end;background:var(--deep);color:var(--card);border-bottom-right-radius:6px}
+.bub.them{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bub small{display:block;opacity:.75;font-size:12px}
+
+/* ---------- lead ---------- */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:620px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi b{display:block;font:600 32px/1 Fraunces,Georgia,serif;color:var(--deep);margin-bottom:4px}
+.kpi span{font-size:14px;color:var(--mute)}
+.rows{display:grid;gap:0}
+.rowi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rowi:last-child{border-bottom:0}
+.rowi b{color:var(--deep)}
+.rowi small{grid-column:1/-1;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+
+<section id="start">
+  <div class="startin">
+    <div class="word">
+      <svg width="52" height="52" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffd2b8"/><path d="M58 52 C56 38 64 28 76 26 C76 38 68 48 58 52z" fill="#3f7d62"/><path d="M58 54 C56 44 50 38 40 38 C42 48 48 54 58 54z" fill="#3f7d62" opacity=".7"/><path d="M24 74 C24 60 38 54 50 60 C58 64 66 62 74 56 C88 48 98 62 94 76 C90 90 74 96 58 94 C38 92 24 88 24 74z" fill="#0f4c5c"/></svg>
+      <div><b>babszem</b><small>Családi Bölcsőde · szülői app</small></div>
+    </div>
+    <span class="demo">Demó · kitalált adatok</span>
+    <h1>Kinek a szemével <em>nézzük</em> a napot?</h1>
+    <div class="rolecards">
+      <button class="rc" data-role="p">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+        <span><b>Szülő</b><span>Lili anyukájának telefonja</span></span>
+        <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="rc" data-role="t">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span>
+        <span><b>Nevelő</b><span>1. csoport tabletje: rögzítés</span></span>
+        <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="rc" data-role="l">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <span><b>Vezető</b><span>Jelenlét, hiányzások, hozzáférések</span></span>
+        <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="startfoot">
+      <p style="margin:0">Próbálja ki: nevelőként rögzítsen valamit Lilinek, aztán váltson szülőre. Az adatok csak ezen a telefonon tárolódnak, és sehova nem kerülnek el. Minden név kitalált.</p>
+      <button class="linkbtn" id="reset">Demó visszaállítása a kezdő állapotra</button>
+    </div>
+  </div>
+</section>
+
+<section id="app" hidden>
+  <header class="top">
+    <div class="topin">
+      <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffd2b8"/><path d="M58 52 C56 38 64 28 76 26 C76 38 68 48 58 52z" fill="#3f7d62"/><path d="M58 54 C56 44 50 38 40 38 C42 48 48 54 58 54z" fill="#3f7d62" opacity=".7"/><path d="M24 74 C24 60 38 54 50 60 C58 64 66 62 74 56 C88 48 98 62 94 76 C90 90 74 96 58 94 C38 92 24 88 24 74z" fill="#0f4c5c"/></svg>
+      <div><h1 id="ttl"></h1><small id="sub"></small></div>
+      <button class="swap" id="swap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Szerep</button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <div class="dock" id="dock" hidden><div class="dockin" id="dockin"></div></div>
+  <nav class="nav" id="nav" aria-label="Menü"></nav>
+</section>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="push" id="push" role="status" hidden></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const dur=m=>(m>=60?Math.floor(m/60)+' ó ':'')+(m%60)+' p';
+const C={arrive:'#e4572e',meal:'#e9a23b',sleep:'#0f4c5c',diaper:'#8a9aa0',mood:'#3f7d62',note:'#c97d5b',leave:'#e4572e'};
+const MOODS=['Vidám','Nyugodt','Nyűgös','Fáradt'];
+const AMOUNTS=['Nem evett','Keveset','A felét','Majdnem mindet','Mindet'];
+const MEALS=['Tízórai','Ebéd','Uzsonna'];
+const ST={in:['Jelen','in'],out:['Még nincs itt','out'],sl:['Alszik','sl'],ab:['Hiányzik','ab'],gone:['Hazament','gone']};
+const KEY='babszem-demo-v1';
+const ICON={
+  ma:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  korabbi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  uzenet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  hiany:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M9 12l6 6M15 12l-6 6M8 3v4M16 3v4"/></svg>',
+  csoport:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8 0 5 2.2 5 5"/></svg>',
+  attekintes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  hozzaferes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>'
+};
+
+/* ---------- state ---------- */
+function seed(){
+  const kids=[["Lili","#e4572e"],["Bence","#0f4c5c"],["Zoé","#3f7d62"],["Máté","#c98a1b"],["Hanna","#c97d5b"],["Olivér","#4f8a9a"],["Emma","#b0563a"],["Dávid","#6b7f3a"]].map(([n,c],i)=>({id:i,name:n,color:c,state:'out',sleepAt:null,slept:0,log:[]}));
+  const add=(k,t,type,title,text)=>k.log.push({t,type,title,text:text||''});
+  [[0,485],[1,450],[2,470],[3,500],[4,455],[5,510],[6,495]].forEach(([i,t])=>{kids[i].state='in';add(kids[i],t,'arrive','Megérkezett')});
+  add(kids[0],488,'note','Megjegyzés','Vidáman köszönt, rögtön a kockákhoz ment.');
+  kids.slice(0,7).forEach(k=>add(k,515,'meal','Tízórai',k.id===0?'Majdnem mindet':'Mindet'));
+  add(kids[0],560,'diaper','Pelenkázás','');
+  kids[7].state='ab';
+  return {now:580,kids,seen:4,
+    absences:[{kid:7,day:'ma',why:'Otthon marad.'}],
+    msgs:[{kid:4,from:'parent',t:470,text:'Ma 15:30-kor a nagymama jön érte.'},{kid:0,from:'teacher',t:492,text:'Jó reggelt! Lili ma nagyon jókedvűen érkezett.'}]};
+}
+let S;
+function load(){try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):seed()}catch(e){S=seed()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+load();
+const lili=()=>S.kids[0];
+const lastDays=[{d:'Tegnap',s:'Hangulat: vidám · Alvás: 1 ó 45 p · Evés: 3/3',n:'Sokat homokozott, és megtanulta a „Hüvelykujjam” mondókát.'},{d:'Hétfő',s:'Hangulat: nyugodt · Alvás: 2 ó 0 p · Evés: 3/3',n:'Az ebédnél a főzeléket is megkóstolta.'},{d:'Péntek',s:'Hangulat: fáradt · Alvás: 1 ó 20 p · Evés: 2/3',n:'Kicsit nyűgös volt délután, korán elfáradt.'}];
+
+let role=null,tab=null,sel=new Set(),sheet=null,replyTo=null;
+
+/* ---------- navigation ---------- */
+const ROLES={
+  p:{ttl:'Lili napja',sub:()=>`Ma · ${fmt(S.now)} · 1. csoport`,tabs:[['ma','Ma'],['korabbi','Korábbi'],['uzenet','Üzenet'],['hiany','Hiányzás']]},
+  t:{ttl:'1. csoport',sub:()=>'Nevelői tablet',tabs:[['csoport','Csoport'],['uzenet','Üzenetek']]},
+  l:{ttl:'Vezetői nézet',sub:()=>`Ma · ${fmt(S.now)}`,tabs:[['attekintes','Áttekintés'],['hozzaferes','Hozzáférések']]}
+};
+function openRole(r){
+  role=r;tab=ROLES[r].tabs[0][0];sel.clear();sheet=null;replyTo=null;
+  const n=r==='p'?newCount():0;
+  $('start').hidden=true;$('app').hidden=false;$('toast').hidden=true;
+  render();window.scrollTo(0,0);
+  if(r==='p'){if(n)setTimeout(()=>push(`${n} új bejegyzés Lili napjában`,'Az értesítésben élesben nem lesz név, csak „Új bejegyzés érkezett”.'),350)}
+}
+function toStart(){role=null;$('app').hidden=true;$('start').hidden=false;window.scrollTo(0,0)}
+$('start').addEventListener('click',e=>{const b=e.target.closest('.rc');if(b)openRole(b.dataset.role)});
+$('swap').onclick=toStart;
+let resetArm=0;
+$('reset').onclick=()=>{const el=$('reset');
+  if(Date.now()-resetArm>4000){resetArm=Date.now();el.textContent='Biztos? Koppintson újra: a rögzített bejegyzések törlődnek.';setTimeout(()=>{if(Date.now()-resetArm>=4000)el.textContent='Demó visszaállítása a kezdő állapotra'},4100);return}
+  resetArm=0;S=seed();save();el.textContent='Demó visszaállítása a kezdő állapotra';toast('A demó visszaállt a kezdő állapotra')};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;sheet=null;replyTo=null;render();window.scrollTo(0,0)});
+
+function newCount(){return Math.max(0,lili().log.length-S.seen)}
+function render(){
+  const R=ROLES[role];
+  $('ttl').textContent=R.ttl;$('sub').textContent=R.sub();
+  const unread=S.msgs.filter(m=>m.from==='parent'&&!m.read).length;
+  $('nav').innerHTML=R.tabs.map(([k,l])=>{
+    let badge='';
+    if(role==='p'&&k==='ma'&&tab!=='ma'&&newCount())badge=`<span class="badge">${newCount()}</span>`;
+    if(role==='t'&&k==='uzenet'&&unread)badge=`<span class="badge">${unread}</span>`;
+    return `<button data-t="${k}" ${k===tab?'aria-current="page"':''}>${ICON[k]}${l}${badge}</button>`}).join('');
+  $('dock').hidden=!(role==='t'&&tab==='csoport');
+  ({p:renderParent,t:renderTeacher,l:renderLead})[role]();
+  $('main').style.paddingBottom=role==='t'&&tab==='csoport'?`calc(var(--sab) + ${80+$('dock').offsetHeight}px)`:'';
+}
+
+/* ---------- teacher ---------- */
+function renderTeacher(){
+  const m=$('main');
+  if(tab==='uzenet'){
+    const list=S.msgs.filter(x=>x.from==='parent').slice().reverse();
+    m.innerHTML=`<h2 class="sect" style="margin-top:4px">Üzenetek a szülőktől</h2>`+(list.length?list.map(x=>{
+      const i=S.msgs.indexOf(x);
+      const answers=S.msgs.filter(y=>y.kid===x.kid&&y.from==='teacher'&&y.t>=x.t&&y.re===i);
+      return `<div class="msg"><b>${esc(S.kids[x.kid].name)} szülője · ${fmt(x.t)}</b><br>${esc(x.text)}
+        ${answers.length?`<div class="thread">${answers.map(a=>`<div class="t"><b>Ön · ${fmt(a.t)}</b><br>${esc(a.text)}</div>`).join('')}</div>`:''}
+        ${replyTo===i?`<form class="rep" data-i="${i}"><input name="r" maxlength="300" placeholder="Válasz a szülőnek" autocomplete="off"><button class="ok">Küldés</button></form>`:`<div class="rep"><button class="ghost" data-reply="${i}">Válasz</button></div>`}</div>`}).join(''):'<p class="empty">Nincs üzenet.</p>');
+    S.msgs.forEach(x=>{if(x.from==='parent')x.read=true});save();
+    const f=m.querySelector('form.rep input');if(f)f.focus();
+    return;
+  }
+  const p=S.kids.filter(k=>k.state==='in'||k.state==='sl').length;
+  m.innerHTML=`<div class="trow"><h2>${p}/8 jelen</h2><div class="clock" aria-label="Demó idő"><span>${fmt(S.now)}</span><button id="plus">+30 perc</button></div></div>
+    <div class="kids">${S.kids.map(k=>{const[s,c]=ST[k.state];return `<button class="kid" data-k="${k.id}" aria-pressed="${sel.has(k.id)}"><span class="av" style="background:${k.color}">${esc(k.name[0])}</span><b>${esc(k.name)}</b><span class="st ${c}">${s}${k.state==='sl'?' · '+fmt(k.sleepAt):''}</span></button>`}).join('')}</div>
+    <div class="selrow"><span>${sel.size?`${sel.size} gyerek kijelölve`:'Koppintson egy vagy több gyerekre, majd lent válassza ki, mit rögzít.'}</span><button id="selAll">Összes jelenlévő</button>${sel.size?'<button id="selNone">Kijelölés törlése</button>':''}</div>
+    <p class="hint">A demó órája csak itt halad: rögzítésenként 5 percet, a gombbal 30-at.</p>`;
+  renderDock();
+}
+const ACTS=[['arrive','Érkezett'],['meal','Evés'],['sleep','Alvás'],['diaper','Pelenka'],['mood','Hangulat'],['note','Megjegyzés'],['leave','Távozott']];
+function renderDock(){
+  const d=$('dockin');const names=[...sel].map(i=>S.kids[i].name).join(', ');
+  if(sheet==='meal'){d.innerHTML=`<div class="sheet"><h3>Evés · ${esc(names)}</h3><div class="opts" id="oMeal">${MEALS.map(x=>`<button data-v="${x}" aria-pressed="${x===sheetMeal}">${x}</button>`).join('')}</div><p class="mute" style="margin:12px 0 8px;font-size:14px">Mennyit evett?</p><div class="opts" id="oAmt">${AMOUNTS.map((x,i)=>`<button data-v="${i}">${x}</button>`).join('')}</div><p style="margin:12px 0 0"><button class="ghost" data-x="close">Mégse</button></p></div>`}
+  else if(sheet==='mood'){d.innerHTML=`<div class="sheet"><h3>Hangulat · ${esc(names)}</h3><div class="opts" id="oMood">${MOODS.map(x=>`<button data-v="${x}">${x}</button>`).join('')}</div><p style="margin:12px 0 0"><button class="ghost" data-x="close">Mégse</button></p></div>`}
+  else if(sheet==='note'){d.innerHTML=`<div class="sheet"><h3>Megjegyzés · ${esc(names)}</h3><textarea id="noteT" maxlength="280" placeholder="pl. Sokat nevetett a homokozóban."></textarea><p class="hint">Egészségügyi adatot (betegség, gyógyszer) ne írjon ide.</p><div style="display:flex;gap:8px;margin-top:10px"><button class="ok" data-x="noteOk">Rögzítés</button><button class="ghost" data-x="close">Mégse</button></div></div>`;$('noteT').focus()}
+  else d.innerHTML=`<div class="acts">${ACTS.map(([k,l])=>`<button class="act" data-a="${k}" ${sel.size?'':'disabled'} style="--c:${C[k]}"><i></i>${l}</button>`).join('')}</div>`;
+}
+let sheetMeal='Tízórai';
+function addE(k,type,title,text){k.log.push({t:S.now,type,title,text:text||''})}
+function record(fn,label){
+  let n=0;for(const i of sel){if(fn(S.kids[i])!==false)n++}
+  if(n)S.now=Math.min(S.now+5,1140);
+  toast(n?`Rögzítve: ${label} · ${n} gyerek`:'Ennél a gyereknél ez most nem rögzíthető');
+  sel.clear();sheet=null;save();render();
+}
+function act(a){
+  if(a==='meal'){sheetMeal=MEALS[S.now<660?0:S.now<840?1:2];sheet=a;render();return}
+  if(a==='mood'||a==='note'){sheet=a;render();return}
+  if(a==='arrive')record(k=>{if(k.state!=='out'&&k.state!=='ab')return false;k.state='in';addE(k,'arrive','Megérkezett')},'érkezés');
+  if(a==='leave')record(k=>{if(k.state!=='in')return false;k.state='gone';addE(k,'leave','Hazament')},'távozás');
+  if(a==='diaper')record(k=>{if(k.state!=='in')return false;addE(k,'diaper','Pelenkázás')},'pelenkázás');
+  if(a==='sleep')record(k=>{
+    if(k.state==='in'){k.state='sl';k.sleepAt=S.now;addE(k,'sleep','Elaludt');return}
+    if(k.state==='sl'){const d=Math.max(S.now-k.sleepAt,5);k.state='in';addE(k,'sleep','Felébredt',`Alvás ${fmt(k.sleepAt)}–${fmt(S.now)} (${dur(d)})`);k.slept=(k.slept||0)+d;k.sleepAt=null;return}
+    return false},'alvás');
+}
+$('main').addEventListener('click',e=>{
+  if(role==='t'){
+    const k=e.target.closest('.kid');if(k){const i=+k.dataset.k;sel.has(i)?sel.delete(i):sel.add(i);sheet=null;render();return}
+    if(e.target.id==='selAll'){sel=new Set(S.kids.filter(k=>k.state==='in'||k.state==='sl').map(k=>k.id));if(!sel.size)toast('Most senki nincs jelen');sheet=null;render();return}
+    if(e.target.id==='selNone'){sel.clear();sheet=null;render();return}
+    if(e.target.id==='plus'){S.now=Math.min(S.now+30,1140);save();render();return}
+    const rb=e.target.closest('[data-reply]');if(rb){replyTo=+rb.dataset.reply;render();return}
+  }
+});
+$('main').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.classList.contains('rep')){const t=f.r.value.trim();if(!t)return;const i=+f.dataset.i;S.msgs.push({kid:S.msgs[i].kid,from:'teacher',t:S.now,text:t,re:i});replyTo=null;save();toast('Válasz elküldve');render();return}
+  if(f.id==='mForm'){const t=f.mText.value.trim();if(!t)return;S.msgs.push({kid:0,from:'parent',t:S.now,text:t});save();toast('Elküldve. Nevelőként válaszolhat rá.');render();return}
+  if(f.id==='aForm'){S.absences.push({kid:0,day:f.aDay.value.toLowerCase(),why:f.aWhy.value.trim()});save();toast('Hiányzás bejelentve');tab='ma';render();return}
+});
+$('dock').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a){if(!b.disabled)act(b.dataset.a);return}
+  if(b.dataset.x==='close'){sheet=null;render();return}
+  if(b.dataset.x==='noteOk'){const t=$('noteT').value.trim();if(!t){$('noteT').focus();return}record(k=>{if(k.state==='out'||k.state==='ab'||k.state==='gone')return false;addE(k,'note','Megjegyzés',t)},'megjegyzés');return}
+  const grp=b.parentElement.id;
+  if(grp==='oMeal'){sheetMeal=b.dataset.v;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b)}
+  if(grp==='oAmt'){const v=+b.dataset.v,ml=sheetMeal;record(k=>{if(k.state!=='in')return false;addE(k,'meal',ml,AMOUNTS[v])},ml.toLowerCase())}
+  if(grp==='oMood'){const v=b.dataset.v;record(k=>{if(k.state==='out'||k.state==='ab'||k.state==='gone')return false;addE(k,'mood','Hangulat',v)},'hangulat')}
+});
+
+/* ---------- parent ---------- */
+function renderParent(){
+  const m=$('main'),L=lili();
+  if(tab==='ma'){
+    const moods=L.log.filter(x=>x.type==='mood');
+    const meals=new Set(L.log.filter(x=>x.type==='meal').map(x=>x.title)).size;
+    const items=L.log.map((x,i)=>({...x,i})).sort((a,c)=>c.t-a.t||c.i-a.i);
+    m.innerHTML=`<div class="hero"><span class="av" style="background:${L.color}">L</span><div><h2>Lili ma</h2><span class="mute" style="font-size:14px">${ST[L.state][0]}${L.state==='sl'?' '+fmt(L.sleepAt)+' óta':''}</span></div></div>
+      <div class="sum"><div><b>${moods.length?esc(moods[moods.length-1].text):'–'}</b><span>hangulat</span></div><div><b>${L.state==='sl'?'alszik':L.slept?dur(L.slept):'–'}</b><span>alvás</span></div><div><b>${meals}/3</b><span>étkezés</span></div></div>
+      ${items.length?`<ul class="feed">${items.map(x=>`<li class="${x.i>=S.seen?'new':''}" style="--c:${C[x.type]}"><span><b>${fmt(x.t)} · ${esc(x.title)}</b>${esc(x.text)}</span></li>`).join('')}</ul>`:'<p class="empty">Ma még nincs bejegyzés.</p>'}`;
+    S.seen=L.log.length;save();
+  }
+  if(tab==='korabbi')m.innerHTML=`<h2 class="sect" style="margin-top:4px">Korábbi napok</h2>`+lastDays.map(d=>`<div class="card day"><b>${d.d}</b>${d.s}<br><span class="mute">${d.n}</span></div>`).join('');
+  if(tab==='uzenet'){
+    const mine=S.msgs.filter(x=>x.kid===0);
+    m.innerHTML=`<h2 class="sect" style="margin-top:4px">Üzenet a nevelőnek</h2><div class="chat">${mine.length?mine.map(x=>`<div class="bub ${x.from==='parent'?'me':'them'}"><small>${x.from==='parent'?'Ön':'Nevelő'} · ${fmt(x.t)}</small>${esc(x.text)}</div>`).join(''):'<p class="empty">Még nincs üzenet.</p>'}</div>
+      <form class="form" id="mForm"><label for="mText">Új üzenet</label><textarea id="mText" name="mText" maxlength="400" placeholder="pl. Ma kicsit korábban jövünk érte."></textarea><button class="ok" type="submit">Küldés</button></form>`;
+  }
+  if(tab==='hiany'){
+    const mine=S.absences.filter(a=>a.kid===0);
+    m.innerHTML=`<h2 class="sect" style="margin-top:4px">Hiányzás bejelentése</h2><form class="form" id="aForm"><label for="aDay">Melyik nap?</label><select id="aDay" name="aDay"><option>Holnap</option><option>Holnapután</option><option>Jövő hét hétfő</option></select><label for="aWhy">Megjegyzés <span style="font-weight:400">(nem kötelező)</span></label><input id="aWhy" name="aWhy" maxlength="120" placeholder="pl. Nagyszülőkhöz utazunk."><button class="ok" type="submit">Bejelentés</button></form><p class="hint">Az okot nem kell megadni. Egészségügyi adatot ne írjon ide.</p>
+      ${mine.length?`<h2 class="sect">Bejelentve</h2>${mine.map(a=>`<div class="msg"><b>${esc(a.day)}</b>${a.why?'<br>'+esc(a.why):''}</div>`).join('')}`:''}`;
+  }
+}
+
+/* ---------- lead ---------- */
+function renderLead(){
+  const m=$('main');
+  if(tab==='hozzaferes'){
+    const rows=[['Lili anyukája','szülő','Lili','e-mailes belépés'],['Lili apukája','szülő','Lili','e-mailes belépés'],['1. csoport nevelője','nevelő','1. csoport','jelszó + kétlépcsős'],['Helyettes nevelő','nevelő','1. és 2. csoport','jelszó + kétlépcsős'],['Vezető','vezető','minden','jelszó + kétlépcsős']];
+    m.innerHTML=`<h2 class="sect" style="margin-top:4px">Hozzáférések</h2><p class="mute" style="margin:0 0 12px">Minden szülő csak a saját gyerekét látja, a nevelők a saját csoportjukat, a vezető mindkét csoportot.</p><div class="card rows">${rows.map(r=>`<div class="rowi"><b>${r[0]}</b><span>${r[1]}</span><small>Lát: ${r[2]} · Belépés: ${r[3]}</small></div>`).join('')}</div><p class="hint">Meghívás, visszavonás és export a demóban nem működik.</p>`;
+    return;
+  }
+  const K=S.kids,present=K.filter(k=>k.state==='in'||k.state==='sl').length;
+  m.innerHTML=`<div class="kpis">${[[`${present}/8`,'jelen most'],[K.filter(k=>k.state==='ab').length,'hiányzik ma'],[K.reduce((s,k)=>s+k.log.length,0),'bejegyzés ma'],[S.msgs.filter(x=>x.from==='parent').length,'szülői üzenet']].map(([b,s])=>`<div class="card kpi"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+    <h2 class="sect">Mai jelenlét · 1. csoport</h2><div class="card rows">${K.map(k=>{const a=k.log.find(x=>x.type==='arrive'),l=k.log.find(x=>x.type==='leave');return `<div class="rowi"><b>${esc(k.name)}</b><span>${ST[k.state][0]}</span><small>Érkezés: ${a?fmt(a.t):'–'} · Távozás: ${l?fmt(l.t):'–'} · ${k.log.length} bejegyzés</small></div>`}).join('')}</div>
+    <h2 class="sect">Bejelentett hiányzások</h2>${S.absences.map(a=>`<div class="msg"><b>${esc(S.kids[a.kid].name)} · ${esc(a.day)}</b>${a.why?'<br>'+esc(a.why):''}</div>`).join('')}`;
+}
+
+/* ---------- feedback ---------- */
+let tt,pt;
+function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2600)}
+function push(title,body){const el=$('push');el.innerHTML=`<svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#0b2f38"/><path d="M58 52 C56 38 64 28 76 26 C76 38 68 48 58 52z" fill="#3f7d62"/><path d="M24 74 C24 60 38 54 50 60 C58 64 66 62 74 56 C88 48 98 62 94 76 C90 90 74 96 58 94 C38 92 24 88 24 74z" fill="#ffd2b8"/></svg><div><b>${esc(title)}</b><span>${esc(body)}</span></div>`;el.hidden=false;clearTimeout(pt);pt=setTimeout(()=>el.hidden=true,4200)}
+$('push').onclick=()=>$('push').hidden=true;
+
+/* Android back button (native app) */
+const Cap=window.Capacitor;
+if(Cap&&Cap.Plugins&&Cap.Plugins.App){Cap.Plugins.App.addListener('backButton',()=>{if(sheet){sheet=null;render()}else if(role)toStart();else Cap.Plugins.App.exitApp()})}
+if(Cap&&Cap.Plugins&&Cap.Plugins.StatusBar){try{Cap.Plugins.StatusBar.setBackgroundColor({color:'#0b2f38'});Cap.Plugins.StatusBar.setStyle({style:'DARK'})}catch(e){}}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform())){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>

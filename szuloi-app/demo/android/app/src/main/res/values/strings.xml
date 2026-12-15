@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Babszem demó</string>
+    <string name="title_activity_main">Babszem demó</string>
+    <string name="package_name">hu.babszem.szuloiapp.demo</string>
+    <string name="custom_url_scheme">hu.babszem.szuloiapp.demo</string>
+</resources>

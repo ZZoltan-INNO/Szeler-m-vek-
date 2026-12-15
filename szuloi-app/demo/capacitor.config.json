@@ -1,0 +1,7 @@
+{
+  "appId": "hu.babszem.szuloiapp.demo",
+  "appName": "Babszem demó",
+  "webDir": "www",
+  "android": { "adjustMarginsForEdgeToEdge": "force" },
+  "plugins": { "StatusBar": { "backgroundColor": "#0b2f38", "style": "DARK", "overlaysWebView": false } }
+}

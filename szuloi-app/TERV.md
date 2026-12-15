@@ -2,6 +2,8 @@
 
 *Munkaanyag, 2026-12-15. **Döntés (felhasználó, 2026-12-15): legyen Android- és iPhone-verzió is**, azaz az app a Google Play-ben és az App Store-ban is megjelenik. Alapja: `honlap/app-mvp.md` (funkciók), `honlap/app.html` (UX-prototípus), `honlap/DESIGN.md` (arculat). A **⚑** jelű pontokban a fenntartónak kell döntenie, ezeket még nem tekintem eldöntöttnek.*
 
+**Tesztváltozat (2026-12-15):** a `demo/` mappában kitalált adatokkal kipróbálható app van, szerver nélkül: Androidra telepíthető APK és böngészős változat iPhone-ra. Leírás: `demo/README.md`.
+
 ## 1. Architektúra röviden
 
 ```
