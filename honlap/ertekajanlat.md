@@ -93,4 +93,5 @@ Forrás: `reports/Győri bölcsődepiac kutatás.md`, `research_notes/Győri bö
 2. **Állítások csak bejegyzés után.** „Nyilvántartásba vett”, „hatóságilag ellenőrzött” stb. csak a végleges bejegyzés után kerülhet ki.
 3. **Ne kerüljön ki:** a fenntartó átvétele, a finanszírozás háttere, eladók, vételár.
 4. **Szülői app (eldöntve, 2026-12-15: lesz).** Saját fejlesztés lesz (eldöntve, 2026-12-15); MVP-vázlat: `honlap/app-mvp.md`. Adatvédelmi teendők: adatfeldolgozói szerződés az app szolgáltatójával, EU-s adattárolás, a gyerekfotókhoz külön szülői hozzájárulás, csoportos képen más gyerek ne legyen felismerhető, és a nevelők munkatelefon-használatának szabályozása. A honlap csak akkor ígérheti, ha nyitásra működik.
-5. **Nyitott döntések:** név, városrész/cím, nyitva tartás, felvételi életkor, pontos nyitási dátum.
+5. **A honlap szakmai ígéretei (megerősítendő):** saját kisgyermeknevelő-rendszer, fejlődési napló minden gyerekről, félévente személyes szülői beszélgetés, az országos bölcsődei alapprogram szerinti munka. Ezeket a szakmai programba és a házirendbe is be kell írni, különben nem állíthatók.
+6. **Nyitott döntések:** név, városrész/cím, nyitva tartás, felvételi életkor, pontos nyitási dátum.

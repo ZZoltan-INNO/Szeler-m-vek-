@@ -63,6 +63,14 @@ A cél: a honlap és az arculat úgy hasson, mint egy designstúdió munkája.
 - **Gombok:** teljesen lekerekített (pill) formák; a fő gomb paradicsom (#ff6a3d).
 - **Megosztható változat:** `honlap/site/index.html` – önálló HTML-fájl teljes fejléccel (leírás, Open Graph, favicon), bármely statikus tárhelyre feltölthető.
 
+## Gyerekközpontú prémium irány (2026-12-15, aktuális)
+
+A felhasználó kérése: látványosabb, modern és minőségi, de gyerekközpontú; azt a benyomást keltse, hogy a gyerekek fejlődésére tudatosan, magas színvonalon figyelő bölcsődéről van szó. **A „régóta működő” benyomást csak kidolgozottsággal és szakmai tartalommal keltjük, valótlan állítással nem** (nincs alapítási év, kitalált vélemény, díj).
+- **Világos, napfényes alap:** fehér fejléc, ég–barack átmenetes hero, napsárga (#ffc85c), menta, barack és égkék szakaszok, hullámos szakaszhatárok. A sötét kékeszöld csak a ritmust adó szakaszokban (alapelvek, beszoktatás, előjelentkezés, lábléc).
+- **Mesekönyv-minőségű hero-illusztráció:** félbevágott ház két csoportszobával (mesélő nevelő, játszó és festő gyerekek), kert hintával (finoman leng), homokozó, felhők; lebegő „sziget”.
+- **Új tartalom:** hat fejlődési terület („Amiben később segít” sorral), öt szakmai alapelv (saját kisgyermeknevelő, gondozás mint nevelés, szabad játék és mozgás, fejlődési napló, kapcsolat a családdal), bizalmi sáv.
+- **Logó:** barack-narancs bab zöld hajtással, kisbetűs „babszem” Fraunces felirat.
+
 ## Névötletek
 
 Szempontok: rövid, kimondható, könnyen megjegyezhető; nem gyerekes; nem ütközik a győri és környékbeli bölcsődék nevével; jól hangzik „…Családi Bölcsőde” formában; elérhető domain legyen.
