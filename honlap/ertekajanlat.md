@@ -49,7 +49,7 @@ A magánhálózatokkal szemben (Égig Érő Fa, Kölyökvár, Kölyökcentrum st
 1. **Kis csoport, állandó nevelő.** Egy csoportban legfeljebb 8 gyerek, egy végzettséges kisgyermeknevelővel és egy segítővel. Mindig ismerős arcok.
 2. **Tavasszal is van hely.** Nyitás 2027 tavaszán, folyamatos felvétel.
 3. **Beszoktatás a gyerek tempójában.** Fokozatos, szülővel együtt, általában két hét.
-4. **Tudja, mi történt a nap folyamán.** Napi rövid visszajelzés (evés, alvás, hangulat), rendszeres beszélgetés a nevelővel.
+4. **Tudja, mi történt a nap folyamán.** Szülői app: a nevelő napközben rögzíti az evést, az alvást és a hangulatot, a szülő üzenhet is. Emellett rendszeres személyes beszélgetés a nevelővel.
 5. **Családias környezet, kert, saját tempó.** Lakóház jellegű épület, kert, kevés zaj.
 6. **Átlátható díj.** A gondozási díj a jogszabályi kereteken belül marad; kérésre és a nyílt napon pontosan elmondjuk. A felvétel nem függ semmilyen külön szolgáltatástól.
 
@@ -92,4 +92,5 @@ Forrás: `reports/Győri bölcsődepiac kutatás.md`, `research_notes/Győri bö
 1. **Díj és kiegészítő szolgáltatások (jogi kockázat).** A tervezett, havi kb. 140 000 Ft-ig terjedő teljes díj csak úgy védhető, ha a plafon fölötti rész valóban önkéntes, külön szerződésű szolgáltatás, és nem a felvétel feltétele. Ha a gyakorlatban mindenki fizeti, vagy a szerződéscsomag része, burkolt térítési díjnak minősülhet; az áfa-kezelés is tisztázandó. **Javaslat:** jogász vagy szakmai tanácsadó véleménye a szerződésminta előtt. A honlapon addig nincs ár, és nincs kiegészítő szolgáltatás. A tervezett irány a **fejlesztő foglalkozás** (pl. zene, mozgás, angol), ezt a jogi tisztázás után lehet felvenni.
 2. **Állítások csak bejegyzés után.** „Nyilvántartásba vett”, „hatóságilag ellenőrzött” stb. csak a végleges bejegyzés után kerülhet ki.
 3. **Ne kerüljön ki:** a fenntartó átvétele, a finanszírozás háttere, eladók, vételár.
-4. **Nyitott döntések:** név, városrész/cím, nyitva tartás, felvételi életkor, pontos nyitási dátum.
+4. **Szülői app (eldöntve, 2026-12-15: lesz).** Nyitott: saját fejlesztés vagy kész bölcsődei/óvodai napló-app. Adatvédelmi teendők: adatfeldolgozói szerződés az app szolgáltatójával, EU-s adattárolás, a gyerekfotókhoz külön szülői hozzájárulás, csoportos képen más gyerek ne legyen felismerhető, és a nevelők munkatelefon-használatának szabályozása. A honlap csak akkor ígérheti, ha nyitásra működik.
+5. **Nyitott döntések:** név, városrész/cím, nyitva tartás, felvételi életkor, pontos nyitási dátum.

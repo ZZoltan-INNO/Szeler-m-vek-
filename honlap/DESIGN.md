@@ -46,7 +46,7 @@ Kontraszt: a szöveg mindkét módban legalább 4,5:1. A kiemelő színen fehér
 
 A felhasználó kérésére a honlap modernebb, látványosabb lett, a színek és betűk változatlanok:
 - **Sötét kékeszöld (#0b2f38) hero, fejléc és lábléc**, barack fényudvarral és finom pontrácsos textúrával. A világos szakaszok fehérek és halvány barackok.
-- **Telefonos mockup** a heróban: a napi visszajelzés mintája (kitalált adatokkal, jelölve). Ha lesz szülői app vagy digitális napló, ezt a valódi felületre kell cserélni.
+- **Telefonos mockup** a heróban: a napi visszajelzés mintája (kitalált adatokkal, jelölve). A felhasználó döntése szerint lesz szülői app; a mockupot a kiválasztott app valódi képernyőjére kell cserélni.
 - **Bento-rács** a fő érvekhez, a két csoport 8–8 helyének pöttyös ábrájával.
 - **Élő napirend:** a mostani időpont szerint kiemeli, mi történne a csoportban (hétköznap 7 és 17 óra között).
 - **Interaktív beszoktatás:** fülek, folyamatjelző sáv, az első 10 munkanap naptára.
