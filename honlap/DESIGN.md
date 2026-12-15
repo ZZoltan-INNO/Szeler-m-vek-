@@ -1,0 +1,64 @@
+# Arculati irány – győri családi bölcsőde
+
+*Munkaanyag, 2026-12-15. A honlap prototípusa (`honlap/index.html`) ezt az irányt használja.*
+
+## Alapelv
+
+**Barátságos, de nem gyerekes; megbízható, de nem intézményi.** A honlapot a szülő olvassa, nem a gyerek. Ezért a „gyerekes” jelek közül (szivárvány, sok szín, buborékbetű, rajzfigurák) egyiket sem használjuk. Helyettük: meleg, nyugodt színek, egy jellegzetes, letisztult illusztráció (ház kerttel, két világos ablak = két csoport), és sok levegő.
+
+## Színek
+
+| Szerep | Világos mód | Sötét mód | Használat |
+|---|---|---|---|
+| Alap (háttér) | `#ffffff` fehér | `#10232a` | oldal háttere |
+| Fő szín – „barack” | `#ffd9c2` | `#1b3a44` | nagy színes sávok (hero, kiemelt szakaszok) |
+| Kísérő – „mély folyó” | `#0f4c5c` | `#9fd3dc` | címek, logó, lábléc háttér (világos módban) |
+| Kiemelő – „paradicsom” | `#e4572e` | `#ff7a52` | fő gomb (Előjelentkezés), fontos jelölések; csak kevés helyen |
+| Szöveg | `#1d2a30` | `#eef4f5` | törzsszöveg |
+| Halvány szöveg | `#55656c` | `#a9bcc1` | segédszöveg, űrlapsúgó |
+
+A „mély folyó” Győr folyóira utal (Duna, Rába, Rábca), finoman, külön magyarázat nélkül. A barack meleg, otthonos, de nem rózsaszín vagy babakék, így nem „lányos” vagy „fiús”.
+
+Kontraszt: a szöveg mindkét módban legalább 4,5:1. A kiemelő színen fehér szöveg csak 16 px fölött, félkövéren.
+
+## Tipográfia
+
+- **Címek:** Lexend 600 (Google Fonts, latin-ext, ő/ű betűkkel). Kerek, jól olvasható, barátságos, de felnőttes.
+- **Törzsszöveg:** Nunito Sans 400/700. Puha, mobilon is jól olvasható.
+- Méretek: cím 32–52 px (fluid), alcím 22–26 px, törzs 17 px, segédszöveg legalább 14 px. Sorhossz legfeljebb ~70 karakter.
+- Nagybetűs, ritkított feliratokat nem használunk.
+
+## Képi világ
+
+- **Illusztráció:** egy egyszerű, sík, vektoros ház kerttel, két világos ablakkal (a két csoport), fával, kerítéssel. Ez a hero kép és a logó alapja is lehet.
+- **Fotók (később):** valódi, természetes fényű fotók a csoportszobáról, a kertről, a nevelőkről. Arc nélküli gyerekfotók (kéz, hát, játék közben), vagy csak szülői hozzájárulással. Stock fotó helyett inkább kevesebb, de valódi kép.
+- **A prototípusban:** a fotók helyén felirattal ellátott helykitöltő keret van („Fotó helye: csoportszoba”).
+- **Ikonok:** vékony vonalas, egyszínű (mély folyó szín). Emoji nincs.
+
+## Komponensek
+
+- **Gomb:** lekerekített (12 px), legalább 48 px magas. Fő gomb: paradicsom háttér, fehér szöveg. Másodlagos: körvonalas, mély folyó szín.
+- **Kártyák:** keret nélkül, halvány barack vagy fehér háttér, 16 px lekerekítés.
+- **Űrlapmezők:** 16 px betű (iOS ne nagyítson), 48 px magas, jól látható fókusz.
+- **Navigáció:** mobilon vízszintesen görgethető linksor a fejléc alatt, nem hamburger menü.
+
+## Névötletek
+
+Szempontok: rövid, kimondható, könnyen megjegyezhető; nem gyerekes; nem ütközik a győri és környékbeli bölcsődék nevével; jól hangzik „…Családi Bölcsőde” formában; elérhető domain legyen.
+
+**Győrben és környékén már használt nevek** (a kutatás alapján, `research_notes/Győri bölcsődepiac kutatás/`, `reports/Győri nem önkormányzati bölcsődék és fenntartóik.md`): Égig Érő Fa (Nefelejcs, „Andi Nana”), Kölyökvár (Törpike, Csiperke), Kölyökcentrum, Szülők Háza (Csupaszív, Csupaszín, Szívünk Melege), Mesélő Jelek, Lila Pillangó, Tündérmese, Tündérvilág, Pöttömfalva, Labdarózsa, Kiscsillag, Kacagó Lurkók, Csemete-kert, Mackó Kuckó, Tábita (Babóca, Bogyó, Napocska), Bodza, Tündérkert, Napraforgó, Nyuszi, Csiribiri, Csigabiga. A javaslatok ezért kerülik a *tündér, kölyök, mackó, csillag, kert*, illetve a virág- és állatneveket.
+
+| # | Név | Miért | Megjegyzés |
+|---|---|---|---|
+| 1 | **Kishajó Családi Bölcsőde** | Győr a folyók városa; a hajó biztonságot és közös utat jelent | a prototípus ezt használja munkanévként |
+| 2 | **Mákszem Családi Bölcsőde** | „kicsi, mint a mákszem”; magyaros, meleg, nem becézgető | |
+| 3 | **Fészek Családi Bölcsőde** | otthon, biztonság, kis közösség | máshol az országban lehet hasonló nevű intézmény |
+| 4 | **Kavics Családi Bölcsőde** | egyszerű, természetes, a folyópartra utal | |
+| 5 | **Apró Lépések Családi Bölcsőde** | az első lépések, a fokozatos beszoktatás | hosszabb, de beszédes |
+
+**Az ütközésvizsgálat korlátja:** csak a győri és agglomerációs nyilvántartási adatokkal vetettem össze. A végső döntés előtt ellenőrizni kell: a SZÁP országos szolgáltatói nyilvántartást, a cégnévütközést (e-cegjegyzek.hu), a védjegyeket (SZTNH, e-kutatás), a .hu domain elérhetőségét, valamint a Facebook- és Instagram-nevet.
+
+## Nyitott döntések
+
+- Végső név (a fenti listából vagy más).
+- Logó: a ház- vagy hajómotívum egyszerűsített változata a névhez igazítva (a név kiválasztása után).

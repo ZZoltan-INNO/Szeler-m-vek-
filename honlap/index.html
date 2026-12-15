@@ -1,0 +1,437 @@
+<title>Kishajó Családi Bölcsőde</title>
+<meta name="claude:search" content="Egy győri családi bölcsőde honlapjának prototípusa: két 8 fős csoport, napirend, beszoktatás, nevelők, gyakori kérdések, előjelentkezési űrlap és karrier aloldal. Meleg barack és mély kékeszöld színek, illusztrált ház kerttel. Landing page, bölcsőde weboldal.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10232a);--field:light-dark(#ffd9c2,#1b3a44);--soft:light-dark(#fff1e8,#163039);
+--deep:light-dark(#0f4c5c,#9fd3dc);--acc:light-dark(#d94a22,#ff7a52);--ink:light-dark(#1d2a30,#eef4f5);--mute:light-dark(#55656c,#a9bcc1);
+--line:light-dark(#e9d6ca,#2a4a55);--foot:light-dark(#0f4c5c,#0b1a1f);--footink:#eef4f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Nunito Sans",system-ui,sans-serif;font-weight:600;color:var(--deep);line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--deep)}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--ink)}
+.mute{color:var(--mute);font-size:15px}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+.hbar{display:flex;align-items:center;gap:16px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Lexend,sans-serif;font-weight:600;color:var(--deep);font-size:19px;line-height:1.1}
+.logo small{display:block;font:400 13px "Nunito Sans",sans-serif;color:var(--mute)}
+.logo svg{flex:none}
+nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:700;font-size:15px;color:var(--ink)}
+nav a:hover{background:var(--soft)}
+nav a.cta{background:var(--acc);color:#fff}
+@media(max-width:860px){.hbar{flex-wrap:wrap;gap:6px}nav{margin-left:0;width:100%}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border-radius:12px;font:700 17px "Nunito Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.p{background:var(--acc);color:#fff}
+.btn.s{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+/* hero */
+.hero{background:var(--field)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero svg.scene{width:100%;height:auto;display:block}
+.badge{display:inline-block;background:var(--bg);color:var(--deep);font-weight:700;font-size:15px;padding:6px 14px;border-radius:99px;margin-bottom:16px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1;max-width:560px}}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:8px}
+.fact b{display:block;font:600 clamp(30px,4vw,44px)/1 Lexend,sans-serif;color:var(--acc);margin-bottom:6px}
+.fact span{font-size:16px}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--soft);border-radius:16px;padding:22px}
+.card p:last-child{margin-bottom:0}
+.ph2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.soft{background:var(--soft)}
+.field{background:var(--field)}
+
+.ph{border:2px dashed var(--line);border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;padding:16px;background:var(--bg)}
+
+/* day */
+.day{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.day li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day time{font:600 17px Lexend,sans-serif;color:var(--deep)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;list-style:none;padding:0;margin:24px 0 0}
+.steps li{background:var(--bg);border-radius:16px;padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--deep);color:var(--bg);font:600 17px Lexend,sans-serif;margin-bottom:10px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font:600 18px/1.3 Lexend,sans-serif;color:var(--deep);padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:24px;line-height:1;flex:none}
+details[open] summary::after{content:"–"}
+summary::-webkit-details-marker{display:none}
+
+/* form */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;background:var(--bg);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.f{display:grid;gap:6px}
+.f.w{grid-column:1/-1}
+label{font-weight:700;font-size:16px}
+input,select,textarea{font:16px "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.chk input{width:22px;min-height:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--acc)}
+.proto{grid-column:1/-1;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.ok{grid-column:1/-1;background:var(--field);border-radius:16px;padding:22px}
+@media(max-width:640px){form{grid-template-columns:minmax(0,1fr)}}
+
+/* jobs */
+.job{background:var(--bg);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.job ul{padding-left:20px;margin:0 0 16px}
+.job .btn{margin-top:auto;align-self:flex-start}
+
+footer{background:var(--foot);color:var(--footink)}
+footer h2,footer h3,footer a{color:var(--footink)}
+footer .mute{color:#c4d6da}
+.small{font-size:14px;color:#c4d6da;margin-top:28px;border-top:1px solid #3d6a77;padding-top:16px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:120px}
+</style>
+
+<header>
+  <div class="hbar">
+    <a class="logo" href="#" aria-label="Kishajó Családi Bölcsőde, kezdőlap">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--field)"/><path d="M8 23h24l-4 7H12z" fill="var(--deep)"/><path d="M20 8v14h-9z" fill="var(--acc)"/><path d="M21.5 11v11h7z" fill="var(--deep)" opacity=".55"/></svg>
+      <span>Kishajó<small>Családi Bölcsőde · Győr</small></span>
+    </a>
+    <nav aria-label="Fő navigáció" id="nav">
+      <a href="#miert">Miért mi</a>
+      <a href="#csoportok">Csoportok</a>
+      <a href="#nap">Egy nap</a>
+      <a href="#beszoktatas">Beszoktatás</a>
+      <a href="#gyik">GYIK</a>
+      <a href="#karrier" data-route>Karrier</a>
+      <a href="#elojelentkezes" class="cta">Előjelentkezés</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="band hero">
+    <div class="wrap">
+      <div>
+        <span class="badge">Nyitás 2027 tavaszán · Győr</span>
+        <h1>Kis csoport, ismerős arcok, nyugodt napok.</h1>
+        <p class="lead">Két 8 fős csoport egy családi házban, kerttel. Minden gyereket ugyanaz a nevelő vár reggel, a beszoktatás a gyerek tempójában halad, Ön pedig minden nap tudja, mi történt.</p>
+        <div class="row">
+          <a class="btn p" href="#elojelentkezes">Előjelentkezem</a>
+          <a class="btn s" href="#nap">Így telik egy nap</a>
+        </div>
+        <p class="note">Az előjelentkezés nem jár kötelezettséggel.</p>
+      </div>
+      <div class="art">
+        <svg class="scene" viewBox="0 0 560 420" role="img" aria-label="Illusztráció: családi ház kerttel, két világos ablakkal, fával és kerítéssel">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9db"/><stop offset="1" stop-color="#ffd2b8"/></linearGradient>
+            <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#ffd76a"/></linearGradient>
+          </defs>
+          <rect width="560" height="420" rx="28" fill="url(#sky)"/>
+          <circle cx="455" cy="88" r="38" fill="#ffb27d"/>
+          <path d="M0 300 C120 262 240 280 330 268 C420 256 500 270 560 262 V420 H0z" fill="#f6c3a4"/>
+          <path d="M0 330 C140 304 300 318 560 300 V420 H0z" fill="#8fbfa6"/>
+          <path d="M0 360 C160 346 330 356 560 342 V420 H0z" fill="#6ea88e"/>
+          <ellipse cx="270" cy="352" rx="170" ry="12" fill="#4f8a70" opacity=".5"/>
+          <!-- house -->
+          <rect x="128" y="196" width="290" height="156" fill="#fffaf6"/>
+          <rect x="300" y="196" width="118" height="156" fill="#f2e2d6"/>
+          <path d="M108 204 L273 92 L438 204z" fill="#0f4c5c"/>
+          <path d="M273 92 L438 204 H392 L273 122z" fill="#0b3a47"/>
+          <rect x="340" y="110" width="26" height="54" fill="#0b3a47"/>
+          <rect x="160" y="232" width="74" height="62" rx="6" fill="url(#win)"/>
+          <rect x="312" y="232" width="74" height="62" rx="6" fill="url(#win)"/>
+          <path d="M197 232v62M160 263h74M349 232v62M312 263h74" stroke="#fffaf6" stroke-width="5"/>
+          <rect x="248" y="262" width="50" height="90" rx="25" fill="#e4572e"/>
+          <circle cx="287" cy="310" r="4" fill="#fffaf6"/>
+          <!-- children silhouettes in windows -->
+          <circle cx="182" cy="280" r="9" fill="#e9a07a"/><circle cx="214" cy="284" r="7" fill="#c97d5b"/>
+          <circle cx="336" cy="282" r="8" fill="#c97d5b"/><circle cx="364" cy="279" r="9" fill="#e9a07a"/>
+          <!-- tree -->
+          <rect x="468" y="250" width="14" height="96" fill="#7a5a44"/>
+          <circle cx="475" cy="232" r="50" fill="#4f8a70"/>
+          <path d="M475 182 a50 50 0 0 1 0 100z" fill="#3f765e"/>
+          <!-- fence -->
+          <g fill="#fffaf6" stroke="#e9d6ca" stroke-width="2">
+            <rect x="24" y="320" width="10" height="44" rx="4"/><rect x="46" y="320" width="10" height="44" rx="4"/><rect x="68" y="320" width="10" height="44" rx="4"/><rect x="90" y="320" width="10" height="44" rx="4"/>
+            <rect x="14" y="334" width="96" height="8" rx="3"/>
+          </g>
+          <!-- sandbox & ball -->
+          <rect x="400" y="366" width="96" height="24" rx="6" fill="#f1d29a"/>
+          <circle cx="160" cy="380" r="14" fill="#e4572e"/><path d="M146 380h28" stroke="#fffaf6" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="miert">
+    <div class="wrap">
+      <h2>Miért családi bölcsőde?</h2>
+      <p class="lead">A kis létszám nem kényelmi szempont. Ettől lesz kiszámítható a gyerek napja, és ettől ismeri a nevelő minden szokását.</p>
+      <div class="facts" style="margin-top:28px">
+        <div class="fact"><b>8</b><span>gyerek egy csoportban</span></div>
+        <div class="fact"><b>2</b><span>felnőtt egész nap a csoport mellett</span></div>
+        <div class="fact"><b>1</b><span>állandó nevelő, aki a gyereket reggel fogadja</span></div>
+        <div class="fact"><b>2 hét</b><span>fokozatos beszoktatás, Önnel együtt</span></div>
+      </div>
+      <div class="grid3" style="margin-top:36px">
+        <div class="card"><h3>Tavasszal is van hely</h3><p>Sok család tavasszal tér vissza dolgozni, amikor a nagy bölcsődék már tele vannak. Mi 2027 tavaszán nyitunk, és folyamatosan veszünk fel gyerekeket, amíg van hely.</p></div>
+        <div class="card"><h3>Tudja, mi történt</h3><p>Minden nap rövid visszajelzést kap evésről, alvásról, hangulatról. A nevelővel rendszeresen leül beszélgetni, nem csak az ajtóban.</p></div>
+        <div class="card"><h3>Lakóházban, kerttel</h3><p>Családi ház, saját kert, kevés zaj. A gyerekek minden nap kint vannak, ha engedi az idő.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="csoportok">
+    <div class="wrap grid2">
+      <div>
+        <h2>A két csoport</h2>
+        <p>Egy épületben két önálló családi bölcsődei csoport működik, mindkettőben legfeljebb 8 gyerekkel. Minden csoportnak saját szobája, saját nevelője és segítője van, és mindkettőnek van egy állandó helyettese, akit a gyerekek ismernek.</p>
+        <p><strong>Felvétel:</strong> a pontos korhatárt hamarosan közöljük.<br><strong>Nyitva tartás:</strong> egyeztetés alatt, a végleges időpontokat az előjelentkezőknek elküldjük.<br><strong>Étkezés:</strong> napi négyszeri étkezés, az életkornak megfelelő étrenddel.</p>
+        <p class="mute">A gondozási díjat a jogszabályi kereteken belül állapítjuk meg. A pontos összeget kérésre elküldjük, és a nyílt napon is elmondjuk.</p>
+      </div>
+      <div class="ph2">
+        <div class="ph">Fotó helye:<br>csoportszoba</div>
+        <div class="ph">Fotó helye:<br>kert, homokozó</div>
+        <div class="ph">Fotó helye:<br>alvósarok</div>
+        <div class="ph">Fotó helye:<br>étkezés</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="nap">
+    <div class="wrap grid2">
+      <div>
+        <h2>Egy nap a bölcsődében</h2>
+        <p>A napirend állandó, mert a kisgyereknek a kiszámíthatóság ad biztonságot. Az időpontok tájékoztató jellegűek, a végleges nyitva tartáshoz igazítjuk őket.</p>
+        <div class="ph" style="aspect-ratio:16/10;margin-top:12px">Fotó helye:<br>közös játék a szőnyegen</div>
+      </div>
+      <ol class="day" id="dayList"></ol>
+    </div>
+  </section>
+
+  <section class="band field" id="beszoktatas">
+    <div class="wrap">
+      <h2>Beszoktatás a gyerek tempójában</h2>
+      <p class="lead">Az első két hét a legfontosabb. Nem sietünk: a gyerek akkor marad tovább, amikor már bízik a nevelőben.</p>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="band" id="nevelok">
+    <div class="wrap grid2">
+      <div>
+        <h2>A nevelők</h2>
+        <p>Minden csoportot végzettséges kisgyermeknevelő vezet, mellette egy segítő dolgozik. A nevelőket a nyitás előtt bemutatjuk: a nyílt napon személyesen is megismerheti őket.</p>
+        <p class="mute">A nevelők bemutatkozása, fotója és végzettsége a csapat felállása után kerül ide.</p>
+        <a class="btn s" href="#karrier" data-route>Csatlakozna hozzánk?</a>
+      </div>
+      <div class="ph2">
+        <div class="card"><div class="ph" style="aspect-ratio:1">Fotó helye:<br>kisgyermeknevelő, 1. csoport</div><h3 style="margin-top:14px">Kisgyermeknevelő</h3><p class="mute">1. csoport · bemutatkozás hamarosan</p></div>
+        <div class="card"><div class="ph" style="aspect-ratio:1">Fotó helye:<br>kisgyermeknevelő, 2. csoport</div><h3 style="margin-top:14px">Kisgyermeknevelő</h3><p class="mute">2. csoport · bemutatkozás hamarosan</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="gyik">
+    <div class="wrap grid2">
+      <div>
+        <h2>Gyakori kérdések</h2>
+        <p>Ha nem találja a választ, írjon nekünk az előjelentkezési űrlapon, és hamarosan válaszolunk.</p>
+      </div>
+      <div id="faq"></div>
+    </div>
+  </section>
+
+  <section class="band field" id="elojelentkezes">
+    <div class="wrap grid2">
+      <div>
+        <h2>Előjelentkezés</h2>
+        <p class="lead">Töltse ki az űrlapot, és elsőként értesítjük a nyílt napról, a díjakról és a szabad helyekről.</p>
+        <p>Az előjelentkezés nem kötelez semmire. Helyet a nyílt nap után, a szerződés aláírásával foglalhat.</p>
+        <ul>
+          <li>Visszajelzünk az előjelentkezés után.</li>
+          <li>Meghívjuk a nyílt napra.</li>
+          <li>Elküldjük a díjtájékoztatót és a házirendet.</li>
+        </ul>
+      </div>
+      <form id="pre" novalidate>
+        <div class="proto">Prototípus: az űrlap semmilyen adatot nem küld és nem tárol.</div>
+        <div class="f"><label for="pName">Az Ön keresztneve</label><input id="pName" name="name" autocomplete="given-name" required></div>
+        <div class="f"><label for="pMail">E-mail cím</label><input id="pMail" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="pPhone">Telefonszám <span class="mute">(nem kötelező)</span></label><input id="pPhone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="pBirth">Gyermeke születési hónapja</label><input id="pBirth" name="birth" type="month" required></div>
+        <div class="f"><label for="pStart">Mikortól kérné a helyet?</label><input id="pStart" name="start" type="month" required></div>
+        <div class="f"><label for="pFrom">Honnan járnának?</label><select id="pFrom" name="from" required><option value="">Válasszon</option></select></div>
+        <div class="f w"><label for="pHow">Honnan hallott rólunk?</label><select id="pHow" name="how"><option value="">Válasszon</option></select></div>
+        <div class="f w"><label for="pMsg">Kérdése, megjegyzése <span class="mute">(nem kötelező)</span></label><textarea id="pMsg" name="msg"></textarea></div>
+        <label class="chk f w" for="pOk"><input id="pOk" type="checkbox" required><span>Elolvastam az <a href="#adatkezeles">adatkezelési tájékoztatót</a>, és hozzájárulok, hogy az adataimat az előjelentkezéssel kapcsolatos tájékoztatás céljából kezeljék.</span></label>
+        <p id="err" class="f w" style="color:var(--acc);font-weight:700;margin:0" hidden></p>
+        <div class="f w"><button class="btn p" type="submit">Előjelentkezés elküldése</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main id="careers" hidden>
+  <section class="band field">
+    <div class="wrap">
+      <span class="badge">Karrier · Győr · Kezdés 2027 tavaszán</span>
+      <h1>Kis csoport, kis csapat. Nálunk van idő a gyerekekre.</h1>
+      <p class="lead">Kisgyermeknevelőket és segítőket keresünk két új, 8 fős családi bölcsődei csoportba. Ha szeretné, hogy minden gyereket név szerint ismerjen, és ne kelljen rohannia, beszélgessünk.</p>
+      <div class="row"><a class="btn p" href="#jelentkezes">Érdeklődöm</a><a class="btn s" href="#">Vissza a kezdőlapra</a></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Amit kínálunk</h2>
+      <div class="grid3" id="perks" style="margin-top:20px"></div>
+    </div>
+  </section>
+  <section class="band soft">
+    <div class="wrap">
+      <h2>Nyitott pozíciók</h2>
+      <div class="grid3" id="jobs" style="margin-top:20px"></div>
+    </div>
+  </section>
+  <section class="band field" id="jelentkezes">
+    <div class="wrap grid2">
+      <div>
+        <h2>Jelentkezés</h2>
+        <p>Küldje el önéletrajzát, és pár mondatban írja meg, mit szeret a kisgyerekekkel való munkában. Minden jelentkezőnek válaszolunk.</p>
+        <p class="mute">Elérhetőség: a toborzási e-mail cím az élesítéskor kerül ide.</p>
+      </div>
+      <div class="card" style="background:var(--bg)">
+        <h3>Hogyan zajlik?</h3>
+        <ol style="padding-left:20px;margin:0">
+          <li>Rövid telefonos beszélgetés.</li>
+          <li>Személyes találkozó, a ház megtekintése.</li>
+          <li>Ajánlat, munkaszerződés.</li>
+          <li>Közös felkészülés a nyitásra, a csapat megismerése.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" id="kapcsolat">
+  <div class="wrap grid2">
+    <div>
+      <h2>Kapcsolat</h2>
+      <p>Kishajó Családi Bölcsőde<br>Győr · a pontos címet hamarosan közöljük</p>
+      <p class="mute">E-mail és telefonszám: az élesítéskor kerül ide. Addig kérjük, használja az előjelentkezési űrlapot.</p>
+    </div>
+    <div id="adatkezeles">
+      <h3>Adatkezelés</h3>
+      <p class="mute">Az adatkezelési tájékoztató az élesítés előtt készül el. Csak az előjelentkezéshez szükséges adatokat kérjük, és csak a tájékoztatáshoz használjuk.</p>
+      <p><a href="#karrier" data-route>Karrier</a> · <a href="#elojelentkezes">Előjelentkezés</a> · <a href="#gyik">GYIK</a></p>
+    </div>
+  </div>
+  <div class="wrap small">A „Kishajó” munkanév. Ez a honlap prototípusa; a fotók és egyes adatok helykitöltők.</div>
+</footer>
+
+<script>
+{
+const day=[
+ ["7:00–8:30","Érkezés, szabad játék. A nevelő minden gyereket személyesen fogad, és pár szót vált a szülővel."],
+ ["8:30","Tízórai, kézmosás, pelenkázás."],
+ ["9:00","Közös mondóka, ének, mese. Rövid, 10–15 perces együttlét."],
+ ["9:30","Kint a kertben, vagy rossz időben mozgásos játék bent."],
+ ["11:15","Ebéd. A gyerekek a saját tempójukban esznek, és segítenek is."],
+ ["12:00–14:30","Alvás, pihenés. Mindenkinek saját ágya és alvós tárgya van."],
+ ["15:00","Uzsonna, majd nyugodt játék a hazaindulásig."],
+ ["délután","Hazaindulás. A nevelő röviden elmondja, hogyan telt a nap."]
+];
+document.getElementById('dayList').innerHTML=day.map(([t,d])=>`<li><time>${t}</time><span>${d}</span></li>`).join('');
+
+const steps=[
+ ["Ismerkedés otthon","Még a kezdés előtt elmondja nekünk a gyerek szokásait: alvás, evés, megnyugtatás, kedvenc játék."],
+ ["Együtt a csoportban","Az első napokon Ön is bent van, a gyerek az Ön közelében fedezi fel a szobát és a nevelőt."],
+ ["Rövid elválások","Ha a gyerek már keresi a nevelőt, rövid időre elköszön, aztán egyre hosszabb időre."],
+ ["Egész nap","Először az evés, aztán az alvás is nálunk történik. Általában két hét, de nem sietünk."]
+];
+document.getElementById('steps').innerHTML=steps.map(([h,d])=>`<li><h3>${h}</h3><p style="margin:0">${d}</p></li>`).join('');
+
+const faq=[
+ ["Mennyibe kerül?","A gondozási díjat a jogszabályi kereteken belül állapítjuk meg. A pontos összeget kérésre elküldjük, és a nyílt napon is elmondjuk. A felvétel nem függ semmilyen külön szolgáltatástól."],
+ ["Miben más, mint egy nagy bölcsőde?","Egy csoportban legfeljebb 8 gyerek van, és a gyereket nap mint nap ugyanaz a nevelő gondozza. Kevesebb a zaj, a váltás és a várakozás, és több idő jut egy-egy gyerekre."],
+ ["Hány évesen jöhet a gyerek?","A pontos felvételi korhatárt hamarosan közöljük. Ha kisebb gyerekre gondol, írja meg az előjelentkezésben, és egyeztetünk."],
+ ["Mi van, ha a nevelő beteg?","Minden csoportnak van állandó helyettese, aki rendszeresen bejár, így a gyerekek ismerik."],
+ ["Mi történik, ha a gyerek beteg?","A betegségszabályokat a házirend tartalmazza, és a felvétel előtt átadjuk. Lázas vagy fertőző betegség gyanújánál hazakérjük a gyereket, hogy a csoport többi tagja védve legyen."],
+ ["Mit esznek a gyerekek?","Napi négyszeri étkezést biztosítunk, az életkornak megfelelő étrenddel. Ételallergiát és különleges étrendet előre egyeztetünk."],
+ ["Csak győri gyereket vesznek fel?","Nem. A környező településekről is szívesen várjuk a családokat, ha a szülők Győrbe járnak dolgozni."],
+ ["Mikor és hogyan foglalhatok helyet?","Előjelentkezés után meghívjuk a nyílt napra. Helyet a szerződés aláírásával foglalhat; a helyeket a jelentkezések sorrendjében töltjük fel."]
+];
+document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const from=["Győr – Belváros, Újváros, Sziget","Győr – Nádorváros, Marcalváros, Adyváros","Győr – Révfalu, Pinnyéd, Bácsa","Győr – Szabadhegy, Kismegyer","Győr – Ménfőcsanak, Gyirmót","Győr – Győrszentiván, Gyárváros","Győrújbarát, Nyúl, Écs","Töltéstava, Pér, Győrszemere","Abda, Börcs, Ikrény, Öttevény","Győrzámoly, Vámosszabadi, Kunsziget","Más település"];
+const how=["Facebook / Instagram","Ismerős ajánlotta","Védőnő vagy gyerekorvos","Google keresés vagy térkép","Szórólap, plakát","Más"];
+const opt=a=>a.map(x=>`<option>${x}</option>`).join('');
+document.getElementById('pFrom').insertAdjacentHTML('beforeend',opt(from));
+document.getElementById('pHow').insertAdjacentHTML('beforeend',opt(how));
+
+const perks=[
+ ["Bejelentett munkaviszony","Munkaszerződés, nem megbízás. A bérezés a bölcsődei bértáblához igazodik, a végzettség és a gyakorlat szerint."],
+ ["8 gyerek, 2 felnőtt","Kis csoport, ahol van idő minden gyerekre. Nincs futószalag, nincs folytonos csoportcsere."],
+ ["Kiszámítható beosztás","Nappali munkarend, hétvége és éjszaka nélkül. Az időbeosztást közösen tervezzük."],
+ ["Szakmai szabadság","A napirendet és a programot a nevelő alakítja, a csoport igényei szerint."],
+ ["Kis csapat","Közvetlen kapcsolat a fenntartóval, gyors döntések, valódi beleszólás."],
+ ["Új kezdet","Most indulunk: a berendezést, a szokásokat és a csapatot együtt alakíthatja ki."]
+];
+document.getElementById('perks').innerHTML=perks.map(([h,d])=>`<div class="card"><h3>${h}</h3><p>${d}</p></div>`).join('');
+
+const jobs=[
+ ["Kisgyermeknevelő","2 fő, teljes munkaidő",["a jogszabályban előírt kisgyermeknevelői végzettség","türelem, nyugalom, jó kapcsolat a szülőkkel","bölcsődei gyakorlat előny, de pályakezdőket is várunk"]],
+ ["Segítő","2 fő, teljes vagy részmunkaidő",["a családi bölcsődében előírt képzés (ennek megszerzésében segítünk)","gondoskodó, megbízható hozzáállás","konyhai és higiéniai feladatok vállalása"]],
+ ["Helyettes kisgyermeknevelő","1 fő, rugalmas",["kisgyermeknevelői végzettség","rendszeres jelenlét, hogy a gyerekek ismerjék","szabadságok és betegségek idején helyettesítés"]]
+];
+document.getElementById('jobs').innerHTML=jobs.map(([t,s,l])=>`<div class="job"><h3>${t}</h3><p class="mute">${s}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn s" href="#jelentkezes">Érdeklődöm</a></div>`).join('');
+
+/* routing: #karrier opens the careers page, everything else the home page */
+const home=document.getElementById('home'),car=document.getElementById('careers');
+const careerIds=new Set(['karrier','jelentkezes']);
+function route(){
+  const h=location.hash.slice(1);
+  const isCar=careerIds.has(h);
+  home.hidden=isCar;car.hidden=!isCar;
+  if(isCar&&h==='karrier')window.scrollTo(0,0);
+  if(!h)window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+/* form: prototype, nothing is sent or stored */
+const f=document.getElementById('pre'),err=document.getElementById('err');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const bad=[...f.querySelectorAll('[required]')].filter(x=>x.type==='checkbox'?!x.checked:!x.value.trim()||!x.checkValidity());
+  if(bad.length){err.textContent='Kérjük, töltse ki a kötelező mezőket'+(document.getElementById('pOk').checked?'.':', és fogadja el az adatkezelési tájékoztatót.');err.hidden=false;bad[0].focus();return}
+  const name=document.getElementById('pName').value.trim();
+  f.innerHTML='';
+  const ok=document.createElement('div');ok.className='ok';
+  const h=document.createElement('h3');h.textContent='Köszönjük, '+name+'!';
+  const p=document.createElement('p');p.textContent='Így jelenne meg a visszaigazolás. Ez prototípus: az adatokat nem küldtük el és nem tároltuk.';
+  ok.append(h,p);f.append(ok);
+});
+}
+</script>
