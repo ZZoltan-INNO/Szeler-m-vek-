@@ -133,6 +133,8 @@ footer{font-size:.78rem;color:var(--muted);max-width:90ch}
 .srow label,.prow label{display:flex;flex-direction:column;gap:2px;font-size:.72rem;color:var(--muted);min-width:0}
 .srow input,.srow select,.prow input{width:100%;min-width:0;padding:5px 7px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:.86rem;font-variant-numeric:tabular-nums}
 .srow input[type=number],.prow input[type=number]{text-align:right}
+.srow .gchk{grid-column:1/-1;flex-direction:row!important;align-items:center;gap:8px!important;font-size:.8rem!important;color:var(--ink)!important}
+.srow .gchk input{width:18px!important;height:18px;flex:0 0 auto;accent-color:var(--accent)}
 .srow .info{grid-column:1/-1;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .srow .info.bad{color:var(--bad)}
 .prow .amt{grid-column:1/4;font-size:.82rem;font-variant-numeric:tabular-nums;align-self:center}
@@ -170,8 +172,8 @@ footer{font-size:.78rem;color:var(--muted);max-width:90ch}
         <div id="chart"></div>
         <p class="note">A beruházással, a vételár esedékes részleteivel, a bér egyhavi csúszásával és az előre lehívott normatíva visszafizetésével együtt. A bércsúszás miatt az utolsó hónap bére az időszak végén még nincs kifizetve. Évente a díjak, a bérek és a költségek a megadott ütemben nőnek. Vidd az egeret (telefonon az ujjad) a görbére: a hónap számai megjelennek, és a havi bontásban is kiemelődik a sor.</p>
         <details class="mon" open><summary><span>Havi bontás</span></summary>
-          <div class="tbl mtbl" id="mtbl"><table id="months"><thead><tr><th>Hónap</th><th class="num">Létszám</th><th class="num">Bevétel</th><th class="num">ebből állami</th><th class="num">Normatíva beérkezése</th><th class="num">Bérköltség</th><th class="num">Összes költség</th><th class="num">Eredmény</th><th class="num">Bércsúszás</th><th class="num">Normatíva időzítése</th><th class="num">Beruházás, vételár</th><th class="num">Pénz a hó végén</th></tr></thead><tbody></tbody></table></div>
-          <p class="note">Ft-ban. Az „ebből állami” az adott hónapra járó normatíva és pótlék-visszatérítés. A „Normatíva beérkezése” az, amit a Kincstár abban a hónapban ténylegesen utal: késésnél addig 0, utána a visszamenőleges összeggel együtt; előre lehívásnál az előleggel együtt. A visszafizetés nincs benne, az a „Normatíva időzítése” oszlopban van. A 0. hónap az indulás előtti kiadás: beruházás és az induláskor esedékes vételár-részlet. A „Bércsúszás” az, hogy a havi bér a következő hónapban megy ki; a „Normatíva időzítése” a még meg nem érkezett normatíva (−), majd az első utalással visszamenőleg megkapott összeg (+), a tényleges létszám fölött lehívott előleg (+) és annak kamatos visszafizetése (−). A pénz a hó végén = előző egyenleg + eredmény + bércsúszás + előleg − vételár. Az évösszesítő sor az adott év 12 hónapjának összege.</p>
+          <div class="tbl mtbl" id="mtbl"><table id="months"><thead><tr><th>Hónap</th><th class="num">Létszám</th><th class="num">Bevétel</th><th class="num">ebből állami</th><th class="num">Normatíva beérkezése</th><th class="num">Bérköltség</th><th class="num">Összes költség</th><th class="num">Eredmény</th><th class="num">Bércsúszás</th><th class="num">Normatíva időzítése</th><th class="num">GINOP bértámogatás</th><th class="num">Beruházás, vételár</th><th class="num">Pénz a hó végén</th></tr></thead><tbody></tbody></table></div>
+          <p class="note">Ft-ban. Az „ebből állami” az adott hónapra járó normatíva és pótlék-visszatérítés. A „Normatíva beérkezése” az, amit a Kincstár abban a hónapban ténylegesen utal: késésnél addig 0, utána a visszamenőleges összeggel együtt; előre lehívásnál az előleggel együtt. A visszafizetés nincs benne, az a „Normatíva időzítése” oszlopban van. A 0. hónap az indulás előtti kiadás: beruházás és az induláskor esedékes vételár-részlet. A „Bércsúszás” az, hogy a havi bér a következő hónapban megy ki; a „Normatíva időzítése” a még meg nem érkezett normatíva (−), majd az első utalással visszamenőleg megkapott összeg (+), a tényleges létszám fölött lehívott előleg (+) és annak kamatos visszafizetése (−). A „GINOP bértámogatás” a munkaerőpiaci bértámogatás abban a hónapban, amikor ténylegesen megérkezik; csak az első hónapokban jár, ezért a havi eredményben és a tartós számokban nincs benne. A pénz a hó végén = előző egyenleg + eredmény + bércsúszás + normatíva időzítése + GINOP bértámogatás − beruházás, vételár. Az évösszesítő sor az adott év 12 hónapjának összege.</p>
         </details>
       </div>
 
@@ -231,7 +233,7 @@ var DEF={
   carers:[{r:"F",w:431020,h:100,c:"B",y:0},{r:"F",w:431020,h:100,c:"B",y:0},{r:"S",w:431020,h:50,c:"B",y:0}],
   helpers:[{r:"F",w:357420,h:100,c:"A",y:0},{r:"F",w:357420,h:100,c:"A",y:0}],
   ownerRole:"none",ownerUnit:"F",ownerCost:0,coord:50000,
-  form:"nonprofit",supportFull:1992000,supGrowth:0,supStart:1,supPay:1,supCap1:0,advKids:0,startCal:1,settleCal:6,advRate:12,wageLag:1,fpShare:30,attend:92,vatOn:0,vatRate:27,feeCap:85500,
+  form:"nonprofit",supportFull:1992000,supGrowth:0,supStart:1,supPay:1,supCap1:0,advKids:0,startCal:1,settleCal:6,advRate:12,wageLag:1,wsMonths:6,wsPct:50,wsCap:300000,wsDelay:2,fpShare:30,attend:92,vatOn:0,vatRate:27,feeCap:85500,
   feeMonths:12,openMonths:12,mealPrice:2200,mealDays:18,enroll:30000,turnover:50,parentSupport:50000,feeGrowth:8,
   potRefund:30,szocho:13,wageGrowth:7,
   rent:500000,util:130000,insurance:12500,accounting:60000,cleaning:40000,software:15000,marketing:20000,maint:25000,other:0,
@@ -304,7 +306,11 @@ var GROUPS=[
   {k:"wageGrowth",l:"Éves béremelés",u:"%",min:0,max:30,step:0.5},
   {k:"wageLag",l:"A havi bér a következő hónapban megy ki",t:"check",h:"A bért a tárgyhót követő hónap 10-éig kell kifizetni, a normatíva és a szülői díj viszont a hónap elején érkezik. Ez a pénzáramban egyhavi bérköltségnyi előnyt ad. Az eredményt nem változtatja."},
   {k:"potRefund",on:"F",l:"Pótlék-visszatérítés Kft. vagy egyéni vállalkozó fenntartónál",u:"%",min:0,max:100,step:5,h:"Nonprofit fenntartónál a Kincstár a két ágazati pótlékot szochóval együtt teljesen visszatéríti. Kft.-nél és egyéni vállalkozónál nem tisztázott; a normatívából 30% jár, ezért óvatosan 30%."},
-  {k:"coord",l:"Koordinátori pótlék",u:"Ft/hó",min:0,max:400000,step:5000,h:"Három egységtől hálózat, koordinátor kell; két egységig a modell nem számolja."}]},
+  {k:"coord",l:"Koordinátori pótlék",u:"Ft/hó",min:0,max:400000,step:5000,h:"Három egységtől hálózat, koordinátor kell; két egységig a modell nem számolja."},
+  {k:"wsMonths",l:"GINOP Plusz bértámogatás időtartama",u:"hónap",min:1,max:8,step:1,h:"Annál a dolgozónál számol, akinél a Személyzet csoportban bejelölted. Fix 4 hónap, 6 hónap, ha a dolgozó hátrányos helyzetű (pl. 12 év alatti gyereket nevel, 50 év feletti, vagy 6 hónapja álláskereső)."},
+  {k:"wsPct",l:"A bértámogatás mértéke",u:"% a bruttó bérből",min:0,max:100,step:5,h:"2026-ban a munkaadót terhelő bruttó bér 50%-a; a szochót nem fedezi."},
+  {k:"wsCap",l:"A bértámogatás havi felső korlátja",u:"Ft/fő",min:0,max:1000000,step:10000,h:"A 30 év felettiekre szóló GINOP Plusz-3.1.1 hirdetménye 300 000 Ft-ot ír, egyes kormányhivatalok 2026 februárjától 350 000 Ft-ot. Részmunkaidőnél arányosan kisebb."},
+  {k:"wsDelay",l:"A bértámogatás utólag érkezik",u:"hónap",min:0,max:6,step:1,h:"A havi elszámolás a bér kifizetése után megy be, ezért a pénz kb. 2 hónappal a tárgyhó után érkezik."}]},
  {g:"Havi működési költségek",f:[
   {k:"rent",l:"Ház bérleti díja vagy törlesztő",u:"Ft/hó",min:0,max:3000000,step:10000,r:1,h:"Győri kiadó házak (150–170 m²): 410 000–760 000 Ft. Saját háznál 0."},
   {k:"util",l:"Rezsi",u:"Ft/hó",min:0,max:800000,step:5000},
@@ -372,15 +378,15 @@ var PAYTPL=[
 
 /* ---------- Számítás ---------- */
 function kidsAt(p,m,steady){var a=0,b=0,F=nF(p),T=F+nP(p);for(var i=0;i<T;i++){var om=1+i*p.stagger;if(steady||m>=om){var f=steady?1:Math.min(1,(m-om+1)/Math.max(1,p.ramp));if(i<F)a+=p.fKids*p.occF/100*f;else b+=p.kids*p.occ/100*f}}return {f:a,p:b,n:a+b}}
-function staffCost(p,openF,openP,gW){
+function staffCost(p,openF,openP,gW,cb){
   var NF=nF(p),NP=nP(p),sz=1+p.szocho/100,open=openF+openP,oX={F:openF,P:openP},N={F:NF,P:NP},off={F:ownerCarer(p,"F")?1:0,P:ownerCarer(p,"P")?1:0};
   var r={wc:0,wh:0,ws:0,pot:0},cnt={F:0,P:0};
   p.carers.forEach(function(x){var role=roleOf(p,x.r),c=x.w*x.h/100;
-    if(role==="S"){if(open>0){r.ws+=c;if(openF>0)r.pot+=potlek(p,x.c,x.y)*x.h/100*openF/open}return}
-    var i=cnt[role]++;if(oX[role]>0&&(i+off[role]<oX[role]||oX[role]===N[role])){r.wc+=c;if(role==="F")r.pot+=potlek(p,x.c,x.y)*x.h/100}});
+    if(role==="S"){if(open>0){r.ws+=c;if(cb)cb(x);if(openF>0)r.pot+=potlek(p,x.c,x.y)*x.h/100*openF/open}return}
+    var i=cnt[role]++;if(oX[role]>0&&(i+off[role]<oX[role]||oX[role]===N[role])){r.wc+=c;if(cb)cb(x);if(role==="F")r.pot+=potlek(p,x.c,x.y)*x.h/100}});
   cnt={F:0,P:0};
   p.helpers.forEach(function(x){var role=roleOf(p,x.r),c=x.w*x.h/100,i=cnt[role]++;
-    if(oX[role]>0&&(i<oX[role]||oX[role]===N[role])){r.wh+=c;if(role==="F")r.pot+=potlek(p,x.c,x.y)*x.h/100}});
+    if(oX[role]>0&&(i<oX[role]||oX[role]===N[role])){r.wh+=c;if(cb)cb(x);if(role==="F")r.pot+=potlek(p,x.c,x.y)*x.h/100}});
   r.wc*=gW*sz;r.wh*=gW*sz;r.ws=(r.ws+(open>=3?p.coord:0))*gW*sz;
   var ownOn=p.ownerRole==="carer"?oX[ownerU(p)]>0:p.ownerRole==="lead"?open>0:false;
   r.wo=ownOn?p.ownerCost*gW:0;
@@ -436,10 +442,16 @@ function run(p){
   var feeBE=solve(function(v){var o={};o[bk.fee]=v;return steadyWith(p,o).profit},0,5000000);
   var occBE=solve(function(v){var o={};o[bk.occ]=v;return steadyWith(p,o).profit},0,100);
   var H=+p.horizon,PA=payAt(p),payIn=0,cum=-startup(p)-(PA[0]||0),pts=[cum],minC=cum,back=null,years=[],yr=null,months=[{m:0,out:startup(p)+(PA[0]||0),cum:cum}];
+  var wsFirst=typeof Map==="function"?new Map():null,wsRecv={},wsPeople=0,wsTot=0;
   var held=0,lag=+p.wageLag?1:0,prevStaff=0,adv=p.advKids>0&&nF(p)>0,repP={},repI={},A={adv:0,rep:0,int:0,late:0,back:0,months:[]};
   payIn=PA[0]||0;
   for(var m=1;m<=H;m++){
-    var s=state(p,m,false),pm=PA[m]||0,lg=0,ex=0;
+    var s=state(p,m,false),pm=PA[m]||0,lg=0,ex=0,wsE=0;
+    if(wsFirst&&p.wsMonths>0){var gWm=Math.pow(1+p.wageGrowth/100,Math.floor((m-1)/12));
+      staffCost(p,s.openF,s.openP,gWm,function(x){if(!x.g)return;if(!wsFirst.has(x)){wsFirst.set(x,m);wsPeople++}
+        if(m-wsFirst.get(x)<p.wsMonths)wsE+=Math.min(x.w*gWm*x.h/100*p.wsPct/100,p.wsCap*x.h/100)});
+      if(wsE>0){wsTot+=wsE;wsRecv[m+ +p.wsDelay]=(wsRecv[m+ +p.wsDelay]||0)+wsE}}
+    var wsIn=wsRecv[m]||0;
     if(lag){lg=s.staff-prevStaff;prevStaff=s.staff}
     if(adv&&m<=12&&s.supOn){var claim=Math.min(p.advKids,s.capF,p.supCap1>0?p.supCap1:Infinity);ex=Math.max(0,claim-s.supKids)*s.supUnit;
       if(ex>0){var ti=Math.floor((p.startCal-1+m-1)/12),rm=(ti+1)*12+p.settleCal-p.startCal+1;
@@ -447,12 +459,13 @@ function run(p){
     var rp=(repP[m]||0)+(repI[m]||0);A.rep+=repP[m]||0;A.int+=repI[m]||0;
     var gov=s.revSup+s.revPot+ex,dl=0;if(nF(p)>0&&p.supPay>1){if(m<p.supPay){held+=gov;dl=-gov}else if(m===p.supPay){dl=held;A.back=held;held=0}}
     var kin=gov+dl;ex+=dl;
-    payIn+=pm;cum+=s.profit+lg+ex-rp-pm;pts.push(cum);if(cum<minC)minC=cum;
+    payIn+=pm;cum+=s.profit+lg+ex-rp-pm+wsIn;pts.push(cum);if(cum<minC)minC=cum;
     if(back===null&&cum>=0)back=m;
     if((m-1)%12===0){yr={y:(m-1)/12+1,rev:0,cost:0,profit:0,n:0,pay:m===1?(PA[0]||0):0};years.push(yr)}
     yr.rev+=s.rev;yr.cost+=s.cost;yr.profit+=s.profit;yr.n+=s.n/12;yr.pay+=pm;yr.end=cum;
-    months.push({m:m,n:s.n,rev:s.rev,gov:s.revSup+s.revPot,staff:s.staff,cost:s.cost,profit:s.profit,lag:lg,adv:ex-rp,kin:kin,out:pm,cum:cum});
+    months.push({m:m,n:s.n,rev:s.rev,gov:s.revSup+s.revPot,staff:s.staff,cost:s.cost,profit:s.profit,lag:lg,adv:ex-rp,kin:kin,ws:wsIn,out:pm,cum:cum});
   }
+  A.ws=wsTot;A.wsN=wsPeople;A.wsLate=0;for(var wk in wsRecv)if(+wk>H)A.wsLate+=wsRecv[wk];
   return {st:st,bk:bk,feeBE:feeBE,occBE:occBE,pts:pts,months:months,A:A,need:Math.max(0,-minC),pay:back,years:years,start:startup(p),paid:payIn,loss:st.profit<0};
 }
 
@@ -477,7 +490,7 @@ function migrate(o){var q={};for(var k in OLD)q[k]=OLD[k];for(var j in o)q[j]=o[
   r.carers=cs;r.helpers=hs;return r}
 function cleanRows(a,roles,max){var out=[];if(!Array.isArray(a))return null;
   a.slice(0,max).forEach(function(x){if(!x||typeof x!=="object")return;var r=roles.indexOf(x.r)<0?roles[0]:x.r,w=+x.w,h=+x.h,y=+x.y|0;
-    out.push({r:r,w:isFinite(w)?Math.min(2000000,Math.max(0,w)):0,h:[25,50,75,100].indexOf(h)<0?100:h,c:CLASSES.indexOf(x.c)<0?"B":x.c,y:Math.min(13,Math.max(0,y))})});return out}
+    out.push({r:r,w:isFinite(w)?Math.min(2000000,Math.max(0,w)):0,h:[25,50,75,100].indexOf(h)<0?100:h,c:CLASSES.indexOf(x.c)<0?"B":x.c,y:Math.min(13,Math.max(0,y))});if(x.g)out[out.length-1].g=1});return out}
 function clean(o,old){var p=cp(DEF);
   if(!o||typeof o!=="object")return p;
   if(old||!("mode" in o||"carers" in o))o=migrate(o);
@@ -588,6 +601,8 @@ function staffRow(list,i,helper){
   cs.addEventListener("change",function(){x.c=cs.value;dynChanged()});
   if(isF(P)){var ys=lab("Munkaviszony",selInput("ry-"+base,YEAROPT,"Munkaviszony"));ys.value=String(x.y);
     ys.addEventListener("change",function(){x.y=+ys.value;dynChanged()})}
+  var gl=el("label",{"class":"gchk"}),gi=el("input",{type:"checkbox",id:"rg-"+base});gi.checked=!!x.g;gl.appendChild(gi);gl.appendChild(document.createTextNode(" Regisztrált álláskeresőként veszem fel, GINOP Plusz bértámogatással"));box.appendChild(gl);
+  gi.addEventListener("change",function(){if(gi.checked)x.g=1;else delete x.g;dynChanged()});
   box.appendChild(el("div",{"class":"info",id:"si-"+base}));
   return box}
 function countField(id,label,val,hint,onset){var row=el("div",{"class":"f"});row.appendChild(el("label",{"for":id},label));
@@ -689,6 +704,7 @@ function render(){
     k.appendChild(kpi("Vételár",mft(P.price),"≈ "+ft(P.price/Math.max(1,pl))+" / hely, "+(n>1?n+" részletben":"egy összegben")+(R.paid<P.price-1?"; a számított időszakban "+mft(R.paid):"")))}
   if(R.A.adv>0){var rmM=R.A.months.length?R.A.months.join(", ")+". hónap":"a számított időszakon túl";
     k.appendChild(kpi("Normatíva-előleg",mft(R.A.adv),"többlet az első 12 hónapban; visszafizetés: "+rmM+(R.A.int>0?", kamat kb. "+mft(R.A.int):"")))}
+  if(R.A.wsN>0)k.appendChild(kpi("GINOP bértámogatás",mft(R.A.ws),R.A.wsN+" fő, fejenként "+P.wsMonths+" hónap; "+P.wsDelay+" hónap késéssel érkezik"));
   k.appendChild(kpi("Megtérülés",R.pay?R.pay+". hónap":"a számított időszakon túl",R.pay?"a göngyölített pénz"+(P.price>0?" a vételárral együtt":"")+" eléri a nullát":"vagy egyáltalán nem"));
   var meal=P.mealPrice*P.mealDays,parP=Math.max(0,P.fee+meal-P.parentSupport),parF=Math.max(0,P.feeF+meal-P.parentSupport),mixed=NF>0&&NP>0;
   k.appendChild(kpi("A szülő nettó terhe",ft(NP>0?parP:parF),mixed?"fizetős helyen; normatívás helyen "+ft(parF)+" (díj és étkezés, a szülői támogatás után)":"díj és étkezés, a szülői támogatás után"));
@@ -720,6 +736,9 @@ function warns(R){
   if(NF>0&&P.supPay>1)add("A normatíva és a pótlék-visszatérítés első utalása a "+P.supPay+". hónapban érkezik, visszamenőleg"+(R.A.back>0?" ("+mft(R.A.back)+" egy összegben)":"")+". Addig a béreket és a költségeket saját forrásból kell fizetni; a pénzáram ezzel számol.");
   if(R.A.adv>0){add("Előre lehívott normatíva: az első 12 hónapban "+mft(R.A.adv)+" többletet kapsz a tényleges létszámhoz képest. Ezt az elszámolás után"+(R.A.int>0?" kb. "+mft(R.A.int)+" kamattal együtt":"")+" vissza kell fizetni; a pénzáram ezt a visszafizetés hónapjában le is vonja. Csak akkor kérd, ha a létszám valóban betölthető, és a Kincstárral egyeztetted.");
     if(R.A.late>0)add("A normatíva-előleg egy részének ("+mft(R.A.late)+") visszafizetése a számított időszakon túl esik, ezért a pénzáram végén nincs levonva.",1)}
+  if(R.A.wsN>0){add("GINOP Plusz bértámogatás "+R.A.wsN+" főre, fejenként "+P.wsMonths+" hónapig, összesen "+mft(R.A.ws)+". Feltételei: a dolgozó a felvétel előtt regisztrált álláskereső (30 év alatt a GINOP Plusz-4.1.1, felette a 3.1.1 program), a kérelmet a munkaviszony kezdete előtt kell beadni az őt nyilvántartó járási hivatalnál, és a támogatás alatt a létszám nem csökkenhet. Hogy a normatívával és a Kincstári bértámogatással együtt adható-e ugyanarra a bérre, a járási hivatallal és a Kincstárral írásban tisztázd; a modell ezt nem vizsgálja.");
+    if(+P.wsMonths>6)add("A GINOP Plusz bértámogatás 2026-ban fix 4 vagy 6 hónapra szól, ennél hosszabbra nem.",1);
+    if(R.A.wsLate>0)add("A bértámogatás egy része ("+mft(R.A.wsLate)+") a számított időszakon túl érkezne, ezért a pénzáramban nincs benne.",1)}
   if(P.price>0){var s=paySum(P);if(Math.abs(s-100)>=0.01)add("A vételár részletei együtt "+(s+"").replace(".",",")+"%-ot adnak ki; 100% kell.",1);
     if(P.pay.some(function(x){return payEnd(x)>+P.horizon&&x.pct>0}))add("Van vételár-részlet a számított időszakon túl; az nem szerepel a pénzáramban.",1)}
   if(P.form==="forprofit"&&!P.vatOn&&R.st.rev*12>20000000)add("Forprofit fenntartónál 20 millió Ft éves bevétel felett a díj a törvény szövege szerint áfás. Adótanácsadóval ellenőrizendő.");
@@ -758,17 +777,17 @@ function monthTable(R){
   function td(tr,v,c){tr.appendChild(el("td",{"class":"num"+(c?" "+c:"")},v))}
   var acc=null;
   R.months.forEach(function(x){var tr=el("tr",{id:"mo-"+x.m});
-    if(x.m===0){tr.className="m0";tr.appendChild(el("td",null,"0. (indulás előtt)"));for(var i=0;i<9;i++)td(tr,"");td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(tr);return}
+    if(x.m===0){tr.className="m0";tr.appendChild(el("td",null,"0. (indulás előtt)"));for(var i=0;i<10;i++)td(tr,"");td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(tr);return}
     var y=Math.floor((x.m-1)/12)+1,mm=(x.m-1)%12+1;
-    if(mm===1)acc={rev:0,gov:0,kin:0,staff:0,cost:0,profit:0,lag:0,adv:0,out:0,n:0,k:0};
+    if(mm===1)acc={rev:0,gov:0,kin:0,staff:0,cost:0,profit:0,lag:0,adv:0,ws:0,out:0,n:0,k:0};
     tr.appendChild(el("td",null,x.m+". ("+y+". év "+mm+". hó)"));
     td(tr,x.n.toFixed(1).replace(".",","));td(tr,nfs(x.rev));td(tr,x.gov?nfs(x.gov):"–");td(tr,Math.round(x.kin)?nfs(x.kin):"–",x.kin>x.gov+1?"pos":"");td(tr,nfs(-x.staff));td(tr,nfs(-x.cost));
-    td(tr,(x.profit>=0?"+":"")+nfs(x.profit),x.profit>=0?"pos":"neg");td(tr,pm0(x.lag));td(tr,pm0(x.adv));td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");
+    td(tr,(x.profit>=0?"+":"")+nfs(x.profit),x.profit>=0?"pos":"neg");td(tr,pm0(x.lag));td(tr,pm0(x.adv));td(tr,pm0(x.ws));td(tr,x.out?"−"+nf.format(Math.round(x.out)):"–");td(tr,nfs(x.cum),x.cum>=0?"pos":"neg");
     tb.appendChild(tr);
-    ["rev","gov","kin","staff","cost","profit","lag","adv","out"].forEach(function(k){acc[k]+=x[k]});acc.n+=x.n;acc.k++;
+    ["rev","gov","kin","staff","cost","profit","lag","adv","ws","out"].forEach(function(k){acc[k]+=x[k]});acc.n+=x.n;acc.k++;
     if(mm===12||x.m===R.months.length-1){var yt=el("tr",{"class":"yr"});yt.appendChild(el("td",null,y+". év összesen"));
       td(yt,(acc.n/acc.k).toFixed(1).replace(".",","));td(yt,nfs(acc.rev));td(yt,acc.gov?nfs(acc.gov):"–");td(yt,Math.round(acc.kin)?nfs(acc.kin):"–");td(yt,nfs(-acc.staff));td(yt,nfs(-acc.cost));
-      td(yt,(acc.profit>=0?"+":"")+nfs(acc.profit),acc.profit>=0?"pos":"neg");td(yt,pm0(acc.lag));td(yt,pm0(acc.adv));td(yt,acc.out?"−"+nf.format(Math.round(acc.out)):"–");td(yt,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(yt)}
+      td(yt,(acc.profit>=0?"+":"")+nfs(acc.profit),acc.profit>=0?"pos":"neg");td(yt,pm0(acc.lag));td(yt,pm0(acc.adv));td(yt,pm0(acc.ws));td(yt,acc.out?"−"+nf.format(Math.round(acc.out)):"–");td(yt,nfs(x.cum),x.cum>=0?"pos":"neg");tb.appendChild(yt)}
   });
 }
 function chart(R){
