@@ -77,6 +77,29 @@ A felhasználó kérése: látványosabb, modern és minőségi, de gyerekközpo
 - **Nyitókép:** cseréptető, téglakémény, kerek padlásablak a bab-logóval; bal szobában függöny, könyvespolc, gyermekrajzok, mesét olvasó kisgyermeknevelő két kisgyermekkel, kockatorony, cserepes növény; jobb szobában festőállvány, kis asztal festő kisgyermekekkel, zsírkrétás poharak, mobildísz, futónövény; a kertben gyümölcsfa madárodúval, hinta, homokozó vödörrel és lapáttal, kerítés, virágok, fűcsomók, kőlapos ösvény; a háttérben távoli dombok és torony.
 - **Mozgás:** forgó napsugarak, úszó felhők, repülő madarak, két pillangó, kéményfüst, lengő hinta és mobildísz, integető kisgyermek, pislogó szemek, lebegő szívek, „zzz” a pihenősaroknál, lebegő rajzolt díszek (csillag, szív, levél, csiga, bab) a szakaszokban, rugalmas ikonmozgás és kártyaemelés egérrel. `prefers-reduced-motion` esetén minden animáció kikapcsol.
 
+## Végleges irány: „Babszem, ami kicsírázik” (2026-12-21, AKTUÁLIS – felülírja a fenti irányokat)
+
+**Indok:** a korábbi Fraunces + barack/terrakotta + krém, az egyszavas dőlt kiemelések, a pöttyös címkék és a sok egyforma kártya a generált oldalak tipikus jegyei voltak, a sok szétszórt animáció pedig zajos. Az új irány egyetlen erős ötletre épül, minden más csendes.
+
+**Központi elem:** a nyitóképen egy nagy tarkabab kicsírázik (a hajtás vonalként megrajzolódik, a levelek kibomlanak, a nap felkel) – ez az egyetlen betöltéskori animáció, és akkor indul, amikor a kép láthatóvá válik. Széles képernyőn (≥1240 px) a hajtás vékony indaként görgetés közben végignő a bal margón, szakaszonként egy-egy levéllel. Minden más mozgás csak a látogató műveletére válaszol (fülek, GYIK, űrlap).
+
+| Szerep | Érték |
+|---|---|
+| Papír | `#FFFFFF` (sötét: `#0E1D17`) |
+| Borsóköd (szakaszok) | `#EEF5E9` (sötét: `#13271E`) |
+| Erdőzöld tinta, sötét sávok | `#17352B` |
+| Babzöld (hajtás, ikonok, fókusz) | `#4E9A57` |
+| Napsárga (fő gomb, sötét felirattal) | `#F6C343` |
+| Tarkabab-rózsa (bab, meleg pontok) | `#EFA3B0` |
+| Égkék (csak illusztráció) | `#9CC9E8` |
+
+- **Betűk:** címek **Gabarito** 700–800, szűk betűköz; szöveg **Figtree** 18 px. Mindkettő tartalmazza az ő/ű betűket (latin-ext).
+- **Logó:** kisbetűs „babszem” Gabarito 800, előtte rózsaszín bab babzöld hajtással.
+- **Szerkezet:** balra zárt, levegős; nyitott listák és vonalak kártyarács helyett; számozás csak valódi sorrendnél (beszoktatás, napirend, előjelentkezés lépései); nincs egyszavas kiemelés, nincs díszítő címke.
+- **Illusztrációk:** letisztult, kevés színű vektorrajzok (bab, ház két csoportszobával, a csapatnál a bab három növekedési szakasza a fotók helyén).
+- **Minőségi alap:** sötét mód, látható billentyűzetfókusz, nyílbillentyűs fülek, csökkentett mozgás tiszteletben tartása; telefonon, tableten, asztali gépen ellenőrizve.
+- A szülői app prototípusa (`app.html`) még a korábbi színeket használja; az app saját sessionben készül.
+
 ## Névötletek
 
 Szempontok: rövid, kimondható, könnyen megjegyezhető; nem gyerekes; nem ütközik a győri és környékbeli bölcsődék nevével; jól hangzik „…Családi Bölcsőde” formában; elérhető domain legyen.
