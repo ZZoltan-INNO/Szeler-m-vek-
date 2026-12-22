@@ -1,7 +1,7 @@
 BABSZEM CSALÁDI BÖLCSŐDE – HONLAP (előzetes változat)
 
 Tartalom
-- index.html ........ a honlap (főoldal + karrier aloldal a #karrier címen)
+- index.html ........ a honlap
 - szuloi-app.html ... a szülői app kattintható prototípusa (minta-adatokkal)
 
 Megnyitás

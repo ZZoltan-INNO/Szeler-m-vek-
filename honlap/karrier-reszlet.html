@@ -1,0 +1,58 @@
+<!-- Karrier aloldal: ideiglenesen levéve a honlapról (2026-12-22), amíg nincs meg az ingatlan.
+     Visszatétel: a <main id="careers"> blokkot a főoldal </main> után kell beilleszteni, a lenti szkriptrészt a fő szkriptbe,
+     és visszatenni a menüpontot (#karrier), a lábléc linkjét, a csapat szakasz "Csatlakozzon hozzánk" gombját és a route() függvényt.
+     A git-előzményekben a 2026-12-22-i állapot teljes egészében megvan. -->
+<style>
+/* careers */
+.perks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.perks li{border-radius:28px;padding:28px;background:var(--mist)}
+.perks li:nth-child(3n+2){background:var(--suntint)}.perks li:nth-child(3n){background:var(--pinktint)}
+.perks h3{margin-bottom:8px}.perks p{margin:0;color:var(--soft);font-size:17px}
+@media(max-width:860px){.perks{grid-template-columns:minmax(0,1fr)}}
+.jobs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.job{background:var(--paper);border-radius:28px;padding:30px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.job h3{font-size:24px}
+.job ul{padding-left:20px;margin:16px 0 26px;color:var(--soft);font-size:16.5px}
+.job li{margin-bottom:6px}
+.job .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:860px){.jobs{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+<main id="careers" hidden>
+  <section class="band hero" style="min-height:0;padding-bottom:clamp(120px,14vw,200px)">
+    <svg class="scenery" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 230 C180 170 340 200 520 190 S860 150 1040 176 S1300 160 1440 150 V380 H0Z" fill="light-dark(#cfe6c4,#1c3a29)"/><path d="M0 290 C220 240 420 266 640 254 S1040 226 1240 246 S1380 250 1440 240 V380 H0Z" fill="light-dark(#addaa0,#21452f)"/><path d="M0 340 C260 310 520 326 760 318 S1200 300 1440 310 V380 H0Z" fill="light-dark(#86c487,#275238)"/></svg>
+    <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+      <div class="herotext">
+        <p class="where">Karrier: kisgyermeknevelők és segítők, Győr, kezdés 2027 tavaszán</p>
+        <h1 style="max-width:13ch">Nálunk van idő minden gyermekre.</h1>
+        <p class="lede">Kisgyermeknevelőket és segítőket keresünk két új, legfeljebb nyolcfős családi bölcsődei csoportba. Ha fontos Önnek, hogy nyugodt tempóban, minden gyermekre figyelve dolgozzon, szeretettel várjuk jelentkezését.</p>
+        <div class="row"><a class="btn p" href="#jelentkezes">Jelentkezem</a><a class="btn o" href="#">Vissza a főoldalra</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap"><div class="head"><h2>Amit kínálunk</h2><p class="lede">Kis csapat, kis csoportok, kiszámítható munkarend és valódi szakmai önállóság.</p></div><ul class="perks" id="perks"></ul></div>
+  </section>
+  <section class="band mist">
+    <div class="wrap"><div class="head"><h2>Nyitott pozíciók</h2><p class="lede">A nyitásig öt kollégát keresünk.</p></div><ul class="jobs" id="jobs"></ul></div>
+  </section>
+  <section class="band forest" id="jelentkezes">
+    <div class="wrap intro">
+      <div><h2>Jelentkezés</h2><p class="lede" style="margin-top:24px">Küldje el önéletrajzát, és néhány mondatban írja meg, mit jelent Önnek a kisgyermekekkel végzett munka. Minden jelentkezőnek válaszolunk.</p><p class="soft">A jelentkezési e-mail-cím hamarosan itt lesz.</p></div>
+      <ol class="after" style="margin-top:8px">
+        <li><span>1</span><span><b>Telefonos beszélgetés</b>Rövid, kötetlen bemutatkozás.</span></li>
+        <li><span>2</span><span><b>Személyes találkozó</b>Megmutatjuk a házat és a terveinket.</span></li>
+        <li><span>3</span><span><b>Ajánlat</b>Munkaszerződés, közösen egyeztetett kezdéssel.</span></li>
+        <li><span>4</span><span><b>Felkészülés</b>Együtt rendezzük be a csoportszobát, és alakítjuk ki a szokásokat.</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<script>
+/* karrier szkriptrész */
+const perks=[["Bejelentett munkaviszony","Munkaszerződés, nem megbízási jogviszony. A bér a bölcsődei bértáblához igazodik, végzettség és gyakorlat szerint."],["Legfeljebb nyolc kisgyermek","Kis csoport, ahol valóban jut idő minden gyermekre, állandó segítővel."],["Kiszámítható beosztás","Nappali munkarend, hétvégi és éjszakai munka nélkül. A beosztást közösen tervezzük."],["Szakmai önállóság","A csoport napirendjét és programját a kisgyermeknevelő alakítja, a gyermekek igényeihez igazítva."],["Kis csapat","Közvetlen kapcsolat a fenntartóval, gyors döntések, valódi beleszólás."],["Közös kezdet","Most indulunk: a berendezést, a szokásokat és a csapat kultúráját együtt alakítjuk ki."]];
+$('perks').innerHTML=perks.map(([h,d])=>`<li><h3>${h}</h3><p>${d}</p></li>`).join('');
+const jobs=[["Kisgyermeknevelő","2 fő, teljes munkaidő",["a jogszabályban előírt kisgyermeknevelői szakképzettség","nyugodt, türelmes személyiség, jó kapcsolatteremtés a szülőkkel","bölcsődei gyakorlat előny, pályakezdők jelentkezését is várjuk"]],["Segítő","2 fő, teljes vagy részmunkaidő",["a családi bölcsődében előírt képzettség (megszerzésében támogatjuk)","gondoskodó, megbízható hozzáállás","közreműködés a gondozásban, az étkeztetésben és a higiéniai feladatokban"]],["Helyettes kisgyermeknevelő","1 fő, rugalmas",["kisgyermeknevelői szakképzettség","rendszeres jelenlét mindkét csoportban","helyettesítés szabadság és betegség idején"]]];
+$('jobs').innerHTML=jobs.map(([t,s,l])=>`<li class="job"><h3>${t}</h3><p class="soft" style="margin:6px 0 0">${s}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn o" href="#jelentkezes">Érdekel ez a munka</a></li>`).join('');
+
+</script>
