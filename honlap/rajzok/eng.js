@@ -9,7 +9,7 @@ const R=FILM.s,Z=FILM.l,V=FILM.p,cv=document.createElement('canvas'),c=cv.getCon
 cv.setAttribute('aria-hidden','true');
 const {sin,cos,PI,min,max,abs,floor}=Math,cl=x=>min(1,max(0,x)),deg=PI/180,sm=x=>{x=cl(x);return x*x*(3-2*x)};
 const pulse=(t,T,a,b,e)=>{t=((t%T)+T)%T;return sm((t-a)/e)*(1-sm((t-b)/e))};
-let atlas=new Image(),sketch=new Image(),W=0,H=0,k=1,ox=0,oy=0,clock=0,last=0,raf=0,m=1;
+let atlas=new Image(),sketch=new Image(),W=0,H=0,k=1,ox=0,oy=0,clock=0,last=0,raf=0,m=1,calm=false;
 /* growing: one unhurried movement. The pencil line runs ahead, the watercolour follows it. */
 const START=.35,STEM=6;
 const ease=x=>{x=cl(x);return 1-(1-x)*(1-x)*(1-x)};
@@ -36,7 +36,7 @@ function draw(t){
   const tt=t-START,T=cl(tt/STEM),Te=T<1?T*(.42+T*(1.22-.64*T)):1,w=(p,f=0)=>m*sin(t*2*PI/p+f);
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(k,0,0,k,ox,oy);
   if(tt>0)put('arnyek',sm((tt-1.500)/6));
-  [[0,16,71,0],[1,-13,83,1],[2,20,59,2]].forEach(([i,a,p,f])=>at([0,0],{x:a*w(p,f)},()=>put('felho'+i)));
+  [[0,16,71,0],[1,-13,83,1],[2,20,59,2]].forEach(([i,a,p,f])=>at([0,0],{x:calm?0:a*w(p,f)},()=>put('felho'+i)));
   at('madar0',{r:-13*m*pulse(t,6.500,1,1.500,.18)-13*m*pulse(t,6.500,2.100,2.500,.18),y:-9*m*pulse(t,9,5,5.120,.14)},()=>put('madar0'));
   at('madar1',{r:9*m*pulse(t,7.300,3,4.200,.25),y:-7*m*pulse(t,7.300,5.600,5.720,.14)},()=>put('madar1'));
   const fly=(n,dx,dy,p,f)=>{const a=t*2*PI/p+f,fl=.42+.58*abs(cos(t*(8+2*sin(a))+f));at(n,{x:m*dx*sin(a)+(n==='lepke0'?26:0),y:(n==='lepke0'?-125:0)+m*(dy*sin(2*a)+4*sin(t*3+f)),r:m*10*cos(a),w:m?fl:1},()=>put(n))};
@@ -65,7 +65,7 @@ function draw(t){
   if(tt>6)at('katica',{x:9*w(13),y:-7*w(13),r:-6*w(6.500)},()=>put('katica',sm((tt-6)/1.500)));
   if(hB>=1){put('haz');const q=sm((tt-9.300)/1.500);at('lanyka_body',{r:1.500*w(3.700)*q},()=>{put('lanyka_armR');put('lanyka_body');head('lanyka',t,2.900,4*w(3.700)*q);at('lanyka_armL',{r:m*q*pulse(t,7,1,4.300,.4)*(13*sin(t*7.500))},()=>put('lanyka_armL'))});put('korlat')}
   else if(hA>0){H_('haz');['armR','body','head','armL'].forEach(k=>put('lanyka_'+k,sm((hB-.3)/.35)));H_('korlat')}
-  at('csiga',{x:-16*w(47),w:1+.03*w(2.400)},()=>put('csiga'));
+  at('csiga',{x:calm?0:-16*w(47),w:1+.03*w(2.400)},()=>put('csiga'));
   /* the educator keeps an eye on everyone */
   const nod=m*pulse(t,8,4.500,6,.5);
   at('nev_body',{h:1+.005*w(4.200)},()=>{put('nev_armL');put('nev_body');at('nev_armR',{r:m*3*sin(t*5)*pulse(t,8,1,3,.4)},()=>put('nev_armR'));head('nev',t,.4,1.800*w(5.300)+5*nod)});
@@ -99,7 +99,7 @@ const ready=()=>{if(!atlas.complete||!sketch.complete||!atlas.naturalWidth||!ske
   new ResizeObserver(()=>{size();draw(clock)}).observe(world);
   playBtn.onclick=()=>{paused=!paused;setBtn();run()};
   new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;run()}).observe(world);
-  window.__film={draw:t=>{paused=true;clock=t;draw(t)}};
+  window.__film={calm:()=>{calm=true},draw:t=>{paused=true;clock=t;draw(t)}};
 };
 atlas.onload=sketch.onload=ready;sketch.onerror=fail;atlas.src='kepek/figurak.webp';sketch.src='kepek/vazlat.webp';
 })();
