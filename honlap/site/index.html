@@ -12,25 +12,26 @@
 <meta property="og:description" content="Családi bölcsőde Győrben: nyolcfős csoportok, több évtizedes szakmai tapasztalat, fejlődési napló, kertes ház és szülői app. Nyitás 2027 tavaszán.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2228%22%20fill%3D%22%23fff6dc%22/%3E%3Cpath%20d%3D%22M60%2046C57%2030%2066%2018%2082%2015C83%2031%2074%2043%2060%2046Z%22%20fill%3D%22%233f9a72%22/%3E%3Cpath%20d%3D%22M14%2074C14%2057%2031%2049%2046%2056C56%2061%2066%2059%2076%2051C93%2041%20108%2058%20103%2076C98%2094%2078%20102%2058%20100C34%2098%2014%2093%2014%2074Z%22%20fill%3D%22%23ff8a5c%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---paper:light-dark(#ffffff,#0e1d17);--mist:light-dark(#eef5e9,#13271e);--mist2:light-dark(#e2eedb,#1a3326);
+--paper:light-dark(#fdf8ee,#14211b);--mist:light-dark(#f1f1dd,#1a2a21);--mist2:light-dark(#e3e9cb,#233a2b);
 --suntint:light-dark(#fff5d8,#2a2a17);--pinktint:light-dark(#fde8ec,#2d1d22);--skytint:light-dark(#e6f2fa,#14242e);
---ink:light-dark(#17352b,#e6f0e8);--soft:light-dark(#4b6156,#a7bcb0);--rule:light-dark(#d8e6d1,#24402f);
+--ink:light-dark(#17352b,#e6f0e8);--soft:light-dark(#4b6156,#a7bcb0);--rule:light-dark(#d9d3bd,#35503f);
 --leaf:light-dark(#4e9a57,#7cc487);--leafd:light-dark(#3a7d44,#9ad6a3);
 --sun:#f6c343;--sunh:#f2b51f;--bean:#efa3b0;--beand:#d9808f;--sky:#9cc9e8;
 --forest:#17352b;--forest2:#10271f;--on:#eef5e9;--on2:#b6cbbd;
 --shadow:0 24px 50px -28px rgb(23 53 43/.45);
---display:"Gabarito","Figtree",system-ui,sans-serif;--sans:"Figtree","Segoe UI",system-ui,sans-serif}
+--display:"Grandstander","Figtree",system-ui,sans-serif;--sans:"Figtree","Segoe UI",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:96px}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.62 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;background:url(kepek/papir.webp) 0 0/360px;opacity:.55}
 h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;text-wrap:balance}
-h1{font-size:clamp(48px,7.4vw,104px);line-height:.94;font-weight:800;letter-spacing:-.04em}
-h2{font-size:clamp(36px,5vw,64px);line-height:.98;font-weight:780;letter-spacing:-.032em}
+h1{font-size:clamp(48px,7.4vw,104px);line-height:.94;font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(36px,5vw,64px);line-height:.98;font-weight:780;letter-spacing:-.018em}
 h3{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
 p{margin:0 0 1em;max-width:62ch}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}
@@ -72,68 +73,41 @@ nav a.cta:hover{background:var(--sunh)}
 .forest .btn.o:hover{background:rgb(238 245 233/.08)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 
-/* ===== hero: sky, hills, sprout and floating messages ===== */
-.hero{min-height:min(920px,calc(100svh - 70px));display:grid;align-items:center;padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(140px,16vw,220px);background:linear-gradient(180deg,light-dark(#d9eef6,#0f2a33) 0%,light-dark(#eef7ec,#132a20) 62%)}
-.hero .scenery{position:absolute;inset:auto 0 0 0;width:100%;height:clamp(200px,26vw,380px);display:block;z-index:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;z-index:1;width:100%}
-.where{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--leafd);margin:0 0 24px;font-size:16px;background:color-mix(in srgb,var(--paper) 70%,transparent);padding:8px 16px 8px 10px;border-radius:999px}
-.where svg{flex:none}
-.hero h1{margin-bottom:28px}
-.hero .lede{color:var(--ink);opacity:.82}
-.stage{position:relative;justify-self:center;width:min(560px,100%)}
-.sprout{width:100%;height:auto;display:block}
-.msg{position:absolute;display:flex;gap:10px;align-items:flex-start;background:var(--paper);color:var(--ink);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);font-size:14.5px;line-height:1.35;max-width:250px}
-.msg i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--display);font-style:normal;color:#17352b}
-.msg b{display:block;font-size:12.5px;color:var(--soft);font-weight:700;margin-bottom:2px}
-.msg.p i{background:var(--bean)}.msg.e i{background:#bfe0b9}
-.m1{left:-6%;top:12%}.m2{right:-10%;top:38%}.m3{right:-4%;top:70%}.m4{left:-10%;top:56%}
-.stagecap{font-size:13.5px;color:var(--soft);text-align:center;margin:14px 0 0}
-@media(max-width:1100px){.m1{left:0}.m4{left:-2%}.m3{right:0}.m2{right:-2%}}
-@media(max-width:900px){.hero{min-height:0}.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{width:min(480px,100%);margin-top:16px}}
-@media(max-width:520px){.msg{max-width:200px;font-size:13px;padding:10px 12px}.msg i{width:26px;height:26px}.m1{top:6%}.m4{top:66%}}
-
-.stem{stroke-dasharray:1;stroke-dashoffset:0}
+/* ===== hero: the rendered clay world ===== */
+header{position:fixed;left:0;right:0}
+html:not(.moved) header{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+html:not(.moved) nav a:not(.cta){color:var(--ink)}
+html:not(.moved) nav{background:color-mix(in srgb,var(--paper) 80%,transparent);border-radius:999px;padding:4px 4px 4px 10px}
+.night .hero .msg{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:max(620px,min(100svh,62vw));padding:clamp(104px,8.4vw,150px) max(6vw,20px) 120px;background:#a8d0da}
+.world{position:absolute;inset:0;z-index:-1}
+.world>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 100%;display:block}
+.world video{opacity:0}.world video.show{opacity:1}
+.hero .wrap{max-width:1320px}
+.hero .herotext{max-width:min(800px,50vw)}
+.hero h1{font-size:clamp(40px,4.7vw,84px);margin-bottom:.3em;color:#12302a}
+.hero .lede{color:#12302a;max-width:30em;font-size:clamp(18px,1.55vw,22px);margin:0}
+.hero .row{margin-top:26px}
+.hero .btn.o{background:#fff;border-color:#fff;color:#17352b}.hero .btn.o:hover{background:#eef5e9}
+.night .hero{background:#22306a}.night .hero h1,.night .hero .lede{color:#fff}
+.edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(36px,5vw,84px);display:block;color:var(--paper);pointer-events:none}
+.playbtn{position:absolute;right:max(20px,3vw);bottom:clamp(56px,7vw,108px);width:46px;height:46px;border-radius:50%;border:0;background:rgb(255 255 255/.88);color:#17352b;display:grid;place-items:center;cursor:pointer;z-index:2}
+.playbtn:hover{background:#fff}
+.msg{position:absolute;z-index:1;display:flex;gap:10px;align-items:flex-start;background:#fff;color:#17352b;border-radius:20px 20px 6px 20px;padding:12px 14px;box-shadow:var(--shadow);font-size:15px;line-height:1.35;width:max-content;max-width:250px}
+.msg i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--display);font-style:normal;background:#bfe0b9;color:#17352b}
+.msg b{display:block;font-size:13px;color:#4b6156;font-weight:700;margin-bottom:2px}
+.m1{left:24.5%;bottom:25%}
+@media(max-width:1040px){.m1{display:none}}
 @media(prefers-reduced-motion:no-preference){
- .sprout.pre .stem{stroke-dashoffset:1}
- .sprout.pre .lf{transform-box:fill-box;transform-origin:0% 100%;transform:scale(0)}
- .sprout.pre .lf.r{transform-origin:100% 100%}
- .sprout.pre .sunr{transform:translateY(46px);opacity:0}
- .stage.go .stem{animation:draw 1.5s cubic-bezier(.6,0,.2,1) .35s forwards}
- .stage.go .lf{animation:open .7s cubic-bezier(.3,1.5,.5,1) forwards}
- .stage.go .l1{animation-delay:1.05s}.stage.go .l2{animation-delay:1.3s}.stage.go .l3{animation-delay:1.55s}.stage.go .l4{animation-delay:1.7s}
- .stage.go .sunr{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) .2s forwards}
- .stage.go .beanb{transform-box:fill-box;transform-origin:50% 100%;animation:settle .9s cubic-bezier(.3,1.4,.5,1) both}
- .stage.pre .msg{opacity:0;transform:translateY(16px) scale(.92)}
- .stage.go .msg{animation:pop .6s cubic-bezier(.3,1.4,.5,1) forwards,float 6s ease-in-out infinite}
- .stage.go .m1{animation-delay:2s,2.6s}.stage.go .m2{animation-delay:2.6s,3.2s}.stage.go .m3{animation-delay:3.2s,3.8s}.stage.go .m4{animation-delay:3.8s,4.4s}
- .cloud{animation:drift 40s ease-in-out infinite alternate}.cloud.c2{animation-duration:55s;animation-direction:alternate-reverse}
- .hero .herotext>*{animation:fade .8s ease both}.hero .herotext>:nth-child(2){animation-delay:.08s}.hero .herotext>:nth-child(3){animation-delay:.16s}.hero .herotext>:nth-child(4){animation-delay:.24s}
+ .hero .herotext>*{animation:fade .8s ease both}.hero .herotext>:nth-child(2){animation-delay:.1s}.hero .herotext>:nth-child(3){animation-delay:.2s}
+ .msg{animation:pop .6s cubic-bezier(.3,1.4,.5,1) 1.2s both}
+ .clay.pre{opacity:0;transform:translateY(34px) scale(.9)}
+ .clay.in{animation:clay .95s cubic-bezier(.25,1.45,.45,1) both}
 }
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes open{to{transform:scale(1)}}
-@keyframes rise{to{transform:none;opacity:1}}
-@keyframes settle{0%{transform:scale(.9,1.08) translateY(-10px)}100%{transform:none}}
+@keyframes clay{from{opacity:0;transform:translateY(34px) scale(.9)}40%{opacity:1}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
 @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
-@keyframes drift{to{transform:translateX(90px)}}
-
-/* ===== value marquee ===== */
-.marquee{background:var(--forest);color:var(--on);overflow:hidden;padding:22px 0;position:relative;z-index:2}
-.mtrack{display:flex;width:max-content;gap:0}
-.mtrack ul{display:flex;list-style:none;margin:0;padding:0;flex:none}
-.mtrack li{display:flex;align-items:center;gap:28px;padding-right:28px;font:700 clamp(22px,2.6vw,34px)/1 var(--display);letter-spacing:-.02em;white-space:nowrap}
-.mtrack svg{width:26px;height:26px;flex:none}
-@media(prefers-reduced-motion:no-preference){.mtrack{animation:marq 46s linear infinite}.marquee:hover .mtrack{animation-play-state:paused}}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* vine */
-.vine{position:absolute;left:0;top:0;width:60px;pointer-events:none;display:none;z-index:3}
-.vine .v{stroke-dasharray:1;stroke-dashoffset:var(--o,1)}
-.vine .vl{transform-box:fill-box;transform-origin:var(--to,0% 100%);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
-.vine .vl.on{transform:scale(1)}
-@media(min-width:1240px){.vine{display:block;left:max(10px,calc((100vw - 1180px)/2 - 92px))}}
-@media(prefers-reduced-motion:reduce){.vine .v{stroke-dashoffset:0}.vine .vl{transform:none;transition:none}}
+.clay{display:block;width:100%;height:auto}
 
 /* facts + statement */
 .facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -147,32 +121,35 @@ nav a.cta:hover{background:var(--sunh)}
 @media(max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== communication ===== */
-.comm{background:linear-gradient(180deg,var(--suntint),var(--paper) 70%)}
-.quote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;background:var(--forest);color:var(--on);border-radius:36px;padding:clamp(28px,4vw,52px);margin-bottom:clamp(48px,6vw,88px);position:relative;overflow:hidden}
-.quote p{font:700 clamp(24px,3vw,38px)/1.18 var(--display);letter-spacing:-.02em;margin:0;max-width:none;position:relative}
-.quote svg{width:clamp(72px,9vw,120px);height:auto;position:relative}
-@media(max-width:640px){.quote{grid-template-columns:minmax(0,1fr)}}
+.comm{padding-top:clamp(40px,5vw,72px)}
+.quote{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(8px,3vw,48px);align-items:center;background:url(kepek/foltnagy.webp) 50%/100% 100% no-repeat;padding:0 clamp(16px,3vw,48px) clamp(26px,3vw,44px) clamp(34px,4.8vw,72px);margin:clamp(40px,7vw,110px) 0 clamp(56px,7vw,104px)}
+.quote p{font:750 clamp(26px,3.3vw,46px)/1.1 var(--display);letter-spacing:-.025em;margin:0;max-width:15em;color:#17352b}
+.quote .clay{margin-top:clamp(-120px,-8vw,-40px)}
+@media(max-width:760px){.quote{grid-template-columns:minmax(0,1fr)}.quote .clay{order:-1}}
 .convo{position:relative;display:grid;gap:30px;max-width:1040px;margin:0 auto}
 .convo::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:2px;margin-left:-1px;background:repeating-linear-gradient(var(--leaf) 0 8px,transparent 8px 16px);opacity:.5}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:0 28px;align-items:center;position:relative}
 .cl{display:grid;gap:10px;justify-items:end}
 .cr{display:grid;gap:10px;justify-items:start}
-.cm{text-align:center;background:var(--paper);border-radius:20px;padding:12px 8px;box-shadow:var(--shadow);position:relative;z-index:1}
+.cm{text-align:center;background:var(--paper);border-radius:20px;padding:12px 8px;position:relative;z-index:1}
 .cm time{display:block;font:800 22px/1 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .cm span{display:block;font-weight:700;font-size:14px;margin-top:4px;line-height:1.25}
 .cm em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--mist2);color:var(--leafd)}
 .cm em.app{background:var(--suntint);color:#8a6400}
-.bub{position:relative;max-width:360px;padding:14px 18px;border-radius:22px;font-size:16px;line-height:1.45;box-shadow:var(--shadow)}
+.bub{position:relative;max-width:360px;padding:14px 18px;border-radius:22px;font-size:16px;line-height:1.45;isolation:isolate}
 .bub small{display:block;font-size:12.5px;font-weight:700;margin-bottom:3px;opacity:.7}
-.bub.p{background:var(--bean);color:#3a1f26;border-bottom-right-radius:6px}
-.bub.e{background:var(--paper);color:var(--ink);border-bottom-left-radius:6px;border:1.5px solid var(--rule)}
+.bub.p::before{background:var(--bean);border:2.5px solid #a2566a}.bub.p{color:#3a1f26;border-bottom-right-radius:6px}
+.bub.e::before{background:light-dark(#fffdf6,#1f3328);border:2.5px solid color-mix(in srgb,var(--ink) 62%,transparent)}.bub.e{color:var(--ink);border-bottom-left-radius:6px}
 @media(prefers-reduced-motion:no-preference){
  .convo.pre .bub,.convo.pre .cm{opacity:0;transform:translateY(14px) scale(.96)}
  .convo.play .bub,.convo.play .cm{animation:pop .55s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(var(--i)*.32s)}
 }
 @media(max-width:820px){.convo::before{left:18px}.crow{grid-template-columns:minmax(0,1fr);gap:10px;padding-left:44px}.cm{order:-1;justify-self:start;text-align:left;padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.cm span,.cm em{margin:0}.cl,.cr{justify-items:stretch}.cl .bub{justify-self:end}.cr .bub{justify-self:start}.bub{max-width:88%}}
 .touch{list-style:none;margin:clamp(56px,7vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.touch li{background:var(--paper);border-radius:28px;padding:26px 24px;border:1.5px solid var(--rule)}
+.touch li{position:relative;isolation:isolate;padding:26px 24px}
+.touch li::before,.bub::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;filter:url(#kezi)}
+.touch li::before{border-radius:26px;border:2.5px solid color-mix(in srgb,var(--ink) 62%,transparent)}
+.touch svg,.plist svg{filter:url(#kezi)}
 .touch svg{width:56px;height:56px;margin-bottom:14px}
 .touch h3{margin-bottom:8px}.touch p{margin:0;color:var(--soft);font-size:16px}
 @media(max-width:960px){.touch{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -203,15 +180,16 @@ nav a.cta:hover{background:var(--sunh)}
 
 /* ===== development tiles ===== */
 .areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.areas li{border-radius:32px;padding:30px 28px 28px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
-.areas li:hover{transform:translateY(-6px) rotate(-.6deg)}
-.areas li:nth-child(6n+1){background:var(--pinktint)}.areas li:nth-child(6n+2){background:var(--skytint)}.areas li:nth-child(6n+3){background:var(--suntint)}
-.areas li:nth-child(6n+4){background:var(--mist2)}.areas li:nth-child(6n+5){background:var(--suntint)}.areas li:nth-child(6n+6){background:var(--pinktint)}
-.areas svg{width:96px;height:96px;display:block;margin:-6px 0 18px -6px}
+.areas li{padding:0 34px 38px;display:flex;flex-direction:column;background:var(--c) 50%/100% 100% no-repeat;color:#2b3a33}
+.areas h3{color:#22332b}
+.areas .pic{height:clamp(210px,20vw,280px);display:flex;align-items:flex-end;justify-content:center;padding:26px 0 6px;margin-bottom:18px}
+.areas .clay{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.areas li:hover .clay{transform:scale(1.06) rotate(-1.5deg)}
+.areas li:nth-child(1){--c:url(kepek/folt0.webp)}.areas li:nth-child(2){--c:url(kepek/folt1.webp)}.areas li:nth-child(3){--c:url(kepek/folt2.webp)}.areas li:nth-child(4){--c:url(kepek/folt3.webp)}.areas li:nth-child(5){--c:url(kepek/folt4.webp)}.areas li:nth-child(6){--c:url(kepek/folt5.webp)}
 .areas h3{font-size:25px;margin-bottom:10px;letter-spacing:-.02em}
-.areas p{font-size:16.5px;color:var(--soft);margin-bottom:16px}
-.areas .later{font-size:15px;color:var(--ink);margin:0;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--paper) 70%,transparent)}
-.areas .later b{display:block;font-size:13px;color:var(--leafd)}
+.areas p{font-size:16.5px;color:#2b3a33;margin-bottom:18px}
+.areas .later{margin-top:auto!important;font-size:15px;margin:0;padding:14px 0 0;border-top:2px dashed rgb(43 58 51/.35)}
+.areas .later b{display:block;font-size:13.5px}
 @media(max-width:960px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.areas{grid-template-columns:minmax(0,1fr)}}
 
@@ -223,30 +201,34 @@ nav a.cta:hover{background:var(--sunh)}
 .plist svg{width:44px;height:44px}
 .plist h3{margin-bottom:6px}
 .plist p{margin:0;color:var(--on2);font-size:17px}
-.prin .big{width:100%;max-width:380px;height:auto;margin-top:40px;display:block}
+.prin .big{margin-top:44px}
 @media(min-width:861px){.prin>div:first-child{position:sticky;top:120px;align-self:start}}
-@media(max-width:860px){.prin{grid-template-columns:minmax(0,1fr)}.prin .big{max-width:240px}}
+@media(max-width:860px){.prin{grid-template-columns:minmax(0,1fr)}}
 
-/* house */
-.house{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
-.house svg{width:100%;height:auto;display:block}
-.rooms{margin:0;display:grid}
-.rooms div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--rule)}
-.rooms div:last-child{border-bottom:1px solid var(--rule)}
-.rooms dt{font:700 17px/1.4 var(--display)}
-.rooms dd{margin:0;color:var(--soft);font-size:17px}
-@media(max-width:860px){.house{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.rooms div{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* house: a doll's house you can look into */
+#hazunk{padding-bottom:clamp(64px,8vw,120px)}
+.dolls{position:relative;max-width:1080px;margin:0 auto}
+.pin{position:absolute;translate:-50% -50%;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 10px;border-radius:999px;border:0;background:#fff;color:#17352b;font:700 15.5px var(--sans);cursor:pointer;box-shadow:0 12px 26px -12px rgb(23 53 43/.6);transition:background-color .2s,transform .2s}
+.pin::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--leaf)}
+.pin:hover{transform:translateY(-3px)}
+.pin[aria-pressed=true]{background:var(--sun)}.pin[aria-pressed=true]::before{background:#17352b}
+.roomcard{max-width:640px;min-height:5.2em;margin:clamp(18px,3vw,36px) auto clamp(36px,5vw,64px);text-align:center}
+.roomcard h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:6px}.roomcard p{margin:0 auto;color:var(--soft);font-size:19px}
+.rooms{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.rooms div{border-top:3px solid var(--leaf);padding-top:14px}
+.rooms dt{font:700 19px/1.4 var(--display)}
+.rooms dd{margin:4px 0 0;color:var(--soft);font-size:16.5px}
+@media(max-width:860px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}}
 
 /* day: sun arc */
-.daybox{background:linear-gradient(180deg,light-dark(#dcf0f7,#102731),light-dark(#f4f9ec,#13271e));border-radius:40px;padding:clamp(20px,4vw,48px) clamp(16px,4vw,48px) clamp(28px,4vw,48px);position:relative;overflow:hidden}
+.daybox{color:#22332b;background:url(kepek/foltnap.webp) 50%/100% 100% no-repeat;padding:clamp(20px,4vw,48px) clamp(16px,4vw,48px) clamp(28px,4vw,48px);position:relative;overflow:hidden}
 .arc{width:100%;height:auto;display:block}
-.nowline{text-align:center;font:700 clamp(18px,2vw,22px)/1.3 var(--display);margin:4px 0 28px}
+.nowline{text-align:center;font:700 clamp(18px,2vw,22px)/1.3 var(--display);margin:4px auto 28px}
 .line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
-.line li{background:color-mix(in srgb,var(--paper) 75%,transparent);border-radius:18px;padding:14px 12px;transition:background-color .3s,transform .3s}
+.line li{background:rgb(255 252 244/.72);border-radius:18px;padding:14px 12px;transition:background-color .3s,transform .3s}
 .line time{display:block;font:800 20px/1 var(--display);margin-bottom:8px;font-variant-numeric:tabular-nums}
 .line b{display:block;font-size:15px;line-height:1.3}
-.line span{display:block;font-size:13.5px;color:var(--soft);margin-top:4px;line-height:1.35}
+.line span{display:block;font-size:13.5px;color:#4b5b50;margin-top:4px;line-height:1.35}
 .line li.on{background:var(--sun);transform:translateY(-6px)}
 .line li.on span{color:#17352b}
 .line li.on,.line li.on b,.line li.on time{color:#17352b}
@@ -260,11 +242,10 @@ nav a.cta:hover{background:var(--sunh)}
 .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .tabs button[aria-selected=true] span{background:var(--sun);color:#17352b}
 .settle{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:36px}
-.scene{background:var(--mist);border-radius:36px;overflow:hidden}
-.scene svg{display:block;width:100%;height:auto}
-.scene .par{transition:transform .9s cubic-bezier(.5,0,.2,1)}
-.scene .edu{transition:opacity .6s,transform .9s cubic-bezier(.5,0,.2,1)}
-.scene .heart{transition:opacity .5s}
+.scene{position:relative;aspect-ratio:var(--ar,1.751)}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.97);transition:opacity .55s,transform .8s cubic-bezier(.3,1.4,.5,1)}
+.scene img.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.scene img{transition:none;transform:none}}
 .panel h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;margin-bottom:12px}
 .when{font-weight:700;color:var(--leafd);margin-bottom:8px}
 .cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:24px}
@@ -276,11 +257,12 @@ nav a.cta:hover{background:var(--sunh)}
 /* team */
 .team{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .team figure{margin:0}
-.team svg{display:block;width:100%;height:auto;border-radius:220px 220px 28px 28px;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
-.team li:hover svg{transform:translateY(-8px)}
+.arch{aspect-ratio:.86;padding:9% 8% 7%;background:var(--c) 50%/100% 100% no-repeat;display:flex;align-items:flex-end}
+.arch .clay{height:100%;object-fit:contain;object-position:50% 100%;margin-bottom:-2%}
+.team li:nth-child(1){--c:url(kepek/iv0.webp)}.team li:nth-child(2){--c:url(kepek/iv1.webp)}.team li:nth-child(3){--c:url(kepek/iv2.webp)}
 .team h3{margin-top:18px}
 .team p{margin:4px 0 0;color:var(--soft);font-size:16px}
-@media(max-width:760px){.team{grid-template-columns:minmax(0,1fr);gap:36px}.team svg{border-radius:28px}}
+@media(max-width:760px){.team{grid-template-columns:minmax(0,1fr);gap:36px}}
 
 /* faq */
 .faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px)}
@@ -306,7 +288,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--leaf);outline:none;bo
 label{font-weight:700;font-size:15.5px}
 .wiz{background:var(--paper);color:var(--ink);border-radius:32px;padding:clamp(24px,3.4vw,44px);box-shadow:0 40px 80px -40px rgb(0 0 0/.5)}
 .wiz h3{font-size:26px;letter-spacing:-.02em}
-.forest .wiz h3{color:var(--ink)}.forest .wiz .soft{color:var(--soft)}.forest .wiz .btn.o{border-color:var(--ink);color:var(--ink)}.forest .wiz .btn.o:hover{background:var(--mist2)}
+
 .steps{display:flex;gap:6px;margin-bottom:10px}
 .steps span{flex:1;height:5px;border-radius:5px;background:var(--rule);transition:background-color .3s}
 .steps span.on{background:var(--leaf)}
@@ -324,6 +306,19 @@ fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2
 .after li>span:first-child{width:42px;height:42px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:800 17px var(--display);color:#17352b}
 .after b{display:block;color:var(--on)}
 .after li span+span{color:var(--on2);font-size:16.5px}
+
+/* evening: the same garden after sunset */
+.eve{position:relative;isolation:isolate;background:#22306a;color:#fff;padding-block:clamp(110px,12vw,190px) clamp(48px,6vw,88px);overflow:hidden}
+.eve::before{content:"";position:absolute;inset:0 0 auto;z-index:-1;aspect-ratio:16/9;min-height:900px;width:100%;background:url(kepek/este.webp) 78% 0/cover no-repeat;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+.eve{background:linear-gradient(#22306a 30%,#2a3a28 min(56vw,900px))}
+.eve .edge{top:-1px;bottom:auto;transform:scaleY(-1);color:var(--mist)}
+.eve .apply{max-width:1320px}
+.eve .apply>div,.eve .wiz{max-width:min(600px,48vw)}
+.eve h2{color:#fff}.eve .lede{color:#e3ebff}
+.eve .wiz{margin-top:32px}
+.eve .after{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(56px,6vw,96px)}
+.eve .after li span+span{color:#dce9de}.eve .after b{color:#fff;font-size:18px}
+@media(max-width:900px){.eve .apply>div,.eve .wiz{max-width:none}.eve .after{grid-template-columns:minmax(0,1fr)}}
 
 footer{background:var(--forest2);color:var(--on)}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr);gap:48px}
@@ -360,20 +355,22 @@ html.locked{overflow:hidden}
  .band{padding-block:56px}
  nav{display:none}.menubtn{display:inline-flex}.hbar{flex-wrap:nowrap}
  .bbar:not([hidden]){display:flex}
- body{padding-bottom:76px}
+ footer{padding-bottom:132px!important}
  .lede{font-size:18px}
  h2{font-size:clamp(32px,9vw,40px)}
  .head{margin-bottom:32px;gap:16px}
- .hero{padding-top:28px;padding-bottom:96px}
- .hero h1{font-size:clamp(42px,12vw,52px);margin-bottom:18px}
- .hero .row{margin-top:24px}
- .stage{width:min(320px,92%)}
- .m3,.m4{display:none}.m1{left:-8%;top:8%}.m2{right:-8%;top:40%}
+.hero{padding:88px 20px 0;min-height:0;display:flex;flex-direction:column;background:linear-gradient(#9ccad8,#a8d0da 40%)}
+ .night .hero{background:linear-gradient(#1c2858,#22306a 40%)}
+ .hero .herotext{max-width:none}.hero h1{font-size:clamp(34px,10.3vw,50px)}.hero .lede{font-size:17.5px}
+ .hero .row{margin-top:20px}.hero .btn.o{display:none}.hero .btn.p{width:100%}
+ .world{position:relative;inset:auto;margin:4px -20px 0;aspect-ratio:.86;z-index:0}
+ .world>*{object-position:76% 100%}
+ .playbtn{bottom:44px;right:16px}
  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
  .facts li,.facts li:nth-child(2n){border:0;margin:0;padding:0;font-size:14.5px}
  .facts b{font-size:17px}
  .statement{font-size:26px}
- .quote{padding:24px;border-radius:28px;gap:14px;margin-bottom:36px}.quote p{font-size:21px}.quote svg{width:56px}
+ .quote{padding:0 24px 28px;border-radius:32px;gap:10px;margin:44px 0 40px}.quote p{font-size:25px}.quote .clay{margin-top:-46px}
  .convo .crow.extra{display:none}.convo.all .crow.extra{display:grid}
  .more{display:flex;align-items:center;justify-content:center}
  .touch{margin-top:40px}
@@ -387,7 +384,7 @@ html.locked{overflow:hidden}
  .snapnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer}
  .snapnav button:disabled{opacity:.35;cursor:default}
  .snapnav span{font:700 15px var(--display);min-width:4em;text-align:center;font-variant-numeric:tabular-nums}
- .areas svg{width:72px;height:72px}
+ .areas li{padding:0 22px 22px;border-radius:30px}.areas .pic{height:200px}
  .plist li{padding:4px 0;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
  .plist svg{width:36px;height:36px;margin-top:10px}
  .ptog{all:unset;display:flex;justify-content:space-between;gap:12px;width:100%;padding:14px 0;cursor:pointer;font:inherit}
@@ -395,21 +392,19 @@ html.locked{overflow:hidden}
  .plist li.open .ptog::after{transform:rotate(225deg);margin-top:10px}
  .ptog:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
  .plist p{display:none;padding-bottom:14px}.plist li.open p{display:block}
- .prin .big{display:none}
- .house svg{max-width:260px;margin:0 auto}
+ .prin .big{margin-top:24px}
+ .dolls{margin-inline:-14px}.pin{font-size:13.5px;padding:6px 12px 6px 8px;gap:6px;min-height:40px}.pin::before{width:10px;height:10px}.roomcard p{font-size:17px}
+ .rooms dt{font-size:17px}.rooms dd{font-size:15px}
  .pstage{display:none}
  .appgrid h2{font-size:28px!important}
  .fgrid>div:nth-child(2){display:none}
- .scene svg{max-height:220px;object-fit:cover}
- .settle .scene{border-radius:24px}
- .rooms div{padding:12px 0}
+ .eve{padding-top:88px}.eve::before{inset:250px 0 auto;aspect-ratio:auto;min-height:0;height:600px;background-size:auto 600px;background-position:80% 0;-webkit-mask:linear-gradient(transparent,#000 14%,#000 84%,transparent);mask:linear-gradient(transparent,#000 14%,#000 84%,transparent)}.eve .wiz{margin-top:500px}.eve{background:linear-gradient(#22306a 520px,#2a3a28 780px)}
  .daybox{border-radius:28px;padding:18px 16px 22px}
  .nowline{font-size:17px;margin:0 0 18px}
  .tabs button{padding:8px 14px 8px 8px;font-size:14.5px}
  .settle{margin-top:24px;gap:20px}
  .cal{margin-top:16px}
  .team{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
- .team svg{border-radius:90px 90px 16px 16px}
  .team h3{font-size:14px;margin-top:10px}
  .team p{font-size:12.5px;line-height:1.35}
  #faq details.extra{display:none}#faq.all details.extra,#faq.qon details.extra{display:block}
@@ -451,61 +446,24 @@ html.locked{overflow:hidden}
 </div>
 <div class="bbar" id="bbar" hidden><a class="btn p" href="#elojelentkezes">Előjelentkezés</a><button type="button" id="toTop" aria-label="Vissza az oldal tetejére"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5 10l5-5 5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kezi" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <main id="home" style="position:relative">
-  <svg class="vine" id="vine" aria-hidden="true"></svg>
-
-  <section class="band hero">
-    <svg class="scenery" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path d="M0 230 C180 170 340 200 520 190 S860 150 1040 176 S1300 160 1440 150 V380 H0Z" fill="light-dark(#cfe6c4,#1c3a29)"/>
-      <path d="M0 290 C220 240 420 266 640 254 S1040 226 1240 246 S1380 250 1440 240 V380 H0Z" fill="light-dark(#addaa0,#21452f)"/>
-      <path d="M0 340 C260 310 520 326 760 318 S1200 300 1440 310 V380 H0Z" fill="light-dark(#86c487,#275238)"/>
-      <g fill="light-dark(#6fb174,#2f5f41)">
-        <circle cx="150" cy="214" r="22"/><rect x="146" y="214" width="8" height="26" rx="3"/>
-        <circle cx="1270" cy="196" r="26"/><rect x="1266" y="196" width="8" height="30" rx="3"/>
-        <circle cx="1320" cy="210" r="16"/><rect x="1317" y="210" width="6" height="22" rx="3"/>
-      </g>
-      <g fill="#fff"><circle cx="260" cy="312" r="5"/><circle cx="1100" cy="300" r="4"/><circle cx="720" cy="334" r="4"/></g>
-      <g fill="#efa3b0"><circle cx="268" cy="318" r="4"/><circle cx="1108" cy="306" r="4"/><circle cx="420" cy="336" r="5"/></g>
-      <g fill="#f6c343"><circle cx="560" cy="330" r="4"/><circle cx="980" cy="322" r="5"/></g>
-    </svg>
+  <section class="hero" id="hero">
     <div class="wrap">
       <div class="herotext">
-        <p class="where"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#f6c343"/><path d="M7 11.5l2.6 2.6L15 8.6" stroke="#17352b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Családi bölcsőde Győrben, nyitás 2027 tavaszán</p>
         <h1>Ahol a kicsik nagyot fejlődnek.</h1>
-        <p class="lede">Legfeljebb nyolcfős csoportok, állandó kisgyermeknevelők és egy kertes családi ház. Figyelünk minden kisgyermekre, és Ön minden nap pontosan tudja, hogyan telt a gyermeke napja.</p>
+        <p class="lede">Családi bölcsőde Győrben, legfeljebb nyolcfős csoportokkal és állandó kisgyermeknevelőkkel. Nyitás 2027 tavaszán.</p>
         <div class="row">
           <a class="btn p" href="#elojelentkezes">Előjelentkezem</a>
           <a class="btn o" href="#kapcsolattartas">Hogyan tartjuk a kapcsolatot?</a>
         </div>
       </div>
-      <div class="stage" id="stage">
-        <svg class="sprout" viewBox="0 0 560 540" role="img" aria-label="Illusztráció: rózsaszín bab kicsírázik, körülötte üzenetek a szülő és a kisgyermeknevelő között">
-          <circle cx="280" cy="280" r="236" fill="light-dark(#ffffff,#183326)" opacity=".7"/>
-          <g class="sunr"><circle cx="440" cy="110" r="64" fill="#f6c343" opacity=".22"/><circle cx="440" cy="110" r="44" fill="#f6c343"/></g>
-          <ellipse cx="282" cy="466" rx="200" ry="26" fill="#9fcf93" opacity=".55"/>
-          <path class="stem" pathLength="1" d="M290 392 C286 340 308 312 296 270 C284 228 260 214 274 168 C282 142 290 128 290 108" fill="none" stroke="#4e9a57" stroke-width="9" stroke-linecap="round"/>
-          <g transform="translate(294 300) rotate(-12)"><path class="lf l1" d="M0 0C8-30 42-48 86-40C72-6 36 10 0 0Z" fill="#7cbf7f"/></g>
-          <g transform="translate(280 230) rotate(12)"><path class="lf r l2" d="M0 0C-8-30-42-48-86-40C-72-6-36 10 0 0Z" fill="#4e9a57"/></g>
-          <g transform="translate(276 166) rotate(-24)"><path class="lf l3" d="M0 0C6-24 34-38 70-32C58-4 30 8 0 0Z" fill="#7cbf7f"/></g>
-          <g transform="translate(290 112) rotate(22)"><path class="lf r l4" d="M0 0C-6-22-30-34-62-28C-52-4-26 6 0 0Z" fill="#4e9a57"/></g>
-          <g class="beanb">
-            <path d="M140 412C140 362 190 340 236 360C264 372 296 368 324 346C374 314 420 364 404 416C390 470 332 494 274 488C204 482 140 470 140 412Z" fill="#efa3b0"/>
-            <path d="M140 412C140 362 190 340 236 360C264 372 296 368 324 346C374 314 420 364 404 416C400 430 394 442 384 452C370 420 320 404 270 420C220 436 170 440 142 424Z" fill="#f4b9c3" opacity=".6"/>
-            <path d="M238 430c20 14 52 14 72 0" stroke="#d9808f" stroke-width="7" fill="none" stroke-linecap="round"/>
-            <ellipse cx="188" cy="398" rx="22" ry="11" fill="#fff" opacity=".45" transform="rotate(-18 188 398)"/>
-          </g>
-        </svg>
-        <div class="msg e m1"><i>KN</i><div><b>Kisgyermeknevelő, 8:05</b>Lili vidáman megérkezett, egyből a kockákhoz ment.</div></div>
-        <div class="msg p m2"><i>A</i><div><b>Anya, 10:12</b>Ma a nagymama megy érte 15:30-kor.</div></div>
-        <div class="msg e m3"><i>KN</i><div><b>Kisgyermeknevelő, 10:14</b>Rendben, átadjuk neki. Most a kertben homokoznak.</div></div>
-        <div class="msg e m4"><i>KN</i><div><b>Kisgyermeknevelő, 12:10</b>Ma először evett egyedül kanállal!</div></div>
-      </div>
     </div>
+    <div class="world" id="world"><img id="still" src="kepek/nap.webp" width="1920" height="1080" fetchpriority="high" alt="Kézzel rajzolt, akvarell hatású kert: egy óriási babszemből kinőtt, virágzó bab tetején kis ház áll, kisgyermekek hintáznak, kockáznak, és a kisgyermeknevelővel öntözik a babot"></div>
+    <div class="msg m1"><i aria-hidden="true">KN</i><div><b>Kisgyermeknevelő, 10:14</b>Lili most a babot öntözi a kertben.</div></div>
+    <button type="button" class="playbtn" id="playBtn" hidden aria-label="Animáció megállítása"></button>
+    <svg class="edge" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 84V46C190 6 380 2 610 30s430 46 830-14v68z" fill="currentColor"/></svg>
   </section>
-
-  <div class="marquee" aria-label="Amit a családoknak adunk">
-    <div class="mtrack" id="mtrack"></div>
-  </div>
 
   <section class="band" style="padding-block:clamp(48px,5vw,72px)">
     <div class="wrap">
@@ -531,8 +489,8 @@ html.locked{overflow:hidden}
   <section class="band comm" id="kapcsolattartas">
     <div class="wrap">
       <div class="quote">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 20h62a12 12 0 0 1 12 12v30a12 12 0 0 1-12 12H44l-20 16V74H14A12 12 0 0 1 2 62V32a12 12 0 0 1 12-12z" fill="#efa3b0"/><path d="M50 52h54a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-6v14L82 100H50a12 12 0 0 1-12-12V64a12 12 0 0 1 12-12z" fill="#f6c343"/><circle cx="62" cy="76" r="5" fill="#17352b"/><circle cx="77" cy="76" r="5" fill="#17352b"/><circle cx="92" cy="76" r="5" fill="#17352b"/></svg>
         <p>A kisgyermek még nem tudja elmondani, mi történt vele napközben. Ezért mi mondjuk el.</p>
+        <img class="clay" src="kepek/talk.webp" width="1247" height="866" loading="lazy" alt="Szülő és kisgyermeknevelő beszélget, közöttük a kisgyermek mindkettőjük kezét fogja">
       </div>
       <div class="head">
         <h2>Ön mindig tudja, mi történik a gyermekével</h2>
@@ -582,28 +540,28 @@ html.locked{overflow:hidden}
       <div>
         <h2>Amire a szakmai munkánk épül</h2>
         <p class="lede" style="margin-top:24px">Munkánk a bölcsődei nevelés-gondozás országos alapprogramjára és a magyar bölcsődei gyakorlat évtizedek alatt kiforrott elveire épül.</p>
-        <div id="prinArt"></div>
+        <img class="clay big" src="kepek/grow.webp" width="1053" height="525" loading="lazy" alt="Egy babszem három állapota: mag, hajtás és virágzó növény; egy kisgyermek figyeli">
       </div>
       <ul class="plist" id="plist"></ul>
     </div>
   </section>
 
   <section class="band" id="hazunk">
-    <div class="wrap house">
-      <div id="houseArt"></div>
-      <div>
+    <div class="wrap">
+      <div class="head">
         <h2>Egy ház, két csoport</h2>
-        <p class="lede" style="margin:24px 0 32px">Családi ház kerttel. Mindkét csoportnak saját csoportszobája van, és minden kisgyermeknek saját jele, ágya, és ha szeretné, otthonról hozott átmeneti tárgya.</p>
-        <dl class="rooms">
-          <div><dt>Csoportszoba</dt><dd>Kisgyermekméretű bútorok, sok szabad tér a játékhoz és a mozgáshoz.</dd></div>
-          <div><dt>Kert</dt><dd>Homokozó, árnyékot adó fa. Az időjárástól függően naponta levegőzünk.</dd></div>
-          <div><dt>Pihenés</dt><dd>Saját ágy, átmeneti tárgy, nyugodt félhomály.</dd></div>
-          <div><dt>Étkezés</dt><dd>Napi négyszeri, az életkornak megfelelő étkezés, egyre önállóbban.</dd></div>
-          <div><dt>Felvétel</dt><dd>A korhatárt hamarosan közöljük.</dd></div>
-          <div><dt>Nyitva tartás</dt><dd>Egyeztetés alatt.</dd></div>
-          <div><dt>Díj</dt><dd>Kérésre elküldjük, és a nyílt napon is ismertetjük.</dd></div>
-        </dl>
+        <p class="lede">Családi ház kerttel. Mindkét csoportnak saját csoportszobája van, és minden kisgyermeknek saját jele, ágya, és ha szeretné, otthonról hozott átmeneti tárgya.</p>
       </div>
+      <div class="dolls" id="dolls">
+        <img class="clay" src="kepek/rooms.webp" width="1270" height="785" loading="lazy" alt="Babaházszerű metszet: a bal szobában kisgyermekek kockáznak a kisgyermeknevelővel, a jobb szobában asztalnál étkeznek, mellettük egy kisgyermek alszik">
+      </div>
+      <div class="roomcard" id="roomcard" aria-live="polite"></div>
+      <dl class="rooms">
+        <div><dt>Kert</dt><dd>Homokozó, árnyékot adó fa. Az időjárástól függően naponta levegőzünk.</dd></div>
+        <div><dt>Felvétel</dt><dd>A korhatárt hamarosan közöljük.</dd></div>
+        <div><dt>Nyitva tartás</dt><dd>Egyeztetés alatt.</dd></div>
+        <div><dt>Díj</dt><dd>Kérésre elküldjük, és a nyílt napon is ismertetjük.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -630,7 +588,7 @@ html.locked{overflow:hidden}
       </div>
       <div class="tabs" role="tablist" aria-label="A beszoktatás lépései" id="tabs"></div>
       <div class="settle">
-        <div class="scene" id="settleArt"></div>
+        <div class="scene clay" id="settleArt"></div>
         <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
       </div>
     </div>
@@ -665,16 +623,12 @@ html.locked{overflow:hidden}
     </div>
   </section>
 
-  <section class="band forest" id="elojelentkezes">
-    <div class="wrap intro">
+  <section class="band eve" id="elojelentkezes">
+    <svg class="edge" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 84V46C190 6 380 2 610 30s430 46 830-14v68z" fill="currentColor"/></svg>
+    <div class="wrap apply">
       <div>
         <h2>Előjelentkezés</h2>
         <p class="lede" style="margin-top:24px">Az előjelentkezés egy percet vesz igénybe, és semmilyen kötelezettséggel nem jár. Az előjelentkezőket értesítjük elsőként a nyílt napról és a szabad férőhelyekről.</p>
-        <ol class="after">
-          <li><span>1</span><span><b>Visszajelzünk</b>Néhány napon belül válaszolunk, és ha kérdése van, szívesen felhívjuk.</span></li>
-          <li><span>2</span><span><b>Meghívjuk a nyílt napra</b>Megtekintheti a házat és a kertet, és megismerheti a kisgyermeknevelőket.</span></li>
-          <li><span>3</span><span><b>Elküldjük a részleteket</b>Díjtájékoztató, házirend, szakmai program és szerződés. A férőhely a szerződés aláírásával válik biztossá.</span></li>
-        </ol>
       </div>
       <form class="wiz" id="pre" novalidate>
         <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
@@ -701,6 +655,11 @@ html.locked{overflow:hidden}
         <div class="wnav"><button type="button" class="btn o" id="back" hidden>Vissza</button><button type="submit" class="btn p" id="next" style="margin-left:auto">Tovább</button></div>
         <p class="fine">Előzetes változat: az űrlap még nem továbbít adatot.</p>
       </form>
+        <ol class="after">
+          <li><span>1</span><span><b>Visszajelzünk</b>Néhány napon belül válaszolunk, és ha kérdése van, szívesen felhívjuk.</span></li>
+          <li><span>2</span><span><b>Meghívjuk a nyílt napra</b>Megtekintheti a házat és a kertet, és megismerheti a kisgyermeknevelőket.</span></li>
+          <li><span>3</span><span><b>Elküldjük a részleteket</b>Díjtájékoztató, házirend, szakmai program és szerződés. A férőhely a szerződés aláírásával válik biztossá.</span></li>
+        </ol>
     </div>
   </section>
 </main>
@@ -732,16 +691,27 @@ const L='#4e9a57',LL='#7cbf7f',B='#efa3b0',BD='#d9808f',S='#f6c343',K='#9cc9e8',
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const whenSeen=(el,cls,thr,fn)=>{if(!el)return;if(reduce||!('IntersectionObserver' in window)){fn&&fn();return}el.classList.add('pre');const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){el.classList.add(cls);fn&&fn();io.disconnect()}},{threshold:thr});io.observe(el)};
 
-/* hero: sprout + messages play when visible */
-const sp=document.querySelector('.sprout');
-if(!reduce&&'IntersectionObserver' in window){sp.classList.add('pre')}
-whenSeen($('stage'),'go',.3);
-
-/* value marquee */
-const vals=['Kis csoport','Saját kisgyermeknevelő','Napi kapcsolattartás','Fejlődési napló','Kertes családi ház','Nyugodt tempó','Szülői app','Szakképzett csapat'];
-const leaf=c=>`<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22C4 11 12 4 23 3c0 11-7 19-19 19z" fill="${c}"/></svg>`;
-const ul=()=>`<ul>${vals.map((v,i)=>`<li>${v}${leaf([S,B,LL][i%3])}</li>`).join('')}</ul>`;
-$('mtrack').innerHTML=ul()+ul().replace('<ul>','<ul aria-hidden="true">');
+/* hero: the bean grows once, then the garden keeps moving. Evening picture in dark theme. */
+const root=document.documentElement,world=$('world'),still=$('still'),playBtn=$('playBtn'),darkMq=matchMedia('(prefers-color-scheme: dark)');
+const ANIM=false;let vids=null;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':darkMq.matches;
+const pIc=p=>p?'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg>':'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.500 3H14v12h-3.500z" fill="currentColor"/></svg>';
+let paused=false;
+const setBtn=()=>{playBtn.innerHTML=pIc(paused);playBtn.setAttribute('aria-label',paused?'Animáció indítása':'Animáció megállítása')};
+function dropVideo(){if(vids){vids.forEach(v=>v.remove());vids=null}playBtn.hidden=true}
+function addVideo(){
+  if(!ANIM||vids||reduce)return;
+  vids=['no','ciklus'].map(n=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.setAttribute('aria-hidden','true');v.src=`kepek/${n}.mp4`;v.onerror=dropVideo;world.append(v);return v});
+  const [grow,loop]=vids;loop.loop=true;
+  grow.onplaying=()=>{grow.classList.add('show');playBtn.hidden=false;paused=false;setBtn()};
+  grow.onended=()=>{loop.play().then(()=>loop.classList.add('show')).catch(()=>{})};
+  grow.play().catch(dropVideo);
+}
+const live=()=>vids&&(vids[0].ended?vids[1]:vids[0]);
+playBtn.onclick=()=>{const v=live();if(!v)return;paused=!paused;paused?v.pause():v.play();setBtn()};
+function theme(){const d=isDark();root.classList.toggle('night',d);const src=d?'kepek/este.webp':'kepek/nap.webp';if(still.getAttribute('src')!==src)still.src=src;d?dropVideo():addVideo()}
+theme();darkMq.addEventListener('change',theme);new MutationObserver(theme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+new IntersectionObserver(es=>{const v=live();if(!v||paused)return;es[0].isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(world);
 
 /* communication: a day of messages between parent and educator */
 const day1=[
@@ -775,21 +745,15 @@ $('touch').innerHTML=[["morning","Reggeli átadás","Személyesen elmondja, hogy
 const chk=`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="var(--mist2)"/><path d="M8.5 14.5l3.6 3.6 7.4-8" stroke="${L}" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 $('checks').innerHTML=['Étkezés, alvás és hangulat a nap folyamán','Üzenet a kisgyermeknevelőnek, hiányzás bejelentése','Csak Ön és gyermeke kisgyermeknevelői látják'].map(t=>`<li>${chk}<span>${t}</span></li>`).join('');
 
-/* development tiles with big icons */
-const ic={
-move:`<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="40" cy="54" r="26" fill="${B}"/><path d="M18 44c14 6 30 6 44 0M40 28v52" stroke="${BD}" stroke-width="4" fill="none"/><path d="M70 22c7 4 11 11 11 18M76 12c11 7 16 18 14 30" stroke="${L}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="86" rx="22" ry="4" fill="${I}" opacity=".12"/></svg>`,
-talk:`<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M12 18h48a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H34l-14 12V60h-8A10 10 0 0 1 2 50V28a10 10 0 0 1 10-10z" fill="${K}"/><path d="M18 40q6-8 12 0t12 0t12 0" stroke="${I}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M48 50h34a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-4v10L66 82H48a10 10 0 0 1-10-10V60a10 10 0 0 1 10-10z" fill="${S}"/><circle cx="56" cy="66" r="4" fill="${I}"/><circle cx="66" cy="66" r="4" fill="${I}"/><circle cx="76" cy="66" r="4" fill="${I}"/></svg>`,
-feel:`<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 84S10 62 10 34a19 19 0 0 1 38-6 19 19 0 0 1 38 6c0 28-38 50-38 50z" fill="${S}"/><path d="M48 70S26 56 26 40a10 10 0 0 1 22-3 10 10 0 0 1 22 3c0 16-22 30-22 30z" fill="${B}"/><path d="M28 30a8 8 0 0 1 9-7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></svg>`,
-self:`<svg viewBox="0 0 96 96" aria-hidden="true"><ellipse cx="40" cy="66" rx="32" ry="13" fill="${S}"/><ellipse cx="40" cy="62" rx="22" ry="7" fill="#fff" opacity=".7"/><circle cx="32" cy="61" r="4" fill="${B}"/><circle cx="44" cy="62" r="4" fill="${L}"/><path d="M74 8c8 0 11 11 6 17l-3 3v54" stroke="${L}" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="75" cy="13" rx="8" ry="11" fill="${L}"/></svg>`,
-make:`<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M10 62c8-34 56-52 72-34s-8 50-40 50c-12 0-9-12-20-12s-14 12-12 -4z" fill="#fff"/><circle cx="32" cy="52" r="8" fill="${B}"/><circle cx="48" cy="40" r="8" fill="${K}"/><circle cx="64" cy="52" r="8" fill="${L}"/><circle cx="50" cy="66" r="7" fill="${S}"/><path d="M88 8L66 38" stroke="${I}" stroke-width="6" stroke-linecap="round"/><path d="M66 38l-6 10 10-4z" fill="${B}"/></svg>`,
-find:`<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="40" cy="40" r="26" fill="#fff"/><circle cx="40" cy="40" r="26" fill="none" stroke="${I}" stroke-width="6"/><path d="M60 60l22 22" stroke="${I}" stroke-width="9" stroke-linecap="round"/><path d="M34 52c-4-15 6-24 18-25 0 15-9 22-18 25z" fill="${L}"/><g transform="translate(78 20)"><ellipse rx="10" ry="8" fill="${B}"/><circle cx="-3" cy="-2" r="2" fill="${I}"/><circle cx="3" cy="3" r="2" fill="${I}"/><path d="M0 -8v16" stroke="${I}" stroke-width="1.6"/></g></svg>`};
+/* development tiles */
 const areas=[["move","Mozgás","Biztonságos, mozgásra ösztönző környezetet alakítunk ki bent és a kertben is. A kisgyermeket nem hozzuk olyan testhelyzetbe, amelybe önállóan még nem jut el: saját tempójában fedezheti fel a mozgás örömét.","Magabiztos testtudat, ügyesség, bátorság az új helyzetekben."],
 ["talk","Beszéd és nyelv","Mondókázunk, énekelünk, mesélünk, és sokat beszélgetünk a kisgyermekekkel. A gondozási helyzetekben szavakkal kísérjük, ami történik, így a beszédértés és a szókincs természetesen fejlődik.","Gazdagabb szókincs, könnyebb kapcsolódás az óvodában."],
 ["feel","Érzelmek és kapcsolatok","Az érzelmi biztonság alapja a saját kisgyermeknevelőhöz fűződő bizalmi kapcsolat. Segítünk megnevezni az érzéseket, és kísérjük a társakkal való első kapcsolódásokat, konfliktusokat.","Önszabályozás, empátia, barátságok."],
 ["self","Önállóság","Az étkezésben, a kézmosásban, az öltözködésben a kisgyermek annyi önállóságot kap, amennyire képes és amennyit igényel. Türelemmel várjuk ki a próbálkozásait.","Önbizalom és a „magam csinálom” öröme."],
 ["make","Alkotás és zene","Festés, gyurmázás, ritmushangszerek, ének és mondóka. Az alkotásban a tevékenység öröme a fontos, nem a kész alkotás.","Kreativitás, finommotorika, kitartás."],
 ["find","Felfedezés","Bogarak, levelek, víz és homok a kertben, sokféle érzékszervi tapasztalat bent. Együtt csodálkozunk rá a világra, és teret adunk a kisgyermek kíváncsiságának.","Kíváncsiság és a tanulás szeretete."]];
-$('areas').innerHTML=areas.map(([k,h,t,l])=>`<li>${ic[k]}<h3>${h}</h3><p>${t}</p><p class="later"><b>Amiben később segít</b>${l}</p></li>`).join('');
+const art={move:['move','Kisgyermek egyensúlyoz a szivárvány alakú mászókán, mellette labda és kockák'],talk:['book','Kisgyermeknevelő és kisgyermek együtt néz egy képeskönyvet'],feel:['feel','Két kisgyermek összeöleli egymást, mellettük plüssmackó'],self:['self','Kisgyermek kanállal, egyedül eszik az asztalnál'],make:['make','Kisgyermek festőállványnál fest, mellette színes xilofon'],find:['find','Kisgyermek nagyítóval figyel egy katicabogarat a levélen']};
+$('areas').innerHTML=areas.map(([k,h,t,l])=>`<li><div class="pic"><img class="clay" src="kepek/${art[k][0]}.webp" loading="lazy" alt="${art[k][1]}"></div><h3>${h}</h3><p>${t}</p><p class="later"><b>Amiben később segít</b>${l}</p></li>`).join('');
 
 /* principles */
 const leafIc=c=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="rgb(238 245 233/.08)"/><path d="M11 33C11 20 19 12 33 10c0 14-8 23-22 23z" fill="${c}"/><path d="M13 31L28 16" stroke="#17352b" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>`;
@@ -797,29 +761,12 @@ const prin=[["Saját kisgyermeknevelő-rendszer","Minden kisgyermeknek van egy s
 $('plist').innerHTML=prin.map(([h,t],i)=>`<li>${leafIc([LL,S,B,K,LL][i])}<div><h3><button type="button" class="ptog" aria-expanded="false" aria-controls="pr${i}">${h}</button></h3><p id="pr${i}">${t}</p></div></li>`).join('');
 const ptf=()=>{for(const b of $('plist').querySelectorAll('.ptog')){if(matchMedia('(max-width:760px)').matches)b.removeAttribute('tabindex');else b.tabIndex=-1}};ptf();matchMedia('(max-width:760px)').addEventListener('change',ptf);
 $('plist').addEventListener('click',e=>{const b=e.target.closest('.ptog');if(!b)return;const li=b.closest('li'),o=!li.classList.contains('open');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
-$('prinArt').innerHTML=`<svg class="big" viewBox="0 0 380 300" aria-hidden="true"><circle cx="190" cy="170" r="130" fill="rgb(238 245 233/.06)"/><path d="M190 260 C186 220 206 196 196 160 C186 124 168 112 180 76" fill="none" stroke="${L}" stroke-width="8" stroke-linecap="round"/><path d="M194 200c8-26 38-40 74-34-12 28-42 40-74 34z" fill="${LL}"/><path d="M188 150c-8-24-36-36-70-30 12 24 40 36 70 30z" fill="${L}"/><path d="M182 96c6-20 30-30 58-24-10 22-34 30-58 24z" fill="${LL}"/><circle cx="180" cy="66" r="16" fill="${S}"/>${[0,72,144,216,288].map(a=>`<circle cx="${180+Math.cos(a*Math.PI/180)*20}" cy="${66+Math.sin(a*Math.PI/180)*20}" r="11" fill="${B}"/>`).join('')}<circle cx="180" cy="66" r="9" fill="${S}"/><path d="M110 272c0-24 24-36 46-26 13 6 28 5 41-5 24-17 49 4 43 28-6 26-34 37-60 35-36-3-70-8-70-32z" fill="${B}"/></svg>`;
 
-/* house */
-const kid=(x,y,s,c,h)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-11" y="-30" width="22" height="30" rx="11" fill="${c}"/><circle cx="0" cy="-42" r="12" fill="${SK}"/><path d="M-12-44a12 12 0 0 1 24 0c-6-5-18-5-24 0z" fill="${h}"/></g>`;
-$('houseArt').innerHTML=`<svg viewBox="0 0 560 480" role="img" aria-label="Illusztráció: családi ház két csoportszobával, a bal szobában kisgyermekek kockáznak, a jobb szobában festenek; mellette fa és homokozó">
-<circle cx="280" cy="250" r="226" fill="var(--suntint)"/><circle cx="280" cy="250" r="170" fill="var(--mist)"/>
-<ellipse cx="280" cy="420" rx="250" ry="26" fill="#cfe6c4"/>
-<path d="M92 196 L250 84 L408 196Z" fill="#17352b"/><path d="M250 84 L408 196 H372 L250 110Z" fill="#10271f"/>
-<rect x="340" y="104" width="26" height="54" fill="#10271f"/>
-<rect x="108" y="192" width="284" height="222" rx="6" fill="#fbfcf9"/><rect x="250" y="192" width="142" height="222" fill="#f1f6ee"/>
-<circle cx="250" cy="152" r="22" fill="#fbfcf9"/><path d="M236 158c0-6 7-9 12-6 4 2 7 1 10-1 6-4 13 1 10 7s-9 8-17 8c-8 0-15-2-15-8z" fill="${B}"/><path d="M250 151c-1-8 3-13 10-14 0 8-4 12-10 14z" fill="${L}"/>
-<rect x="124" y="214" width="110" height="182" rx="4" fill="#fff4ec"/><rect x="266" y="214" width="110" height="182" rx="4" fill="#eef7f9"/>
-<rect x="138" y="228" width="44" height="40" rx="4" fill="#d7ecf5"/><path d="M160 228v40M138 248h44" stroke="#fff" stroke-width="3"/>
-<rect x="196" y="236" width="28" height="4" rx="2" fill="#d9c4ad"/><rect x="199" y="222" width="6" height="14" rx="1" fill="${B}"/><rect x="207" y="226" width="6" height="10" rx="1" fill="${S}"/><rect x="215" y="220" width="6" height="16" rx="1" fill="${L}"/>
-<ellipse cx="180" cy="392" rx="50" ry="7" fill="${B}" opacity=".7"/>${kid(160,390,.9,S,'#6b4226')}${kid(196,390,.82,K,'#2b1d16')}
-<rect x="210" y="366" width="14" height="14" rx="2" fill="${L}"/><rect x="214" y="352" width="14" height="14" rx="2" fill="${B}"/>
-<rect x="280" y="230" width="34" height="26" rx="3" fill="#fff"/><circle cx="291" cy="240" r="5" fill="${S}"/><path d="M283 254l9-7 6 5 8-6 6 8z" fill="${L}"/>
-<rect x="322" y="236" width="40" height="30" rx="3" fill="#fff"/><path d="M327 258c4-9 8 3 12-4s6 2 9 0" stroke="${BD}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-<rect x="284" y="350" width="76" height="6" rx="3" fill="#d9c4ad"/><rect x="290" y="356" width="5" height="38" fill="#c4ab90"/><rect x="349" y="356" width="5" height="38" fill="#c4ab90"/>
-<circle cx="304" cy="345" r="4" fill="${B}"/><circle cx="316" cy="345" r="4" fill="${S}"/><circle cx="328" cy="345" r="4" fill="${K}"/>${kid(298,392,.82,B,'#d9a046')}${kid(346,392,.86,LL,'#8a4b2a')}
-<rect x="452" y="236" width="14" height="178" rx="4" fill="#8a6a50"/><circle cx="459" cy="214" r="52" fill="${L}"/><circle cx="426" cy="246" r="30" fill="${L}"/><circle cx="494" cy="242" r="32" fill="#3a7d44"/><path d="M459 162a52 52 0 0 1 0 104z" fill="#3a7d44" opacity=".55"/>
-<circle cx="440" cy="206" r="5" fill="${B}"/><circle cx="478" cy="228" r="5" fill="${B}"/><circle cx="462" cy="186" r="5" fill="${B}"/>
-<rect x="40" y="388" width="64" height="22" rx="6" fill="#f1dca8"/><path d="M58 390l8-12 8 12z" fill="${BD}"/><circle cx="470" cy="80" r="26" fill="${S}"/></svg>`;
+/* house: pick a room */
+const roomsD=[['Csoportszoba','Kisgyermekméretű bútorok, sok szabad tér a játékhoz és a mozgáshoz.',25,50],['Étkezés','Napi négyszeri, az életkornak megfelelő étkezés, egyre önállóbban.',63,52],['Pihenés','Saját ágy, átmeneti tárgy, nyugodt félhomály.',84,64]];
+roomsD.forEach(([n,,x,y],i)=>{const b=document.createElement('button');b.type='button';b.className='pin';b.textContent=n;b.style.left=x+'%';b.style.top=y+'%';b.onclick=()=>room(i);$('dolls').append(b)});
+function room(i){[...$('dolls').querySelectorAll('.pin')].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('roomcard').innerHTML=`<h3>${roomsD[i][0]}</h3><p>${roomsD[i][1]}</p>`}
+room(0);
 
 /* day: the sun travels its arc through the day */
 const day=[[420,"7:00","Érkezés","Személyes fogadás, szabad játék."],[480,"8:00","Reggeli","Kézmosás, majd reggeli."],[540,"9:00","Játék, mondóka","Szabad játék, ének, mese."],[570,"9:30","Tízórai, levegőzés","Gyümölcs, majd a kertben."],[660,"11:00","Ebéd","Saját tempóban, egyre önállóbban."],[720,"12:00","Alvás","Saját ágy, átmeneti tárgy."],[900,"15:00","Uzsonna","Utána nyugodt játék."],[960,"16:00","Hazaindulás","Átadás, a nap eseményei."]];
@@ -828,8 +775,8 @@ function tick(){
   const d=new Date(),m=d.getHours()*60+d.getMinutes(),wk=d.getDay()%6!==0,open=wk&&m>=420&&m<1020;
   let cur=-1;if(open)day.forEach((x,i)=>{if(m>=x[0])cur=i});
   const t=open?(m-420)/600:0,[sx,sy]=A(Math.min(1,Math.max(0,t)));
-  const marks=day.map((x,i)=>{const[px,py]=A((x[0]-420)/600);return `<circle cx="${px}" cy="${py}" r="${i===cur?9:6}" fill="${i<=cur?L:'var(--paper)'}" stroke="${L}" stroke-width="3"/><text x="${px}" y="${py+(py>200?-18:30)}" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="700" font-size="17" fill="currentColor">${x[1]}</text>`}).join('');
-  const body=open?`<g><circle cx="${sx}" cy="${sy}" r="46" fill="${S}" opacity=".25"/><circle cx="${sx}" cy="${sy}" r="30" fill="${S}"/></g>`:`<g><circle cx="500" cy="90" r="30" fill="#e8edf2"/><circle cx="514" cy="80" r="26" fill="light-dark(#dcf0f7,#102731)"/></g>`;
+  const marks=day.map((x,i)=>{const[px,py]=A((x[0]-420)/600);return `<circle cx="${px}" cy="${py}" r="${i===cur?9:6}" fill="${i<=cur?L:'#fffaf0'}" stroke="${L}" stroke-width="3"/><text x="${px}" y="${py+(py>200?-18:30)}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="700" font-size="17" fill="currentColor">${x[1]}</text>`}).join('');
+  const body=open?`<g><circle cx="${sx}" cy="${sy}" r="46" fill="${S}" opacity=".25"/><circle cx="${sx}" cy="${sy}" r="30" fill="${S}"/></g>`:`<g><circle cx="500" cy="90" r="30" fill="#e8edf2"/><circle cx="514" cy="80" r="26" fill="#cfe6ee"/></g>`;
   $('arc').innerHTML=`<path d="M80 268 A420 220 0 0 1 920 268" fill="none" stroke="${L}" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".7"/>${open?`<path d="M80 268 A420 220 0 0 ${t>.5?1:0} ${sx} ${sy}" fill="none" stroke="${S}" stroke-width="6" stroke-linecap="round" opacity=".0"/>`:''}${marks}${body}<path d="M40 286h920" stroke="${L}" stroke-width="2" opacity=".3"/>`;
   $('line').innerHTML=day.map((x,i)=>`<li class="${i===cur?'on':''}"${i===cur?' aria-current="step"':''}><time>${x[1]}</time><b>${x[2]}</b><span>${x[3]}</span></li>`).join('');
   const hh=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
@@ -837,20 +784,10 @@ function tick(){
 }
 tick();setInterval(()=>{tick();if(typeof centreNow==='function')centreNow()},60000);
 
-/* settling-in: parent steps back, educator steps in */
-const fig=(x,y,s,top,hair,cls)=>`<g class="${cls||''}" transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-74" width="44" height="74" rx="22" fill="${top}"/><circle cx="0" cy="-92" r="20" fill="${SK}"/><path d="M-20-95a20 20 0 0 1 40 0c-10-8-30-8-40 0z" fill="${hair}"/></g>`;
-$('settleArt').innerHTML=`<svg viewBox="0 0 520 360" role="img" aria-label="Illusztráció: a szülő a lépésekkel fokozatosan távolodik, a kisgyermek a kisgyermeknevelővel marad">
-<rect width="520" height="360" fill="var(--mist)"/><rect y="270" width="520" height="90" fill="var(--mist2)"/>
-<rect x="420" y="96" width="70" height="174" rx="6" fill="var(--paper)"/><circle cx="476" cy="186" r="4" fill="${I}"/>
-<rect x="40" y="70" width="110" height="80" rx="6" fill="#d7ecf5"/><path d="M95 70v80M40 110h110" stroke="#fff" stroke-width="4"/>
-<ellipse cx="220" cy="286" rx="120" ry="12" fill="${B}" opacity=".55"/>
-<g class="edu" id="edu">${fig(250,280,1.05,L,'#8a4b2a')}<circle cx="250" cy="176" r="0"/></g>
-<g transform="translate(196 286)"><rect x="-13" y="-36" width="26" height="36" rx="13" fill="${S}"/><circle cx="0" cy="-50" r="14" fill="${SK}"/><path d="M-14-52a14 14 0 0 1 28 0c-7-6-21-6-28 0z" fill="#6b4226"/></g>
-<g class="par" id="par">${fig(150,280,1.1,B,'#2b1d16')}</g>
-<path class="heart" id="heart" d="M222 196c-6-8-18-2-12 8l12 10 12-10c6-10-6-16-12-8z" fill="${B}"/>
-<rect x="150" y="262" width="20" height="20" rx="3" fill="${K}"/><rect x="236" y="264" width="18" height="18" rx="3" fill="${L}"/></svg>`;
+/* settling-in: one scene per step */
+const setAlt=['A szülő és a kisgyermeknevelő beszélget, közöttük a kisgyermek','A szülő, a kisgyermek és a kisgyermeknevelő együtt ül a szőnyegen és játszik','A szülő az ajtóból integet, a kisgyermek a kisgyermeknevelő mellett visszainteget','A kisgyermek a kisgyermeknevelővel és egy társával játszik, az ajtó csukva'];
+$('settleArt').innerHTML=setAlt.map((a,i)=>`<img src="kepek/set${i}.webp" alt="${a}" loading="lazy">`).join('');
 const steps=[["Ismerkedés","A beszoktatás előtt","Egy személyes beszélgetés során megismerjük a kisgyermek szokásait: alvását, étkezését, megnyugtatásának módját, kedvenc játékát. A saját kisgyermeknevelő ezekre építve kezdi meg a beszoktatást.",0],["Együtt a csoportban","1–3. nap","A szülő a csoportszobában tartózkodik. A kisgyermek az Ön biztonságot adó közelségében ismerkedik a környezettel, a játékokkal és a kisgyermeknevelővel.",3],["Fokozatos elválás","4–7. nap","Amikor a kisgyermek már elfogadja a kisgyermeknevelő közeledését, rövid időre elköszönünk a szülőtől, majd ezt az időt fokozatosan növeljük. Az elköszönés mindig megtörténik, a szülő sosem távozik észrevétlenül.",7],["Egész nap","8–10. nap","Először az étkezés, majd az alvás is a bölcsődében történik. Ha a kisgyermeknek több időre van szüksége, a beszoktatás ütemét hozzá igazítjuk.",10]];
-const parX=[-40,10,290,420],eduOp=[0,.55,1,1],eduX=[60,40,0,-20];
 let tab=0;
 function show(i,focus){
   tab=i;
@@ -858,22 +795,15 @@ function show(i,focus){
   $('panel').setAttribute('aria-labelledby','tab'+i);
   const s=steps[i];
   $('panel').innerHTML=`<p class="when">${s[1]}</p><h3>${s[0]}</h3><p class="soft">${s[2]}</p><div class="cal">${Array.from({length:10},(_,d)=>`<span class="${d<s[3]?'on':''}">${d+1}</span>`).join('')}</div><p class="calcap">Az első két hét munkanapjai. A zöld napok már a bölcsődében telnek.</p>`;
-  $('par').style.transform=`translateX(${parX[i]}px)`;$('par').style.opacity=i===3?0:1;$('par').style.transition='transform .9s cubic-bezier(.5,0,.2,1),opacity .6s';
-  $('edu').style.opacity=eduOp[i];$('edu').style.transform=`translateX(${eduX[i]}px)`;
-  $('heart').style.opacity=i>=2?1:0;
+  [...$('settleArt').children].forEach((im,k)=>{im.classList.toggle('on',k===i);im.setAttribute('aria-hidden',k!==i)});
   if(focus)$('tab'+i).focus();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)});
 $('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();show((tab+1)%4,true)}if(e.key==='ArrowLeft'){e.preventDefault();show((tab+3)%4,true)}});
 show(0);
 
-/* team: growth-stage placeholders until real photos */
-const stage=(bg,n)=>{
-  const stem=n?`<path d="M200 330 C196 ${330-n*40} 206 ${320-n*60} 200 ${300-n*70}" stroke="${L}" stroke-width="7" fill="none" stroke-linecap="round"/>`:'';
-  const leaves=[[200,290,-1],[200,250,1],[200,210,-1],[200,180,1]].slice(0,n*2).map(([x,y,d])=>`<path d="M${x} ${y}c${d*8}-22 ${d*36}-34 ${d*66}-28c${-d*12} 22 ${-d*38} 32 ${-d*66} 28z" fill="${d<0?LL:L}"/>`).join('');
-  const bloom=n===2?`<circle cx="200" cy="150" r="16" fill="${S}"/>${[0,72,144,216,288].map(a=>`<circle cx="${200+Math.cos(a*Math.PI/180)*20}" cy="${150+Math.sin(a*Math.PI/180)*20}" r="11" fill="${B}"/>`).join('')}<circle cx="200" cy="150" r="9" fill="${S}"/>`:'';
-  return `<svg viewBox="0 0 400 480" role="img" aria-label="Illusztráció: bab ${['magként','kicsírázva','virágzó növényként'][n]}; a kisgyermeknevelő fotója később kerül ide"><rect width="400" height="480" fill="${bg}"/><circle cx="320" cy="90" r="40" fill="#fff" opacity=".45"/><ellipse cx="200" cy="404" rx="150" ry="22" fill="#000" opacity=".05"/>${stem}${leaves}${bloom}<path d="M120 380c0-26 26-38 48-28 14 6 30 5 44-6 26-18 52 4 46 30-6 28-36 40-64 38-38-3-74-8-74-34z" fill="${B}"/><path d="M170 386c10 7 26 7 36 0" stroke="${BD}" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;};
-$('team').innerHTML=[["#e2eedb",2,"Kisgyermeknevelő","Napsugár csoport, bemutatkozás hamarosan"],["#fdf0c9",1,"Kisgyermeknevelő","Szivárvány csoport, bemutatkozás hamarosan"],["#fbe3e7",0,"Helyettes kisgyermeknevelő","Mindkét csoport, bemutatkozás hamarosan"]].map(([bg,n,h,t])=>`<li><figure>${stage(bg,n)}<figcaption><h3>${h}</h3><p>${t}</p></figcaption></figure></li>`).join('');
+/* team: figures until the real photos arrive */
+$('team').innerHTML=[["Kisgyermek&shy;nevelő","Napsugár csoport, bemutatkozás hamarosan"],["Kisgyermek&shy;nevelő","Szivárvány csoport, bemutatkozás hamarosan"],["Helyettes kisgyermek&shy;nevelő","Mindkét csoport, bemutatkozás hamarosan"]].map(([h,t],i)=>`<li><figure><div class="arch"><img class="clay" src="kepek/team${i}.webp" loading="lazy" alt="Rajzolt alak a kisgyermeknevelő fotójának helyén"></div><figcaption><h3>${h}</h3><p>${t}</p></figcaption></figure></li>`).join('');
 
 /* faq */
 const faq=[["Hogyan tartják a kapcsolatot a szülőkkel?","Minden nap személyesen: reggel átvesszük, amit a gyermekről tudni kell, délután elmondjuk, hogyan telt a nap. Napközben a szülői appban láthatja az étkezést, az alvást és a hangulatot, és bármikor üzenhet a kisgyermeknevelőnek. A fejlődési napló alapján rendszeres egyéni beszélgetéseket is tartunk."],["Mennyibe kerül?","A gondozási díj a jogszabályi kereteken belül marad. A pontos összeget kérésre elküldjük, és a nyílt napon is ismertetjük. A felvétel semmilyen külön szolgáltatás igénybevételéhez nincs kötve."],["Hogyan követik nyomon a gyermek fejlődését?","Minden kisgyermekről a saját kisgyermeknevelője fejlődési naplót vezet. Tapasztalatainkat a szülőkkel rendszeres egyéni beszélgetéseken osztjuk meg, és közösen tervezzük, mire figyeljünk a következő időszakban."],["Miben más, mint egy nagyobb bölcsőde?","A csoportlétszám kisebb, és a kisgyermeket nap mint nap ugyanaz a kisgyermeknevelő gondozza. A környezet családiasabb, a napirend nyugodtabb, és több idő jut az egyéni igényekre."],["Hány éves kortól fogadják a gyermekeket?","A felvételi korhatárt hamarosan közöljük. Ha fiatalabb gyermekre gondol, kérjük, jelezze az előjelentkezésben, és egyeztetünk."],["Kik a kisgyermeknevelők?","Szakképzett kisgyermeknevelők és segítők. Csapatunkban több évtizedes szakmai tapasztalat és fiatalos lendület találkozik. A nyílt napon mindenkit személyesen megismerhet, bemutatkozásuk hamarosan itt is olvasható lesz."],["Mi történik, ha a kisgyermeknevelő beteg?","Állandó helyettesünk rendszeresen jelen van mindkét csoportban, így a kisgyermekek őt is jól ismerik."],["Mi történik, ha a gyermek megbetegszik?","A betegségre vonatkozó szabályokat a házirend tartalmazza, amelyet a felvétel előtt átadunk. Lázas vagy fertőző betegség gyanújakor értesítjük a szülőt, és kérjük, hogy mielőbb vigye haza gyermekét."],["Hogyan étkeznek a gyermekek?","Napi négyszeri, az életkornak megfelelő étkezést biztosítunk: reggelit, tízórait, ebédet és uzsonnát. Az ételallergiát és a különleges étrendet előre egyeztetjük."],["Hogyan alszanak?","Ebéd után mindenki a saját ágyában pihen, ha szeretné, az otthonról hozott átmeneti tárgyával. Az otthoni elalvási szokásokat a beszoktatás előtt megbeszéljük."],["Hogyan működik a szülői app?","Napközben láthatja, hogyan étkezett, aludt és milyen hangulatban van gyermeke, és üzenhet a kisgyermeknevelőnek. Az adatokat csak Ön és gyermeke kisgyermeknevelői látják. Fotó csak az Ön hozzájárulásával kerülhet fel."],["Csak győri gyermekeket fogadnak?","Nem, a környező településekről is szeretettel várjuk a családokat."],["Hogyan foglalhatok férőhelyet?","Az előjelentkezést követően meghívjuk a nyílt napra. A férőhely a szerződés aláírásával válik biztossá, a helyeket a jelentkezések sorrendjében töltjük fel."]];
@@ -945,35 +875,14 @@ const heroEl=document.querySelector('.hero'),bbar=$('bbar');let formSeen=false;
 new IntersectionObserver(es=>{formSeen=es[0].isIntersecting;place()}).observe($('elojelentkezes'));
 function place(){
   const max=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${max>0?scrollY/max:0})`;
-  markCurrent();
+  root.classList.toggle('moved',scrollY>40);markCurrent();
   bbar.hidden=!(scrollY>heroEl.offsetHeight*.8&&!formSeen);
 }
 addEventListener('scroll',()=>requestAnimationFrame(place),{passive:true});place();
 $('toTop').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
-/* the vine */
-const home=$('home'),vine=$('vine');
-let vinePath=null,leaves=[],vineH=0,ticking=false;
-function buildVine(){
-  if(!matchMedia('(min-width:1240px)').matches){vine.innerHTML='';vinePath=null;return}
-  const top=home.querySelector('#rolunk').offsetTop+20,h=home.offsetHeight-top-40;vineH=h;
-  vine.style.top=top+'px';vine.setAttribute('viewBox',`0 0 60 ${h}`);vine.style.height=h+'px';
-  let d=`M30 0`;for(let y=0;y<h;y+=120){d+=` C${y/120%2?14:46} ${y+40} ${y/120%2?14:46} ${y+80} 30 ${Math.min(y+120,h)}`}
-  const marks=[...home.querySelectorAll('section[id]')].map(s=>s.offsetTop-top+60).filter(y=>y>0&&y<h);
-  vine.innerHTML=`<path class="v" pathLength="1" d="${d}" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`+marks.map((y,i)=>{const r=i%2;return `<g transform="translate(${r?32:28} ${y})"><path class="vl" data-y="${y}" style="--to:${r?'0% 100%':'100% 100%'}" d="${r?'M0 0c4-14 18-22 26-18-2 12-14 20-26 18z':'M0 0c-4-14-18-22-26-18 2 12 14 20 26 18z'}" fill="${[LL,S,B][i%3]}"/></g>`}).join('');
-  vinePath=vine.querySelector('.v');leaves=[...vine.querySelectorAll('.vl')];grow();
-}
-function grow(){
-  ticking=false;if(!vinePath)return;
-  const r=vine.getBoundingClientRect(),drawn=Math.max(0,Math.min(vineH,innerHeight*.65-r.top));
-  vinePath.style.setProperty('--o',1-drawn/vineH);
-  for(const l of leaves)l.classList.toggle('on',+l.dataset.y<drawn);
-}
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(grow)}},{passive:true});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(buildVine,150)});
-addEventListener('load',buildVine);if(document.fonts)document.fonts.ready.then(buildVine);
-
-buildVine();
+/* clay pictures pop into place */
+for(const el of document.querySelectorAll('.clay'))whenSeen(el,'in',.15);
 }
 </script>
 
