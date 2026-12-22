@@ -2,14 +2,15 @@ BABSZEM CSALÁDI BÖLCSŐDE – HONLAP (előzetes változat)
 
 Tartalom
 - index.html ........ a honlap
+- kepek/ ............ a honlap rajzai és animációja (az index.html mellett kell maradnia)
 - szuloi-app.html ... a szülői app kattintható prototípusa (minta-adatokkal)
 
 Megnyitás
-Kattintson duplán a fájlra: bármely böngészőben megnyílik, telepítés nélkül.
+Csomagolja ki a zip fájlt, majd kattintson duplán az index.html fájlra: bármely böngészőben megnyílik, telepítés nélkül.
 A betűtípusok internetkapcsolattal töltődnek be; offline az oldal tartalék betűvel jelenik meg.
 
 Feltöltés tárhelyre
-Mindkét fájl önálló, minden kép és stílus benne van. Bármely statikus tárhelyre
+Az index.html és a kepek mappa együtt működik. Bármely statikus tárhelyre
 (pl. Netlify, Cloudflare Pages, GitHub Pages vagy a saját domain tárhelye)
 egyszerűen fel kell tölteni a mappa tartalmát.
 

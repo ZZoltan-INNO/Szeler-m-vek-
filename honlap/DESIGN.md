@@ -77,7 +77,7 @@ A felhasználó kérése: látványosabb, modern és minőségi, de gyerekközpo
 - **Nyitókép:** cseréptető, téglakémény, kerek padlásablak a bab-logóval; bal szobában függöny, könyvespolc, gyermekrajzok, mesét olvasó kisgyermeknevelő két kisgyermekkel, kockatorony, cserepes növény; jobb szobában festőállvány, kis asztal festő kisgyermekekkel, zsírkrétás poharak, mobildísz, futónövény; a kertben gyümölcsfa madárodúval, hinta, homokozó vödörrel és lapáttal, kerítés, virágok, fűcsomók, kőlapos ösvény; a háttérben távoli dombok és torony.
 - **Mozgás:** forgó napsugarak, úszó felhők, repülő madarak, két pillangó, kéményfüst, lengő hinta és mobildísz, integető kisgyermek, pislogó szemek, lebegő szívek, „zzz” a pihenősaroknál, lebegő rajzolt díszek (csillag, szív, levél, csiga, bab) a szakaszokban, rugalmas ikonmozgás és kártyaemelés egérrel. `prefers-reduced-motion` esetén minden animáció kikapcsol.
 
-## Végleges irány: „Babszem, ami kicsírázik” (2026-12-21, AKTUÁLIS – felülírja a fenti irányokat)
+## Végleges irány: „Babszem, ami kicsírázik” (2026-12-21)
 
 **Indok:** a korábbi Fraunces + barack/terrakotta + krém, az egyszavas dőlt kiemelések, a pöttyös címkék és a sok egyforma kártya a generált oldalak tipikus jegyei voltak, a sok szétszórt animáció pedig zajos. Az új irány egyetlen erős ötletre épül, minden más csendes.
 
@@ -108,6 +108,19 @@ A felhasználó kérése: látványosabb, modern és minőségi, de gyerekközpo
 - **Fejlődési területek:** színes csempék (rózsa, ég, nap, borsó árnyalatok) nagy ikonokkal.
 - **Napirend:** napív, a nap az aktuális időpontnak megfelelő helyen; zárva tartáskor hold.
 - **Beszoktatás:** illusztráció, amelyben lépésenként a szülő távolodik, a kisgyermeknevelő belép.
+
+## Kézzel rajzolt mesekönyv (2026-12-22, AKTUÁLIS – felülírja a fenti irányokat)
+
+**Indok:** a lapos vektorrajzok egyszerűnek, a sima, gyurmaszerű 3D-s képek gépinek hatottak. Az oldal most úgy néz ki, mint egy akvarellel és színes ceruzával rajzolt képeskönyv.
+
+- **Központi kép:** kert, amelyben egy óriási tarkabab hajtásán kis ház áll; kisgyermekek hintáznak, kockáznak, a kisgyermeknevelővel öntözik a babot. Betöltéskor a babszem kinő, utána a kert finoman mozog (8 rajz másodpercenként, mint a rajzfilmekben). Az előjelentkezésnél ugyanez a kert este látható, sötét módban a nyitókép is az esti rajz.
+- **Rajzstílus:** egyenetlen akvarellfolt, a szélén összegyűlő festékkel; formát követő ceruzasatír; változó vastagságú, néhol duplán húzott ceruzavonal; a szín és a vonal szándékosan nem fedi pontosan egymást; papírszemcse. A ruhák csíkosak, pöttyösek, a levelek erezettek.
+- **Képek (`honlap/kepek/`):** nyitókép nappal és este, hat fejlődési terület, kommunikáció, növekedés, babaház-metszet, a beszoktatás négy jelenete, három nevelőalak a fotók helyén, akvarellfoltok a kártyák mögé, papírszemcse. Saját készítésűek, nem képügynökségi anyagok.
+- **Felületek:** krémszínű papír (`#FDF8EE`, sötét: `#14211B`), zsályás szakaszháttér (`#F1F1DD`), kártyák helyett akvarellfoltok és kézzel húzott keretek.
+- **Betűk:** címek **Grandstander** (kézírásos hatású, ő/ű betűkkel), szöveg **Figtree**.
+- **Változatlan színek:** erdőzöld `#17352B`, babzöld `#4E9A57`, napsárga `#F6C343`, tarkabab-rózsa `#EFA3B0`.
+- **Mozgás:** a nyitókép megállítható gombbal; csökkentett mozgásnál állókép; a képek láthatóvá váláskor rugalmasan a helyükre érkeznek.
+- **Kerülendő:** mérgező növény vagy gomba, létra tetején vagy este egyedül lévő gyermek ábrázolása.
 
 ## Névötletek
 
