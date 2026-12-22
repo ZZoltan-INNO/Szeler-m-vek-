@@ -86,12 +86,14 @@ function size(){
   const b=world.getBoundingClientRect(),d=min(b.width>900?1.5:2,devicePixelRatio||1),px=parseFloat(getComputedStyle(still).objectPosition)/100||.72;
   W=b.width;H=b.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);const s=max(W/1920,H/1080);k=s*d;ox=(W-1920*s)*px*d;oy=(H-1080*s)*d;
 }
-const step=now=>{raf=0;const dt=min(.05,(now-last)/1000);last=now;clock+=dt;draw(clock);if(!paused&&onScreen)raf=requestAnimationFrame(step)};
+const step=now=>{raf=0;const dt=min(.05,(now-last)/1000);last=now;clock+=dt;try{draw(clock)}catch(e){fail();return}if(!paused&&onScreen)raf=requestAnimationFrame(step)};
 const run=()=>{if(!raf&&!paused&&onScreen&&!reduce){last=performance.now();raf=requestAnimationFrame(step)}};
-still.src='kepek/kert.webp';
-const fail=()=>{cv.remove();playBtn.hidden=true;still.src='kepek/nap.webp'};
+/* the finished drawing is already in the page; it is only swapped for the empty garden if the film can really start */
+const done=still.src;let dead=false;still.src='kepek/kert.webp';
+const fail=()=>{if(dead)return;dead=true;paused=true;cv.remove();playBtn.hidden=true;still.src=done};
+const patience=setTimeout(()=>{if(!cv.isConnected)fail()},5000);
 atlas.onerror=fail;still.onerror=()=>{still.onerror=null;fail()};
-const ready=()=>{if(!atlas.complete||!sketch.complete||!atlas.naturalWidth||!sketch.naturalWidth||cv.isConnected)return;
+const ready=()=>{if(!atlas.complete||!sketch.complete||!atlas.naturalWidth||!sketch.naturalWidth||cv.isConnected||dead)return;clearTimeout(patience);try{draw(0)}catch(e){fail();return}
   world.append(cv);size();
   if(reduce){m=0;clock=99.500;draw(clock)}else{playBtn.hidden=false;setBtn();draw(0);run()}
   new ResizeObserver(()=>{size();draw(clock)}).observe(world);

@@ -348,7 +348,7 @@ html.locked{overflow:hidden}
 .hero{padding:88px 20px 0;min-height:0;display:flex;flex-direction:column;background:linear-gradient(#9ccad8,#a8d0da 40%)}
  .hero .herotext{max-width:none}.hero h1{font-size:clamp(34px,10.3vw,50px)}.hero .lede{font-size:17.5px}
  .hero .row{margin-top:20px}.hero .btn.o{display:none}.hero .btn.p{width:100%}
- .world{position:relative;inset:auto;margin:4px -20px 0;aspect-ratio:.86;z-index:0}
+ .world{position:relative;inset:auto;margin:4px -20px 0;height:116vw;flex:none;z-index:0}
  .world>*{object-position:76% 100%}
  .world img{-webkit-mask:linear-gradient(transparent,#000 60px);mask:linear-gradient(transparent,#000 60px)}
  .playbtn{bottom:44px;right:16px}
@@ -402,6 +402,7 @@ html.locked{overflow:hidden}
 }
 </style>
 
+<noscript><style>.menubtn,.more,.bbar,.snapnav,.playbtn{display:none!important}.plist p,.convo .crow.extra,#faq details.extra{display:grid!important}.ptog::after{display:none!important}.dolls+.roomcard:empty,.search,label[for=q]{display:none}</style></noscript>
 <header>
   <div class="hbar">
     <a class="mark" href="#" aria-label="Babszem Családi Bölcsőde, kezdőlap">
@@ -764,12 +765,14 @@ function size(){
   const b=world.getBoundingClientRect(),d=min(b.width>900?1.5:2,devicePixelRatio||1),px=parseFloat(getComputedStyle(still).objectPosition)/100||.72;
   W=b.width;H=b.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);const s=max(W/1920,H/1080);k=s*d;ox=(W-1920*s)*px*d;oy=(H-1080*s)*d;
 }
-const step=now=>{raf=0;const dt=min(.05,(now-last)/1000);last=now;clock+=dt;draw(clock);if(!paused&&onScreen)raf=requestAnimationFrame(step)};
+const step=now=>{raf=0;const dt=min(.05,(now-last)/1000);last=now;clock+=dt;try{draw(clock)}catch(e){fail();return}if(!paused&&onScreen)raf=requestAnimationFrame(step)};
 const run=()=>{if(!raf&&!paused&&onScreen&&!reduce){last=performance.now();raf=requestAnimationFrame(step)}};
-still.src='kepek/kert.webp';
-const fail=()=>{cv.remove();playBtn.hidden=true;still.src='kepek/nap.webp'};
+/* the finished drawing is already in the page; it is only swapped for the empty garden if the film can really start */
+const done=still.src;let dead=false;still.src='kepek/kert.webp';
+const fail=()=>{if(dead)return;dead=true;paused=true;cv.remove();playBtn.hidden=true;still.src=done};
+const patience=setTimeout(()=>{if(!cv.isConnected)fail()},5000);
 atlas.onerror=fail;still.onerror=()=>{still.onerror=null;fail()};
-const ready=()=>{if(!atlas.complete||!sketch.complete||!atlas.naturalWidth||!sketch.naturalWidth||cv.isConnected)return;
+const ready=()=>{if(!atlas.complete||!sketch.complete||!atlas.naturalWidth||!sketch.naturalWidth||cv.isConnected||dead)return;clearTimeout(patience);try{draw(0)}catch(e){fail();return}
   world.append(cv);size();
   if(reduce){m=0;clock=99.500;draw(clock)}else{playBtn.hidden=false;setBtn();draw(0);run()}
   new ResizeObserver(()=>{size();draw(clock)}).observe(world);
