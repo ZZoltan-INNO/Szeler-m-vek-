@@ -196,7 +196,7 @@ Minden sor egy szövegrészlet a honlapról, a megjelenés sorrendjében. Kérj�
 - [ ] 12:00
 - [ ] 15:00
 - [ ] 16:00
-- [ ] Most 8:47 van: reggeli a Babszemben.
+- [ ] Most 9:01 van: játék, mondóka a Babszemben.
 - [ ] 7:00
 - [ ] Érkezés
 - [ ] Személyes fogadás, szabad játék.

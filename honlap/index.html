@@ -325,6 +325,90 @@ footer a:hover{color:var(--on)}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer p{color:var(--on2);font-size:16px}
 .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--on2);margin-top:64px;padding-top:22px;border-top:1px solid rgb(238 245 233/.14)}
+
+/* ===== orientation helpers ===== */
+.menubtn{display:none;align-items:center;gap:10px;margin-left:auto;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);font:700 15px var(--sans);cursor:pointer}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.prog i{display:block;height:100%;background:var(--leaf);transform-origin:0 50%;transform:scaleX(0)}
+.sheet{position:fixed;inset:0;z-index:30;background:rgb(16 39 31/.45);display:flex;align-items:flex-start;justify-content:flex-end}
+.sheetin{background:var(--paper);width:min(420px,100%);max-height:100%;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));border-radius:0 0 0 28px;box-shadow:var(--shadow)}
+.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sheethead b{font:800 22px var(--display)}
+.sheethead button{width:44px;height:44px;border-radius:50%;border:0;background:var(--mist);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+#sheetList{list-style:none;margin:0 0 20px;padding:0}
+#sheetList a{display:flex;align-items:center;gap:14px;padding:13px 6px;text-decoration:none;font:700 19px var(--display);border-bottom:1px solid var(--rule)}
+#sheetList span{width:30px;height:30px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-size:14px;flex:none}
+#sheetList a[aria-current]{color:var(--leafd)}#sheetList a[aria-current] span{background:var(--sun);color:#17352b}
+html.locked{overflow:hidden}
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;gap:10px;align-items:center;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--rule)}
+.bbar .btn{flex:1;min-height:50px}
+.bbar button{width:50px;height:50px;flex:none;border-radius:50%;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.more{display:none;margin:22px auto 0;min-height:50px;padding:12px 24px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 16px var(--sans);cursor:pointer}
+.snapnav{display:none}
+.ptog{all:unset;cursor:default}
+@media(max-width:760px){
+ .band{padding-block:56px}
+ nav{display:none}.menubtn{display:inline-flex}.hbar{flex-wrap:nowrap}
+ .bbar:not([hidden]){display:flex}
+ body{padding-bottom:76px}
+ .lede{font-size:18px}
+ h2{font-size:clamp(32px,9vw,40px)}
+ .head{margin-bottom:32px;gap:16px}
+ .hero{padding-top:28px;padding-bottom:96px}
+ .hero h1{font-size:clamp(42px,12vw,52px);margin-bottom:18px}
+ .hero .row{margin-top:24px}
+ .stage{width:min(320px,92%)}
+ .m3,.m4{display:none}.m1{left:-8%;top:8%}.m2{right:-8%;top:40%}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+ .facts li,.facts li:nth-child(2n){border:0;margin:0;padding:0;font-size:14.5px}
+ .facts b{font-size:17px}
+ .statement{font-size:26px}
+ .quote{padding:24px;border-radius:28px;gap:14px;margin-bottom:36px}.quote p{font-size:21px}.quote svg{width:56px}
+ .convo .crow.extra{display:none}.convo.all .crow.extra{display:grid}
+ .more{display:flex;align-items:center;justify-content:center}
+ .touch{margin-top:40px}
+ .appgrid{margin-top:48px;gap:24px}.phone{width:min(240px,70%)}.pstage .disc{width:min(320px,90%)}
+ .snap{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin-inline:calc(-1*max(6vw,20px));padding-inline:max(6vw,20px);scroll-padding-inline:max(6vw,20px);scrollbar-width:none;overscroll-behavior-x:contain}
+ .snap::-webkit-scrollbar{display:none}
+ .snap>li{flex:0 0 84%;scroll-snap-align:start}
+ .line.snap>li{flex:0 0 150px}
+ .line li.on{transform:none}
+ .snapnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+ .snapnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+ .snapnav button:disabled{opacity:.35;cursor:default}
+ .snapnav span{font:700 15px var(--display);min-width:4em;text-align:center;font-variant-numeric:tabular-nums}
+ .areas svg{width:72px;height:72px}
+ .plist li{padding:4px 0;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+ .plist svg{width:36px;height:36px;margin-top:10px}
+ .ptog{all:unset;display:flex;justify-content:space-between;gap:12px;width:100%;padding:14px 0;cursor:pointer;font:inherit}
+ .ptog::after{content:"";flex:none;width:12px;height:12px;margin-top:6px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .25s}
+ .plist li.open .ptog::after{transform:rotate(225deg);margin-top:10px}
+ .ptog:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+ .plist p{display:none;padding-bottom:14px}.plist li.open p{display:block}
+ .prin .big{display:none}
+ .house svg{max-width:260px;margin:0 auto}
+ .pstage{display:none}
+ .appgrid h2{font-size:28px!important}
+ .fgrid>div:nth-child(2){display:none}
+ .scene svg{max-height:220px;object-fit:cover}
+ .settle .scene{border-radius:24px}
+ .rooms div{padding:12px 0}
+ .daybox{border-radius:28px;padding:18px 16px 22px}
+ .nowline{font-size:17px;margin:0 0 18px}
+ .tabs button{padding:8px 14px 8px 8px;font-size:14.5px}
+ .settle{margin-top:24px;gap:20px}
+ .cal{margin-top:16px}
+ .team{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .team svg{border-radius:90px 90px 16px 16px}
+ .team h3{font-size:14px;margin-top:10px}
+ .team p{font-size:12.5px;line-height:1.35}
+ #faq details.extra{display:none}#faq.all details.extra,#faq.qon details.extra{display:block}
+ #faq.qon~#faqMore{display:none}
+ summary{font-size:17px;padding:18px 0}
+ .after{margin-top:24px;gap:16px}
+ .wiz{border-radius:24px}
+ .fgrid{gap:28px}
+}
 </style>
 
 <header>
@@ -343,8 +427,18 @@ footer p{color:var(--on2);font-size:16px}
       <a href="#gyik">Kérdések</a>
       <a href="#elojelentkezes" class="cta">Előjelentkezés</a>
     </nav>
+    <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet"><span id="secName">Tartalom</span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 </header>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheetin" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheethead"><b id="sheetTitle">Tartalom</b><button type="button" id="sheetClose" aria-label="Tartalomjegyzék bezárása"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+    <ol id="sheetList"></ol>
+    <a class="btn p" href="#elojelentkezes" style="width:100%">Előjelentkezem</a>
+  </div>
+</div>
+<div class="bbar" id="bbar" hidden><a class="btn p" href="#elojelentkezes">Előjelentkezés</a><button type="button" id="toTop" aria-label="Vissza az oldal tetejére"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5 10l5-5 5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 
 <main id="home" style="position:relative">
   <svg class="vine" id="vine" aria-hidden="true"></svg>
@@ -434,6 +528,7 @@ footer p{color:var(--on2);font-size:16px}
         <p class="lede">A szülő és a kisgyermeknevelő közötti bizalom a jó bölcsődei élet alapja. Reggel átadjuk egymásnak, amit a gyermekről tudni kell, napközben üzenünk, délután pedig elmondjuk, hogyan telt a nap. Így otthon és a bölcsődében ugyanarra figyelünk.</p>
       </div>
       <div class="convo" id="convo"></div>
+      <button type="button" class="more" id="convoMore" aria-controls="convo" aria-expanded="false">Mutasd az egész napot</button>
       <ul class="touch" id="touch"></ul>
       <div class="appgrid">
         <div>
@@ -553,6 +648,7 @@ footer p{color:var(--on2);font-size:16px}
         <label for="q">Keresés a kérdések között</label>
         <div class="search"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="például díj, alvás, kapcsolattartás" autocomplete="off"></div>
         <div id="faq"></div>
+        <button type="button" class="more" id="faqMore" aria-controls="faq" aria-expanded="false">Az összes kérdés</button>
         <p id="noFaq" class="soft" hidden style="margin-top:18px">Erre még nincs válasz a listában. Írja meg nekünk az előjelentkezésben.</p>
       </div>
     </div>
@@ -655,6 +751,8 @@ $('convo').innerHTML=day1.map(r=>{
   const l=[],rr=[];seq.forEach(([s,x])=>{const h=x.replace('--i:0','--i:'+(n++));(s==='p'?l:rr).push(h)});
   return `<div class="crow"><div class="cl">${l.join('')}</div>${mid}<div class="cr">${rr.join('')}</div></div>`;
 }).join('');
+[...$('convo').children].forEach((r,i)=>{if(i>=2)r.classList.add('extra')});
+$('convoMore').addEventListener('click',()=>{const o=!$('convo').classList.contains('all');$('convo').classList.toggle('all',o);$('convoMore').setAttribute('aria-expanded',o);$('convoMore').textContent=o?'Kevesebb mutatása':'Mutasd az egész napot'});
 whenSeen($('convo'),'play',.15);
 
 const tIc={
@@ -685,7 +783,9 @@ $('areas').innerHTML=areas.map(([k,h,t,l])=>`<li>${ic[k]}<h3>${h}</h3><p>${t}</p
 /* principles */
 const leafIc=c=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="rgb(238 245 233/.08)"/><path d="M11 33C11 20 19 12 33 10c0 14-8 23-22 23z" fill="${c}"/><path d="M13 31L28 16" stroke="#17352b" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>`;
 const prin=[["Saját kisgyermeknevelő-rendszer","Minden kisgyermeknek van egy saját kisgyermeknevelője, aki beszoktatja, gondozza, nyomon követi a fejlődését, és elsősorban ő tartja a kapcsolatot a családdal."],["A nevelés és a gondozás egysége","Az étkezés, a pelenkázás, az öltözködés a nap legszemélyesebb helyzetei. Ilyenkor a kisgyermeknevelő teljes figyelmével az adott gyermek felé fordul."],["A játék elsődlegessége","A kisgyermek legfőbb tevékenysége a játék. Biztonságos, gazdag környezetet biztosítunk, amelyben szabadon választhat játékot és társat."],["Fejlődési napló","A kisgyermeknevelő rendszeresen dokumentálja a gyermek fejlődését, és ezt egyéni beszélgetéseken személyesen is megosztja a szülőkkel."],["A család elsődlegessége","A szülővel történő fokozatos beszoktatás, a napi információcsere és a rendszeres egyéni beszélgetések révén a családdal együttműködve neveljük a gyermeket."]];
-$('plist').innerHTML=prin.map(([h,t],i)=>`<li>${leafIc([LL,S,B,K,LL][i])}<div><h3>${h}</h3><p>${t}</p></div></li>`).join('');
+$('plist').innerHTML=prin.map(([h,t],i)=>`<li>${leafIc([LL,S,B,K,LL][i])}<div><h3><button type="button" class="ptog" aria-expanded="false" aria-controls="pr${i}">${h}</button></h3><p id="pr${i}">${t}</p></div></li>`).join('');
+const ptf=()=>{for(const b of $('plist').querySelectorAll('.ptog')){if(matchMedia('(max-width:760px)').matches)b.removeAttribute('tabindex');else b.tabIndex=-1}};ptf();matchMedia('(max-width:760px)').addEventListener('change',ptf);
+$('plist').addEventListener('click',e=>{const b=e.target.closest('.ptog');if(!b)return;const li=b.closest('li'),o=!li.classList.contains('open');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
 $('prinArt').innerHTML=`<svg class="big" viewBox="0 0 380 300" aria-hidden="true"><circle cx="190" cy="170" r="130" fill="rgb(238 245 233/.06)"/><path d="M190 260 C186 220 206 196 196 160 C186 124 168 112 180 76" fill="none" stroke="${L}" stroke-width="8" stroke-linecap="round"/><path d="M194 200c8-26 38-40 74-34-12 28-42 40-74 34z" fill="${LL}"/><path d="M188 150c-8-24-36-36-70-30 12 24 40 36 70 30z" fill="${L}"/><path d="M182 96c6-20 30-30 58-24-10 22-34 30-58 24z" fill="${LL}"/><circle cx="180" cy="66" r="16" fill="${S}"/>${[0,72,144,216,288].map(a=>`<circle cx="${180+Math.cos(a*Math.PI/180)*20}" cy="${66+Math.sin(a*Math.PI/180)*20}" r="11" fill="${B}"/>`).join('')}<circle cx="180" cy="66" r="9" fill="${S}"/><path d="M110 272c0-24 24-36 46-26 13 6 28 5 41-5 24-17 49 4 43 28-6 26-34 37-60 35-36-3-70-8-70-32z" fill="${B}"/></svg>`;
 
 /* house */
@@ -724,7 +824,7 @@ function tick(){
   const hh=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
   $('nowline').textContent=cur>=0?`Most ${hh} van: ${day[cur][2].toLowerCase()} a Babszemben.`:`Most ${hh} van, a bölcsőde zárva tartana. Holnap 7:00-kor várjuk a kicsiket.`;
 }
-tick();setInterval(tick,60000);
+tick();setInterval(()=>{tick();if(typeof centreNow==='function')centreNow()},60000);
 
 /* settling-in: parent steps back, educator steps in */
 const fig=(x,y,s,top,hair,cls)=>`<g class="${cls||''}" transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-74" width="44" height="74" rx="22" fill="${top}"/><circle cx="0" cy="-92" r="20" fill="${SK}"/><path d="M-20-95a20 20 0 0 1 40 0c-10-8-30-8-40 0z" fill="${hair}"/></g>`;
@@ -766,8 +866,10 @@ $('team').innerHTML=[["#e2eedb",2,"Kisgyermeknevelő","Napsugár csoport, bemuta
 
 /* faq */
 const faq=[["Hogyan tartják a kapcsolatot a szülőkkel?","Minden nap személyesen: reggel átvesszük, amit a gyermekről tudni kell, délután elmondjuk, hogyan telt a nap. Napközben a szülői appban láthatja az étkezést, az alvást és a hangulatot, és bármikor üzenhet a kisgyermeknevelőnek. A fejlődési napló alapján rendszeres egyéni beszélgetéseket is tartunk."],["Mennyibe kerül?","A gondozási díj a jogszabályi kereteken belül marad. A pontos összeget kérésre elküldjük, és a nyílt napon is ismertetjük. A felvétel semmilyen külön szolgáltatás igénybevételéhez nincs kötve."],["Hogyan követik nyomon a gyermek fejlődését?","Minden kisgyermekről a saját kisgyermeknevelője fejlődési naplót vezet. Tapasztalatainkat a szülőkkel rendszeres egyéni beszélgetéseken osztjuk meg, és közösen tervezzük, mire figyeljünk a következő időszakban."],["Miben más, mint egy nagyobb bölcsőde?","A csoportlétszám kisebb, és a kisgyermeket nap mint nap ugyanaz a kisgyermeknevelő gondozza. A környezet családiasabb, a napirend nyugodtabb, és több idő jut az egyéni igényekre."],["Hány éves kortól fogadják a gyermekeket?","A felvételi korhatárt hamarosan közöljük. Ha fiatalabb gyermekre gondol, kérjük, jelezze az előjelentkezésben, és egyeztetünk."],["Kik a kisgyermeknevelők?","Szakképzett kisgyermeknevelők és segítők. Csapatunkban több évtizedes szakmai tapasztalat és fiatalos lendület találkozik. A nyílt napon mindenkit személyesen megismerhet, bemutatkozásuk hamarosan itt is olvasható lesz."],["Mi történik, ha a kisgyermeknevelő beteg?","Állandó helyettesünk rendszeresen jelen van mindkét csoportban, így a kisgyermekek őt is jól ismerik."],["Mi történik, ha a gyermek megbetegszik?","A betegségre vonatkozó szabályokat a házirend tartalmazza, amelyet a felvétel előtt átadunk. Lázas vagy fertőző betegség gyanújakor értesítjük a szülőt, és kérjük, hogy mielőbb vigye haza gyermekét."],["Hogyan étkeznek a gyermekek?","Napi négyszeri, az életkornak megfelelő étkezést biztosítunk: reggelit, tízórait, ebédet és uzsonnát. Az ételallergiát és a különleges étrendet előre egyeztetjük."],["Hogyan alszanak?","Ebéd után mindenki a saját ágyában pihen, ha szeretné, az otthonról hozott átmeneti tárgyával. Az otthoni elalvási szokásokat a beszoktatás előtt megbeszéljük."],["Hogyan működik a szülői app?","Napközben láthatja, hogyan étkezett, aludt és milyen hangulatban van gyermeke, és üzenhet a kisgyermeknevelőnek. Az adatokat csak Ön és gyermeke kisgyermeknevelői látják. Fotó csak az Ön hozzájárulásával kerülhet fel."],["Csak győri gyermekeket fogadnak?","Nem, a környező településekről is szeretettel várjuk a családokat."],["Hogyan foglalhatok férőhelyet?","Az előjelentkezést követően meghívjuk a nyílt napra. A férőhely a szerződés aláírásával válik biztossá, a helyeket a jelentkezések sorrendjében töltjük fel."]];
-$('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
-$('q').addEventListener('input',e=>{const t=e.target.value.trim().toLowerCase();let n=0;for(const d of $('faq').children){const hit=!t||d.textContent.toLowerCase().includes(t);d.hidden=!hit;if(hit)n++}$('noFaq').hidden=n>0});
+$('faq').innerHTML=faq.map(([q,a],i)=>`<details${i>=5?' class="extra"':''}><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
+$('faqMore').textContent=`Az összes kérdés (${faq.length})`;
+$('faqMore').addEventListener('click',()=>{const o=!$('faq').classList.contains('all');$('faq').classList.toggle('all',o);$('faqMore').setAttribute('aria-expanded',o);$('faqMore').textContent=o?'Kevesebb kérdés':`Az összes kérdés (${faq.length})`});
+$('q').addEventListener('input',e=>{const t=e.target.value.trim().toLowerCase();let n=0;for(const d of $('faq').children){const hit=!t||d.textContent.toLowerCase().includes(t);d.hidden=!hit;if(hit)n++}$('noFaq').hidden=n>0;$('faq').classList.toggle('qon',!!t)});
 
 const from=["Győr, Belváros, Újváros, Sziget","Győr, Nádorváros, Marcalváros, Adyváros","Győr, Révfalu, Pinnyéd, Bácsa","Győr, Szabadhegy, Kismegyer","Győr, Ménfőcsanak, Gyirmót","Győr, Győrszentiván, Gyárváros","Győrújbarát, Nyúl, Écs","Töltéstava, Pér, Győrszemere","Abda, Börcs, Ikrény, Öttevény","Győrzámoly, Vámosszabadi, Kunsziget","Más település"];
 const how=["Facebook vagy Instagram","Ismerős ajánlotta","Védőnő vagy gyermekorvos","Google","Szórólap, plakát","Máshonnan"];
@@ -790,6 +892,53 @@ f.addEventListener('submit',e=>{
   const p=document.createElement('p');p.className='soft';p.style.marginTop='12px';p.textContent='Ez az oldal még előzetes változat, ezért az adatait nem rögzítettük. Az előjelentkezés hamarosan élesben is elindul.';
   f.append(h,p);
 });
+
+
+/* ===== mobile: swipeable rows, section menu, progress, bottom bar ===== */
+const mq=matchMedia('(max-width:760px)');
+function makeSnap(list,label){
+  if(!list||list.dataset.snap)return;list.dataset.snap=1;list.classList.add('snap');list.setAttribute('aria-label',label);const tf=()=>{if(mq.matches)list.tabIndex=0;else list.removeAttribute('tabindex')};tf();mq.addEventListener('change',tf);
+  const nav=document.createElement('div');nav.className='snapnav';
+  nav.innerHTML=`<button type="button" aria-label="Előző"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span aria-live="polite"></span><button type="button" aria-label="Következő"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  list.after(nav);
+  const [prev,cnt,next]=nav.children,items=()=>[...list.children];
+  const idx=()=>{const w=items()[0].getBoundingClientRect().width+14;return Math.round(list.scrollLeft/w)};
+  const upd=()=>{const i=Math.min(idx(),items().length-1);cnt.textContent=`${i+1} / ${items().length}`;prev.disabled=i<=0;next.disabled=list.scrollLeft+list.clientWidth>=list.scrollWidth-4};
+  const go=d=>{const t=items()[Math.max(0,Math.min(items().length-1,idx()+d))];list.scrollTo({left:t.offsetLeft-list.firstElementChild.offsetLeft,behavior:reduce?'auto':'smooth'})};
+  prev.onclick=()=>go(-1);next.onclick=()=>go(1);
+  list.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  list.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  upd();addEventListener('resize',upd);
+}
+makeSnap($('areas'),'Fejlődési területek, vízszintesen lapozható');
+makeSnap($('touch'),'Kapcsolattartási formák, vízszintesen lapozható');
+makeSnap($('line'),'Napirend, vízszintesen lapozható');
+/* keep the current activity in view on the day strip */
+const centreNow=()=>{if(!mq.matches)return;const on=$('line').querySelector('.on');if(on)$('line').scrollLeft=on.offsetLeft-$('line').firstElementChild.offsetLeft};centreNow();
+
+const secs=[['kapcsolattartas','Kommunikáció'],['fejlodes','Fejlődés'],['elveink','Elveink'],['hazunk','A ház'],['nap','Egy nap'],['beszoktatas','Beszoktatás'],['nevelok','A csapat'],['gyik','Kérdések'],['elojelentkezes','Előjelentkezés']];
+$('sheetList').innerHTML=secs.map(([id,l],i)=>`<li><a href="#${id}" data-id="${id}"><span>${i+1}</span>${l}</a></li>`).join('');
+const sheet=$('sheet'),menuBtn=$('menuBtn');
+function openSheet(o){sheet.hidden=!o;menuBtn.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('locked',o);if(o)$('sheetClose').focus();else menuBtn.focus()}
+menuBtn.onclick=()=>openSheet(true);$('sheetClose').onclick=()=>openSheet(false);
+sheet.addEventListener('click',e=>{if(e.target===sheet)openSheet(false);if(e.target.closest('a')){sheet.hidden=true;menuBtn.setAttribute('aria-expanded',false);document.documentElement.classList.remove('locked')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)openSheet(false)});
+const secEls=secs.map(([id])=>document.getElementById(id));
+function markCurrent(){
+  if(!sheet.hidden)return;
+  let cur='';for(const el of secEls){if(el.getBoundingClientRect().top<=innerHeight*.45)cur=el.id}
+  const f=secs.find(x=>x[0]===cur);$('secName').textContent=f?f[1]:'Tartalom';
+  for(const a of $('sheetList').querySelectorAll('a'))a.toggleAttribute('aria-current',a.dataset.id===cur);
+}
+const heroEl=document.querySelector('.hero'),bbar=$('bbar');let formSeen=false;
+new IntersectionObserver(es=>{formSeen=es[0].isIntersecting;place()}).observe($('elojelentkezes'));
+function place(){
+  const max=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  markCurrent();
+  bbar.hidden=!(scrollY>heroEl.offsetHeight*.8&&!formSeen);
+}
+addEventListener('scroll',()=>requestAnimationFrame(place),{passive:true});place();
+$('toTop').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
 /* the vine */
 const home=$('home'),vine=$('vine');
