@@ -27,7 +27,7 @@ def load(name):
     for p in f.parts:
         for k,v in p.channels.items():P[k.replace('ViewLayer.','')]=v.pixels
     return P,json.load(open(D+name+'.json'))
-def paint(name,seed=1,transparent=False,night=False,out=None,final=.5,ref=None,div=2000,S=None):
+def paint(name,seed=1,transparent=False,night=False,out=None,final=.5,ref=None,div=2000,S=None,lines=None,only_lines=False):
     rng=np.random.default_rng(seed);P,J=load(name);mt=J['mt']
     oid=np.rint(P['Object Index.X']).astype(np.int32);mid=np.rint(P['Material Index.X']).astype(np.int32);mid[oid==0]=0;z=P['Depth.Z'].copy();z[z>1e4]=1e4
     rgb=np.stack([P['Combined.'+c] for c in 'RGB'],-1);A=P['Combined.A'];R=np.array(J['right'],np.float32);U=np.array(J['up'],np.float32)
@@ -239,6 +239,10 @@ def paint(name,seed=1,transparent=False,night=False,out=None,final=.5,ref=None,d
     # paper tooth over everything
     if transparent:
         ia=cv2.GaussianBlur(inside.astype(np.float32),(0,0),.8);la=np.maximum(line.astype(np.float32)/255*(.62+.38*grain)*.95,soft.astype(np.float32)/255*grain*.6)
+        if lines:
+            hk=ss(.55,1.4,pen2-1.2+1.3*np.clip(.85-tw,0,1))*inside*.28;L_=np.maximum(la,hk)*.92
+            q=cv2.resize(L_.astype(np.float32),(round(w*final),round(h*final)),interpolation=cv2.INTER_AREA);z_=np.zeros(q.shape+(4,),np.uint8);z_[...,:3]=(56,66,84);z_[...,3]=(q*255).astype(np.uint8);cv2.imwrite(lines,z_)
+            if only_lines:return
         sa=np.clip(np.where(oid==0,A,0),0,1);sa=cv2.GaussianBlur(sa.astype(np.float32),(0,0),px(5));m=ss(.10,.5,sa+.03*n2);ex=np.minimum.reduce([xx,yy,w-1-xx,h-1-yy])/(.05*w)
         k2=lic(np.full((h,w),.94,np.float32),np.full((h,w),-.34,np.float32),cv2.GaussianBlur(rng.standard_normal((h,w)).astype(np.float32),(0,0),px(1.7)),int(px(40)))+.4*pap
         sh_=m*(.13+.34*ss(.1,1.1,k2))*np.clip(ex,0,1)

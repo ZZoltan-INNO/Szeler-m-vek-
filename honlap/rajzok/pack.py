@@ -25,5 +25,21 @@ H=y+rowh;A=np.zeros((H,W,4),np.uint8);J={}
 for n,(ax,ay) in pos.items():
     im,X,Y,f=S[n];h,w=im.shape[:2];A[ay:ay+h,ax:ax+w]=im;J[n]=[ax,ay,w,h,round(X,1),round(Y,1),round(w/f,1),round(h/f,1)]
 Image.fromarray(A[...,[2,1,0,3]],'RGBA').save(K+'figurak.webp',quality=88,method=6,exact=False)
+def pack(S,W):
+    x=y=rowh=0;pos={}
+    for n in sorted(S,key=lambda n:-S[n][0].shape[0]):
+        h,w=S[n][0].shape[:2]
+        if x+w>W:x=0;y+=rowh+4;rowh=0
+        pos[n]=(x,y);x+=w+4;rowh=max(rowh,h)
+    A=np.zeros((y+rowh,W,4),np.uint8);J={}
+    for n,(ax,ay) in pos.items():
+        im,X,Y,f=S[n];h,w=im.shape[:2];A[ay:ay+h,ax:ax+w]=im;J[n]=[ax,ay,w,h,round(X,1),round(Y,1),round(w/f,1),round(h/f,1)]
+    return A,J
+S={}
+for n in ORDER:
+    o=cv2.imread('cut/'+n+'_l.png',-1)
+    if o is None:continue
+    b=B[n];w,h=b[2]-b[0],b[3]-b[1];o=cv2.resize(o,(w,h),interpolation=cv2.INTER_AREA);o[...,:3]=(56,66,84);add(n,o,b[0],b[1],w,h)
+A2,J2=pack(S,1600);Image.fromarray(A2[...,[2,1,0,3]],'RGBA').save(K+'vazlat.webp',quality=70,method=6);print('vazlat',A2.shape)
 P={k:([[round(c) for c in v] for v in p] if k=='ut' else [round(p[0],1),round(p[1],1)]) for k,p in M['piv'].items() if not k.endswith('_eye')}
-json.dump(dict(s=J,p=P),open('sprites.json','w'),separators=(',',':'));import os;print(A.shape,os.path.getsize(K+'figurak.webp')//1024,os.path.getsize(K+'kert.webp')//1024,os.path.getsize('sprites.json'))
+json.dump(dict(s=J,l=J2,p=P),open('sprites.json','w'),separators=(',',':'));import os;print(A.shape,os.path.getsize(K+'figurak.webp')//1024,os.path.getsize(K+'kert.webp')//1024,os.path.getsize('sprites.json'))
