@@ -100,6 +100,15 @@ A felhasználó kérése: látványosabb, modern és minőségi, de gyerekközpo
 - **Minőségi alap:** sötét mód, látható billentyűzetfókusz, nyílbillentyűs fülek, csökkentett mozgás tiszteletben tartása; telefonon, tableten, asztali gépen ellenőrizve.
 - A szülői app prototípusa (`app.html`) még a korábbi színeket használja; az app saját sessionben készül.
 
+### Bővítés: kommunikáció és látványosabb oldal (2026-12-22)
+
+- **Nyitókép:** teljes szélességű égbolt–domb háttér (rétegzett zöld dombok, fák), a kicsírázó bab körül négy lebegő szülő–nevelő üzenetkártya, amelyek a csírázás után sorban felbukkannak.
+- **Mozgó értéksáv** az erdőzöld sávban (egérrel megáll, csökkentett mozgásnál áll).
+- **Új kommunikációs szakasz:** idézetkártya, egy napot végigkövető beszélgetés (szülő és kisgyermeknevelő két oldalon, középen időpont és csatorna: személyesen / appban), amely láthatóvá váláskor üzenetenként jelenik meg; négy kapcsolattartási forma; szülői app.
+- **Fejlődési területek:** színes csempék (rózsa, ég, nap, borsó árnyalatok) nagy ikonokkal.
+- **Napirend:** napív, a nap az aktuális időpontnak megfelelő helyen; zárva tartáskor hold.
+- **Beszoktatás:** illusztráció, amelyben lépésenként a szülő távolodik, a kisgyermeknevelő belép.
+
 ## Névötletek
 
 Szempontok: rövid, kimondható, könnyen megjegyezhető; nem gyerekes; nem ütközik a győri és környékbeli bölcsődék nevével; jól hangzik „…Családi Bölcsőde” formában; elérhető domain legyen.

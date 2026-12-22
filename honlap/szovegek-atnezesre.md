@@ -5,22 +5,125 @@ Minden sor egy szövegrészlet a honlapról, a megjelenés sorrendjében. Kérj�
 # Főoldal
 
 ## Ahol a kicsik nagyot fejlődnek.
-- [ ] Családi bölcsőde Győrben · nyitás 2027 tavaszán
+- [ ] Családi bölcsőde Győrben, nyitás 2027 tavaszán
 - [ ] Ahol a kicsik nagyot fejlődnek.
-- [ ] Legfeljebb nyolcfős csoportok, állandó kisgyermeknevelők és egy kertes családi ház, ahol minden kisgyermekre jut idő és figyelem. Támogatjuk mozgásfejlődését, beszédét és érzelmi biztonságát, hogy magabiztosan lépjen tovább az óvodába.
+- [ ] Legfeljebb nyolcfős csoportok, állandó kisgyermeknevelők és egy kertes családi ház. Figyelünk minden kisgyermekre, és Ön minden nap pontosan tudja, hogyan telt a gyermeke napja.
 - [ ] Előjelentkezem
-- [ ] Fejlődés a Babszemben
+- [ ] Hogyan tartjuk a kapcsolatot?
+- [ ] KN
+- [ ] Kisgyermeknevelő, 8:05
+- [ ] Lili vidáman megérkezett, egyből a kockákhoz ment.
+- [ ] A
+- [ ] Anya, 10:12
+- [ ] Ma a nagymama megy érte 15:30-kor.
+- [ ] KN
+- [ ] Kisgyermeknevelő, 10:14
+- [ ] Rendben, átadjuk neki. Most a kertben homokoznak.
+- [ ] KN
+- [ ] Kisgyermeknevelő, 12:10
+- [ ] Ma először evett egyedül kanállal!
 
-## Bizalmi sáv
-- [ ] A bölcsődei nevelés-gondozás országos alapprogramja szerint
-- [ ] Több évtizedes szakmai tapasztalat
-- [ ] Legfeljebb 8 gyermek csoportonként
-- [ ] Fejlődési napló minden gyermeknek
+## Mozgó értéksáv
+- [ ] Kis csoport
+- [ ] Saját kisgyermeknevelő
+- [ ] Napi kapcsolattartás
+- [ ] Fejlődési napló
+- [ ] Kertes családi ház
+- [ ] Nyugodt tempó
+- [ ] Szülői app
+- [ ] Szakképzett csapat
+- [ ] Kis csoport
+- [ ] Saját kisgyermeknevelő
+- [ ] Napi kapcsolattartás
+- [ ] Fejlődési napló
+- [ ] Kertes családi ház
+- [ ] Nyugodt tempó
+- [ ] Szülői app
+- [ ] Szakképzett csapat
 
-## Bevezető
-- [ ] Az első három év a legmeghatározóbb időszak a kisgyermek fejlődésében. Ebben szeretnénk mellette lenni.
+## Bevezető szakasz
+- [ ] Országos alapprogram
+- [ ] A bölcsődei nevelés-gondozás országos alapprogramja szerint dolgozunk.
+- [ ] Több évtizedes tapasztalat
+- [ ] Tapasztalt és fiatal kisgyermeknevelők egy csapatban.
+- [ ] Legfeljebb 8 gyermek
+- [ ] Csoportonként, kisgyermeknevelővel és segítővel.
+- [ ] Fejlődési napló
+- [ ] Minden gyermekről, rendszeres szülői beszélgetéssel.
+
+## Bevezető szakasz
+- [ ] Az első három év a legmeghatározóbb időszak a kisgyermek fejlődésében. Ebben szeretnénk mellette lenni, Önnel együtt.
 - [ ] A Babszem két kis csoportból álló családi bölcsőde Győrben. Minden kisgyermeknek saját kisgyermeknevelője van, aki beszoktatja, reggelente fogadja, napközben gondozza és neveli, és figyelemmel kíséri a fejlődését.
-- [ ] A kis létszámnak köszönhetően a fejlődés apró lépéseit is észrevesszük: az első önálló kanalazást, egy új szót, az első közös játékot egy társsal. Ezeket rendszeresen megosztjuk a szülőkkel.
+- [ ] A kis létszámnak köszönhetően a fejlődés apró lépéseit is észrevesszük: az első önálló kanalazást, egy új szót, az első közös játékot egy társsal. Ezeket mindig megosztjuk a szülőkkel.
+
+## Ön mindig tudja, mi történik a gyermekével
+- [ ] A kisgyermek még nem tudja elmondani, mi történt vele napközben. Ezért mi mondjuk el.
+- [ ] Ön mindig tudja, mi történik a gyermekével
+- [ ] A szülő és a kisgyermeknevelő közötti bizalom a jó bölcsődei élet alapja. Reggel átadjuk egymásnak, amit a gyermekről tudni kell, napközben üzenünk, délután pedig elmondjuk, hogyan telt a nap. Így otthon és a bölcsődében ugyanarra figyelünk.
+- [ ] Szülő
+- [ ] Az éjjel kétszer felébredt, lehet, hogy ma fáradtabb lesz.
+- [ ] 7:45
+- [ ] Reggeli átadás
+- [ ] személyesen
+- [ ] Kisgyermeknevelő
+- [ ] Köszönjük, hogy szólt. Figyelünk rá, és ha kell, korábban pihenhet.
+- [ ] 10:15
+- [ ] Napközben
+- [ ] appban
+- [ ] Kisgyermeknevelő
+- [ ] Jókedvűen homokozik a kertben, egy várat épít a társaival.
+- [ ] Szülő
+- [ ] Ma a nagymama megy érte 15:30-kor.
+- [ ] 12:40
+- [ ] Napközben
+- [ ] appban
+- [ ] Kisgyermeknevelő
+- [ ] Rendben, átadjuk neki. Lili most alszik, gyorsan elaludt.
+- [ ] Szülő
+- [ ] Ez nagyszerű! Otthon is gyakoroljuk.
+- [ ] 16:00
+- [ ] Délutáni átadás
+- [ ] személyesen
+- [ ] Kisgyermeknevelő
+- [ ] Ma először evett egyedül kanállal, nagyon büszke volt magára.
+- [ ] Szülő
+- [ ] Mire figyeljünk otthon a következő hónapokban?
+- [ ] Félévente
+- [ ] Fejlődési beszélgetés
+- [ ] személyesen
+- [ ] Kisgyermeknevelő
+- [ ] A fejlődési napló alapján együtt átnézzük, mit tapasztalunk, és közösen tervezünk.
+- [ ] Reggeli átadás
+- [ ] Személyesen elmondja, hogyan aludt, evett, mire figyeljünk aznap.
+- [ ] Napközben az appban
+- [ ] Étkezés, alvás, hangulat a nap folyamán, és bármikor üzenhet.
+- [ ] Délutáni átadás
+- [ ] Elmondjuk, hogyan telt a nap, mi volt az aznapi kis siker.
+- [ ] Egyéni beszélgetések
+- [ ] Rendszeresen, a fejlődési napló alapján, nyugodt körülmények között.
+- [ ] A szülői app: a nap a zsebében
+- [ ] Napközben láthatja, hogyan étkezett, mennyit aludt és milyen hangulatban van gyermeke, és bármikor üzenhet a kisgyermeknevelőnek. A személyes, napi beszélgetést nem pótolja, hanem kiegészíti.
+- [ ] Étkezés, alvás és hangulat a nap folyamán
+- [ ] Üzenet a kisgyermeknevelőnek, hiányzás bejelentése
+- [ ] Csak Ön és gyermeke kisgyermeknevelői látják
+- [ ] L
+- [ ] Lili napja
+- [ ] Ma, Napsugár csoport
+- [ ] Vidám
+- [ ] hangulat
+- [ ] 1 ó 50 p
+- [ ] alvás
+- [ ] 3/4
+- [ ] étkezés
+- [ ] 8:05 Megérkezett
+- [ ] Vidáman köszönt, egyből a kockákhoz ment.
+- [ ] 9:40 Kert
+- [ ] Homokvárat épített Zoéval.
+- [ ] 11:20 Ebéd
+- [ ] Először evett egyedül kanállal.
+- [ ] 12:10 Alvás
+- [ ] Gyorsan elaludt a plüssnyuszival.
+- [ ] A beszélgetés és az app képernyője szemléltető minta, a nevek kitaláltak.
 
 ## Hat terület, amire minden nap figyelünk
 - [ ] Hat terület, amire minden nap figyelünk
@@ -52,39 +155,17 @@ Minden sor egy szövegrészlet a honlapról, a megjelenés sorrendjében. Kérj�
 
 ## Amire a szakmai munkánk épül
 - [ ] Amire a szakmai munkánk épül
-- [ ] Munkánk A bölcsődei nevelés-gondozás országos alapprogramjára és a magyar bölcsődei gyakorlat évtizedek alatt kiforrott elveire épül.
-- [ ] 1
+- [ ] Munkánk a bölcsődei nevelés-gondozás országos alapprogramjára és a magyar bölcsődei gyakorlat évtizedek alatt kiforrott elveire épül.
 - [ ] Saját kisgyermeknevelő-rendszer
 - [ ] Minden kisgyermeknek van egy saját kisgyermeknevelője, aki beszoktatja, gondozza, nyomon követi a fejlődését, és elsősorban ő tartja a kapcsolatot a családdal.
-- [ ] 2
 - [ ] A nevelés és a gondozás egysége
 - [ ] Az étkezés, a pelenkázás, az öltözködés a nap legszemélyesebb helyzetei. Ilyenkor a kisgyermeknevelő teljes figyelmével az adott gyermek felé fordul.
-- [ ] 3
 - [ ] A játék elsődlegessége
 - [ ] A kisgyermek legfőbb tevékenysége a játék. Biztonságos, gazdag környezetet biztosítunk, amelyben szabadon választhat játékot és társat.
-- [ ] 4
 - [ ] Fejlődési napló
 - [ ] A kisgyermeknevelő rendszeresen dokumentálja a gyermek fejlődését, és ezt egyéni beszélgetéseken személyesen is megosztja a szülőkkel.
-- [ ] 5
 - [ ] A család elsődlegessége
 - [ ] A szülővel történő fokozatos beszoktatás, a napi információcsere és a rendszeres egyéni beszélgetések révén a családdal együttműködve neveljük a gyermeket.
-
-## Amiért a családok a Babszemet választják
-- [ ] Amiért a családok a Babszemet választják
-- [ ] Valódi figyelem minden gyermekre
-- [ ] Egy csoportban legfeljebb nyolc kisgyermek van, mellettük kisgyermeknevelő és segítő. A saját kisgyermeknevelő ismeri minden gyermek szokásait, és van ideje kivárni, meghallgatni, megvigasztalni. Ez adja azt az érzelmi biztonságot, amelyből a kisgyermek bátran felfedezheti a világot.
-- [ ] saját kisgyermeknevelő
-- [ ] állandó helyettes
-- [ ] nyugodt tempó
-- [ ] Kis csoport, családias ház
-- [ ] Két csoportszoba, két csoport, egy kert. Nincsenek hosszú folyosók és zajos várakozás. A kisgyermek egy kis, állandó közösségben barátkozik, a nagyobbaktól tanul, a kisebbekre figyel.
-- [ ] max. 8 gyermek
-- [ ] kertes ház
-- [ ] saját jel és ágy
-- [ ] Tavasszal is van hely
-- [ ] Sok család tavasszal tér vissza a munka világába, amikor a nagyobb bölcsődék férőhelyei jellemzően már beteltek. Mi 2027 tavaszán nyitunk, és a szabad férőhelyek erejéig folyamatosan fogadunk kisgyermekeket.
-- [ ] nyitás 2027 tavaszán
-- [ ] folyamatos felvétel
 
 ## Egy ház, két csoport
 - [ ] Egy ház, két csoport
@@ -93,23 +174,29 @@ Minden sor egy szövegrészlet a honlapról, a megjelenés sorrendjében. Kérj�
 - [ ] Kisgyermekméretű bútorok, sok szabad tér a játékhoz és a mozgáshoz.
 - [ ] Kert
 - [ ] Homokozó, árnyékot adó fa. Az időjárástól függően naponta levegőzünk.
-- [ ] Alvósarok
+- [ ] Pihenés
 - [ ] Saját ágy, átmeneti tárgy, nyugodt félhomály.
 - [ ] Étkezés
-- [ ] Kis asztalok, ahol a kisgyermekek saját tempójukban, egyre önállóbban étkeznek.
+- [ ] Napi négyszeri, az életkornak megfelelő étkezés, egyre önállóbban.
 - [ ] Felvétel
-- [ ] A korhatárt hamarosan közöljük
+- [ ] A korhatárt hamarosan közöljük.
 - [ ] Nyitva tartás
-- [ ] Egyeztetés alatt
-- [ ] Étkezés
-- [ ] Napi négyszeri, az életkornak megfelelő étkezés
+- [ ] Egyeztetés alatt.
 - [ ] Díj
-- [ ] Kérésre és a nyílt napon
+- [ ] Kérésre elküldjük, és a nyílt napon is ismertetjük.
 
 ## Egy nap a Babszemben
 - [ ] Egy nap a Babszemben
-- [ ] A napirend állandó, mert a kiszámíthatóság biztonságot ad a kisgyermeknek. A gondozási műveletek folyamatosan, mindenkinél a saját igényei szerint történnek.
-- [ ] Most, 11:18-kor: ebéd
+- [ ] A napirend állandó, mert a kiszámíthatóság biztonságot ad. A gondozás folyamatosan, mindenkinél a saját igényei szerint történik.
+- [ ] 7:00
+- [ ] 8:00
+- [ ] 9:00
+- [ ] 9:30
+- [ ] 11:00
+- [ ] 12:00
+- [ ] 15:00
+- [ ] 16:00
+- [ ] Most 7:19 van: érkezés a Babszemben.
 - [ ] 7:00
 - [ ] Érkezés
 - [ ] Személyes fogadás, szabad játék.
@@ -138,15 +225,18 @@ Minden sor egy szövegrészlet a honlapról, a megjelenés sorrendjében. Kérj�
 
 ## Beszoktatás a gyermek tempójában
 - [ ] Beszoktatás a gyermek tempójában
-- [ ] A szülővel történő fokozatos beszoktatás általában két hétig tart. A kisgyermek akkor marad egyre hosszabb ideig, amikor már bizalommal fordul a kisgyermeknevelője felé. Ennek üteme gyermekenként eltérő.
+- [ ] A szülővel történő fokozatos beszoktatás általában két hétig tart. A kisgyermek akkor marad egyre hosszabb ideig, amikor már bizalommal fordul a kisgyermeknevelője felé.
+- [ ] 1
 - [ ] Ismerkedés
+- [ ] 2
 - [ ] Együtt a csoportban
+- [ ] 3
 - [ ] Fokozatos elválás
+- [ ] 4
 - [ ] Egész nap
 - [ ] A beszoktatás előtt
 - [ ] Ismerkedés
 - [ ] Egy személyes beszélgetés során megismerjük a kisgyermek szokásait: alvását, étkezését, megnyugtatásának módját, kedvenc játékát. A saját kisgyermeknevelő ezekre építve kezdi meg a beszoktatást.
-- [ ] Az első két hét
 - [ ] 1
 - [ ] 2
 - [ ] 3
@@ -157,47 +247,26 @@ Minden sor egy szövegrészlet a honlapról, a megjelenés sorrendjében. Kérj�
 - [ ] 8
 - [ ] 9
 - [ ] 10
-
-## A nap a zsebében
-- [ ] A nap a zsebében
-- [ ] A szülői appban napközben láthatja, hogyan étkezett, mennyit aludt és milyen hangulatban van gyermeke. A személyes, napi információcserét nem pótolja, hanem kiegészíti.
-- [ ] Evés, alvás és hangulat a nap folyamán
-- [ ] Üzenet a kisgyermeknevelőnek, hiányzás bejelentése
-- [ ] Csak Ön és gyermeke kisgyermeknevelői látják
-- [ ] L
-- [ ] Lili napja
-- [ ] Ma · Napsugár csoport
-- [ ] Vidám
-- [ ] hangulat
-- [ ] 1 ó 50 p
-- [ ] alvás
-- [ ] 3/4
-- [ ] étkezés
-- [ ] 8:05 · Megérkezett
-- [ ] Vidáman köszönt, egyből a kockákhoz ment.
-- [ ] 9:40 · Kert
-- [ ] Homokvárat épített Zoéval.
-- [ ] 11:20 · Ebéd
-- [ ] Először evett egyedül kanállal!
-- [ ] 12:10 · Alvás
-- [ ] Gyorsan elaludt a plüssnyuszival.
+- [ ] Az első két hét munkanapjai. A zöld napok már a bölcsődében telnek.
 
 ## Tapasztalat és lendület
 - [ ] Tapasztalat és lendület
 - [ ] Csapatunkban több évtizedes szakmai tapasztalat találkozik fiatalos lendülettel. A tapasztalat biztos szakmai alapot ad, a fiatalabb kollégák pedig friss ötletekkel és sok lendülettel teszik színessé a kisgyermekek napjait.
-- [ ] Mindkét csoportban szakképzett kisgyermeknevelő és segítő dolgozik, és állandó helyettesünket is jól ismerik a kisgyermekek. A csapatot a nyílt napon személyesen is megismerheti.
-- [ ] Csatlakozzon hozzánk
+- [ ] Mindkét csoportban szakképzett kisgyermeknevelő és segítő dolgozik, és állandó helyettesünket is jól ismerik a kisgyermekek.
 - [ ] Kisgyermeknevelő
-- [ ] Napsugár csoport · bemutatkozás hamarosan
+- [ ] Napsugár csoport, bemutatkozás hamarosan
 - [ ] Kisgyermeknevelő
-- [ ] Szivárvány csoport · bemutatkozás hamarosan
+- [ ] Szivárvány csoport, bemutatkozás hamarosan
 - [ ] Helyettes kisgyermeknevelő
-- [ ] Mindkét csoport · bemutatkozás hamarosan
+- [ ] Mindkét csoport, bemutatkozás hamarosan
+- [ ] Csatlakozzon hozzánk
 
 ## Gyakori kérdések
 - [ ] Gyakori kérdések
 - [ ] Nem találja a választ? Írja meg kérdését az előjelentkezésben, és személyesen válaszolunk.
-- [ ] Keresés
+- [ ] Keresés a kérdések között
+- [ ] Hogyan tartják a kapcsolatot a szülőkkel?
+- [ ] Minden nap személyesen: reggel átvesszük, amit a gyermekről tudni kell, délután elmondjuk, hogyan telt a nap. Napközben a szülői appban láthatja az étkezést, az alvást és a hangulatot, és bármikor üzenhet a kisgyermeknevelőnek. A fejlődési napló alapján rendszeres egyéni beszélgetéseket is tartunk.
 - [ ] Mennyibe kerül?
 - [ ] A gondozási díj a jogszabályi kereteken belül marad. A pontos összeget kérésre elküldjük, és a nyílt napon is ismertetjük. A felvétel semmilyen külön szolgáltatás igénybevételéhez nincs kötve.
 - [ ] Hogyan követik nyomon a gyermek fejlődését?
@@ -226,24 +295,28 @@ Minden sor egy szövegrészlet a honlapról, a megjelenés sorrendjében. Kérj�
 ## Előjelentkezés
 - [ ] Előjelentkezés
 - [ ] Az előjelentkezés egy percet vesz igénybe, és semmilyen kötelezettséggel nem jár. Az előjelentkezőket értesítjük elsőként a nyílt napról és a szabad férőhelyekről.
+- [ ] 1
 - [ ] Visszajelzünk
 - [ ] Néhány napon belül válaszolunk, és ha kérdése van, szívesen felhívjuk.
+- [ ] 2
 - [ ] Meghívjuk a nyílt napra
 - [ ] Megtekintheti a házat és a kertet, és megismerheti a kisgyermeknevelőket.
+- [ ] 3
 - [ ] Elküldjük a részleteket
 - [ ] Díjtájékoztató, házirend, szakmai program és szerződés. A férőhely a szerződés aláírásával válik biztossá.
-- [ ] 1 / 3
+- [ ] 1. lépés a 3-ból
 - [ ] A gyermek
 - [ ] Születési hónapja
 - [ ] Mikortól kérné a helyet?
 - [ ] Tovább
 - [ ] Előzetes változat: az űrlap még nem továbbít adatot.
 
-## Bizalmi sáv
+## Bevezető szakasz
 - [ ] babszem
-- [ ] Babszem Családi Bölcsőde
-- [ ] Győr · a pontos címet hamarosan közöljük
-- [ ] Oldalak
+- [ ] Babszem Családi Bölcsőde, Győr
+- [ ] A pontos címet hamarosan közöljük.
+- [ ] Az oldalon
+- [ ] Kommunikáció
 - [ ] Fejlődés
 - [ ] Elveink
 - [ ] Egy nap
@@ -258,7 +331,7 @@ Minden sor egy szövegrészlet a honlapról, a megjelenés sorrendjében. Kérj�
 # Karrier aloldal
 
 ## Nálunk van idő minden gyermekre.
-- [ ] Karrier · Győr · kezdés 2027 tavaszán
+- [ ] Karrier: kisgyermeknevelők és segítők, Győr, kezdés 2027 tavaszán
 - [ ] Nálunk van idő minden gyermekre.
 - [ ] Kisgyermeknevelőket és segítőket keresünk két új, legfeljebb nyolcfős családi bölcsődei csoportba. Ha fontos Önnek, hogy nyugodt tempóban, minden gyermekre figyelve dolgozzon, szeretettel várjuk jelentkezését.
 - [ ] Jelentkezem
@@ -266,6 +339,7 @@ Minden sor egy szövegrészlet a honlapról, a megjelenés sorrendjében. Kérj�
 
 ## Amit kínálunk
 - [ ] Amit kínálunk
+- [ ] Kis csapat, kis csoportok, kiszámítható munkarend és valódi szakmai önállóság.
 - [ ] Bejelentett munkaviszony
 - [ ] Munkaszerződés, nem megbízási jogviszony. A bér a bölcsődei bértáblához igazodik, végzettség és gyakorlat szerint.
 - [ ] Legfeljebb nyolc kisgyermek
@@ -281,43 +355,49 @@ Minden sor egy szövegrészlet a honlapról, a megjelenés sorrendjében. Kérj�
 
 ## Nyitott pozíciók
 - [ ] Nyitott pozíciók
+- [ ] A nyitásig öt kollégát keresünk.
 - [ ] Kisgyermeknevelő
-- [ ] 2 fő · teljes munkaidő
+- [ ] 2 fő, teljes munkaidő
 - [ ] a jogszabályban előírt kisgyermeknevelői szakképzettség
 - [ ] nyugodt, türelmes személyiség, jó kapcsolatteremtés a szülőkkel
 - [ ] bölcsődei gyakorlat előny, pályakezdők jelentkezését is várjuk
-- [ ] Érdekel
+- [ ] Érdekel ez a munka
 - [ ] Segítő
-- [ ] 2 fő · teljes vagy részmunkaidő
+- [ ] 2 fő, teljes vagy részmunkaidő
 - [ ] a családi bölcsődében előírt képzettség (megszerzésében támogatjuk)
 - [ ] gondoskodó, megbízható hozzáállás
 - [ ] közreműködés a gondozásban, az étkeztetésben és a higiéniai feladatokban
-- [ ] Érdekel
+- [ ] Érdekel ez a munka
 - [ ] Helyettes kisgyermeknevelő
-- [ ] 1 fő · rugalmas
+- [ ] 1 fő, rugalmas
 - [ ] kisgyermeknevelői szakképzettség
 - [ ] rendszeres jelenlét mindkét csoportban
 - [ ] helyettesítés szabadság és betegség idején
-- [ ] Érdekel
+- [ ] Érdekel ez a munka
 
 ## Jelentkezés
 - [ ] Jelentkezés
 - [ ] Küldje el önéletrajzát, és néhány mondatban írja meg, mit jelent Önnek a kisgyermekekkel végzett munka. Minden jelentkezőnek válaszolunk.
-- [ ] A jelentkezési e-mail cím hamarosan itt lesz.
+- [ ] A jelentkezési e-mail-cím hamarosan itt lesz.
+- [ ] 1
 - [ ] Telefonos beszélgetés
 - [ ] Rövid, kötetlen bemutatkozás.
+- [ ] 2
 - [ ] Személyes találkozó
 - [ ] Megmutatjuk a házat és a terveinket.
+- [ ] 3
 - [ ] Ajánlat
 - [ ] Munkaszerződés, közösen egyeztetett kezdéssel.
+- [ ] 4
 - [ ] Felkészülés
 - [ ] Együtt rendezzük be a csoportszobát, és alakítjuk ki a szokásokat.
 
-## Bizalmi sáv
+## Bevezető szakasz
 - [ ] babszem
-- [ ] Babszem Családi Bölcsőde
-- [ ] Győr · a pontos címet hamarosan közöljük
-- [ ] Oldalak
+- [ ] Babszem Családi Bölcsőde, Győr
+- [ ] A pontos címet hamarosan közöljük.
+- [ ] Az oldalon
+- [ ] Kommunikáció
 - [ ] Fejlődés
 - [ ] Elveink
 - [ ] Egy nap

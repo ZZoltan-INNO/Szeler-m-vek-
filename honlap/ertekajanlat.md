@@ -46,6 +46,8 @@ A magánhálózatokkal szemben (Égig Érő Fa, Kölyökvár, Kölyökcentrum st
 
 ## Fő üzenetek (prioritási sorrendben)
 
+> **2026-12-22:** a felhasználó kérésére a szülő–kisgyermeknevelő kommunikáció lett a honlap egyik fő üzenete („A kisgyermek még nem tudja elmondani, mi történt vele napközben. Ezért mi mondjuk el.”). Kapcsolattartási formák a honlapon: reggeli és délutáni személyes átadás, napközbeni szülői app, rendszeres egyéni beszélgetések a fejlődési napló alapján. Új vállalást (pl. szülői értekezlet) a honlap nem tesz.
+
 1. **Kis csoport, állandó nevelő.** Egy csoportban legfeljebb 8 gyerek, egy végzettséges kisgyermeknevelővel és egy segítővel. Mindig ismerős arcok.
 2. **Tavasszal is van hely.** Nyitás 2027 tavaszán, folyamatos felvétel.
 3. **Beszoktatás a gyerek tempójában.** Fokozatos, szülővel együtt, általában két hét.
