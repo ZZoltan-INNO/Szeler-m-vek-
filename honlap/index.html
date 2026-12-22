@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --paper:light-dark(#fdf8ee,#14211b);--mist:light-dark(#f1f1dd,#1a2a21);--mist2:light-dark(#e3e9cb,#233a2b);
 --suntint:light-dark(#fff5d8,#2a2a17);--pinktint:light-dark(#fde8ec,#2d1d22);--skytint:light-dark(#e6f2fa,#14242e);
 --ink:light-dark(#17352b,#e6f0e8);--soft:light-dark(#4b6156,#a7bcb0);--rule:light-dark(#d9d3bd,#35503f);
@@ -13,7 +13,6 @@
 --forest:#17352b;--forest2:#10271f;--on:#eef5e9;--on2:#b6cbbd;
 --shadow:0 24px 50px -28px rgb(23 53 43/.45);
 --display:"Grandstander","Figtree",system-ui,sans-serif;--sans:"Figtree","Segoe UI",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:96px}
@@ -68,7 +67,6 @@ header{position:fixed;left:0;right:0}
 html:not(.moved) header{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 html:not(.moved) nav a:not(.cta){color:var(--ink)}
 html:not(.moved) nav{background:color-mix(in srgb,var(--paper) 80%,transparent);border-radius:999px;padding:4px 4px 4px 10px}
-.night .hero .msg{display:none}
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:max(620px,min(100svh,62vw));padding:clamp(104px,8.4vw,150px) max(6vw,20px) 120px;background:#a8d0da}
 .world{position:absolute;inset:0;z-index:-1}
 .world>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 100%;display:block}
@@ -79,7 +77,6 @@ html:not(.moved) nav{background:color-mix(in srgb,var(--paper) 80%,transparent);
 .hero .lede{color:#12302a;max-width:30em;font-size:clamp(18px,1.55vw,22px);margin:0}
 .hero .row{margin-top:26px}
 .hero .btn.o{background:#fff;border-color:#fff;color:#17352b}.hero .btn.o:hover{background:#eef5e9}
-.night .hero{background:#22306a}.night .hero h1,.night .hero .lede{color:#fff}
 .edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(36px,5vw,84px);display:block;color:var(--paper);pointer-events:none}
 .playbtn{position:absolute;right:max(20px,3vw);bottom:clamp(56px,7vw,108px);width:46px;height:46px;border-radius:50%;border:0;background:rgb(255 255 255/.88);color:#17352b;display:grid;place-items:center;cursor:pointer;z-index:2}
 .playbtn:hover{background:#fff}
@@ -350,7 +347,6 @@ html.locked{overflow:hidden}
  h2{font-size:clamp(32px,9vw,40px)}
  .head{margin-bottom:32px;gap:16px}
 .hero{padding:88px 20px 0;min-height:0;display:flex;flex-direction:column;background:linear-gradient(#9ccad8,#a8d0da 40%)}
- .night .hero{background:linear-gradient(#1c2858,#22306a 40%)}
  .hero .herotext{max-width:none}.hero h1{font-size:clamp(34px,10.3vw,50px)}.hero .lede{font-size:17.5px}
  .hero .row{margin-top:20px}.hero .btn.o{display:none}.hero .btn.p{width:100%}
  .world{position:relative;inset:auto;margin:4px -20px 0;aspect-ratio:.86;z-index:0}
@@ -680,14 +676,13 @@ const L='#4e9a57',LL='#7cbf7f',B='#efa3b0',BD='#d9808f',S='#f6c343',K='#9cc9e8',
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const whenSeen=(el,cls,thr,fn)=>{if(!el)return;if(reduce||!('IntersectionObserver' in window)){fn&&fn();return}el.classList.add('pre');const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){el.classList.add(cls);fn&&fn();io.disconnect()}},{threshold:thr});io.observe(el)};
 
-/* hero: the bean grows once, then the garden keeps moving. Evening picture in dark theme. */
-const root=document.documentElement,world=$('world'),still=$('still'),playBtn=$('playBtn'),darkMq=matchMedia('(prefers-color-scheme: dark)');
+/* hero: the bean grows once, then the garden keeps moving. */
+const root=document.documentElement,world=$('world'),still=$('still'),playBtn=$('playBtn');
 let vids=null;
-const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':darkMq.matches;
 const pIc=p=>p?'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg>':'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.500 3H14v12h-3.500z" fill="currentColor"/></svg>';
 let paused=false;
 const setBtn=()=>{playBtn.innerHTML=pIc(paused);playBtn.setAttribute('aria-label',paused?'Animáció indítása':'Animáció megállítása')};
-function dropVideo(){if(vids){vids.forEach(v=>v.remove());vids=null}playBtn.hidden=true;if(!isDark())still.src='kepek/nap.webp'}
+function dropVideo(){if(vids){vids.forEach(v=>v.remove());vids=null}playBtn.hidden=true;still.src='kepek/nap.webp'}
 function addVideo(){
   if(vids||reduce)return;
   still.src='kepek/kezdet.webp';
@@ -698,9 +693,8 @@ function addVideo(){
   grow.play().catch(dropVideo);
 }
 const live=()=>vids&&(vids[0].ended?vids[1]:vids[0]);
-playBtn.onclick=()=>{const v=live();if(!v)return;paused=!paused;paused?v.pause():v.play();setBtn()};
-function theme(){const d=isDark();root.classList.toggle('night',d);const src=d?'kepek/este.webp':'kepek/nap.webp';if(still.getAttribute('src')!==src)still.src=src;d?dropVideo():addVideo()}
-theme();darkMq.addEventListener('change',theme);new MutationObserver(theme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+playBtn.onclick=()=>{const v=live();if(!v)return;paused=!paused;paused?v.pause():v.play().catch(()=>{});setBtn()};
+addVideo();
 new IntersectionObserver(es=>{const v=live();if(!v||paused)return;es[0].isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(world);
 
 /* communication: a day of messages between parent and educator */

@@ -113,10 +113,10 @@ A felhasználó kérése: látványosabb, modern és minőségi, de gyerekközpo
 
 **Indok:** a lapos vektorrajzok egyszerűnek, a sima, gyurmaszerű 3D-s képek gépinek hatottak. Az oldal most úgy néz ki, mint egy akvarellel és színes ceruzával rajzolt képeskönyv.
 
-- **Központi kép:** kert, amelyben egy óriási tarkabab hajtásán kis ház áll; kisgyermekek hintáznak, kockáznak, a kisgyermeknevelővel öntözik a babot. Betöltéskor a babszem kinő, utána a kert finoman mozog (8 rajz másodpercenként, mint a rajzfilmekben). Az előjelentkezésnél ugyanez a kert este látható, sötét módban a nyitókép is az esti rajz.
+- **Központi kép:** kert, amelyben egy óriási tarkabab hajtásán kis ház áll; kisgyermekek hintáznak, kockáznak, a kisgyermeknevelővel öntözik a babot. Betöltéskor a babszem kinő, utána a kert finoman mozog (8 rajz másodpercenként, mint a rajzfilmekben). Az előjelentkezésnél ugyanez a kert este látható. A honlap a készülék sötét módjától függetlenül mindig világos (felhasználói döntés alapján).
 - **Rajzstílus:** egyenetlen akvarellfolt, a szélén összegyűlő festékkel; formát követő ceruzasatír; változó vastagságú, néhol duplán húzott ceruzavonal; a szín és a vonal szándékosan nem fedi pontosan egymást; papírszemcse. A ruhák csíkosak, pöttyösek, a levelek erezettek.
 - **Képek (`honlap/kepek/`):** nyitókép nappal és este, hat fejlődési terület, kommunikáció, növekedés, babaház-metszet, a beszoktatás négy jelenete, három nevelőalak a fotók helyén, akvarellfoltok a kártyák mögé, papírszemcse. Saját készítésűek, nem képügynökségi anyagok.
-- **Felületek:** krémszínű papír (`#FDF8EE`, sötét: `#14211B`), zsályás szakaszháttér (`#F1F1DD`), kártyák helyett akvarellfoltok és kézzel húzott keretek.
+- **Felületek:** krémszínű papír (`#FDF8EE`), zsályás szakaszháttér (`#F1F1DD`), kártyák helyett akvarellfoltok és kézzel húzott keretek.
 - **Betűk:** címek **Grandstander** (kézírásos hatású, ő/ű betűkkel), szöveg **Figtree**.
 - **Változatlan színek:** erdőzöld `#17352B`, babzöld `#4E9A57`, napsárga `#F6C343`, tarkabab-rózsa `#EFA3B0`.
 - **Mozgás:** a nyitókép megállítható gombbal; csökkentett mozgásnál állókép; a képek láthatóvá váláskor rugalmasan a helyükre érkeznek.
